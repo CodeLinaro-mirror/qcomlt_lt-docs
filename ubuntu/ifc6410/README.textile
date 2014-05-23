@@ -1,16 +1,25 @@
-The Linaro Qualcomm Landing Team is pleased to announce the 2014.05 release of the Inforce IFC6410 Ubuntu-based Linaro Member Engineering Build.
-
-p=. *Note: the Ubuntu flavoured images released as Linaro Engineering Builds are not for production use, modification or redistribution, but are to be used for evaluation purposes only.*
+The Linaro Qualcomm Landing Team is pleased to announce the new release of the _Snapdragon 600 Linux Platform_ for Inforce IFC6410. The  _Snapdragon 600 Linux Platform_ 14.05 release is an Ubuntu-based Linaro Member Build that provides a _desktop like_ environment using Ubuntu and the Gnome desktop.
 
 h4. Features
 
-* Based on Ubuntu 14.04 (Trusty Tahr), provides a fully working Ubuntu environment with access to Ubuntu repositories (apt-get) and updates
+* Based on Ubuntu 14.04 (Trusty Tahr), provides a working Ubuntu environment with access to Ubuntu repositories (apt-get) and updates
 * Based on Linux Kernel v3.4 from codeaurora.org
-* Includes the following prebuilt images:
-** "boot" image that include prebuilt kernel and initrd
-** "developer" image that includes Ubuntu core packages as well as typical development packages
-** "gnome" image that includes a minimal Gnome Shell environment GUI
+* The following prebuilt images are released:
+** @boot@ image that includes prebuilt kernel and initrd
+** @developer@ image that includes Ubuntu core packages as well as typical development packages
+** @gnome@ image that includes a minimal Gnome Shell environment GUI
 * All images have a pre-configured user called @linaro@, and the password for this user is set to @linaro@
+* The following board features are supported:
+** Quad Core Krait 300 1.7GHz CPU
+** Adreno 320 GPU, powered by @freedreno@ GPU driver (mesa 10.1)
+** Cpufreq, in-kernel thermal management
+** Audio playback (analog, digital)
+** HDMI display
+** UART, Ethernet, SD, eMMC
+** USB2.0 (Mouse, Keyboard, Storage)
+** Wifi using QCA6234x
+
+*Note: Ubuntu flavoured images released as Linaro Member builds are not for production use, modification or redistribution, but are to be used for evaluation purposes only.*
 
 h4. Download the release binaries
 
@@ -117,3 +126,11 @@ TBD
 * how to get kernel source code
 * how to get packages
 * how to boot a custom kernel
+
+h4. How to install the root filesystem on external SD card or USB
+
+TBD
+
+h4. Feedback and Support
+
+TBD
