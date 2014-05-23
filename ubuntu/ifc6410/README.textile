@@ -1,0 +1,119 @@
+The Linaro Qualcomm Landing Team is pleased to announce the 2014.05 release of the Inforce IFC6410 Ubuntu-based Linaro Member Engineering Build.
+
+p=. *Note: the Ubuntu flavoured images released as Linaro Engineering Builds are not for production use, modification or redistribution, but are to be used for evaluation purposes only.*
+
+h4. Features
+
+* Based on Ubuntu 14.04 (Trusty Tahr), provides a fully working Ubuntu environment with access to Ubuntu repositories (apt-get) and updates
+* Based on Linux Kernel v3.4 from codeaurora.org
+* Includes the following prebuilt images:
+** "boot" image that include prebuilt kernel and initrd
+** "developer" image that includes Ubuntu core packages as well as typical development packages
+** "gnome" image that includes a minimal Gnome Shell environment GUI
+* All images have a pre-configured user called @linaro@, and the password for this user is set to @linaro@
+
+h4. Download the release binaries
+
+To install the release on the IFC6410 Board, you need to download the following files:
+
+bc. boot-ifc6410-${VERSION}.img.gz
+firmware-ifc6410-${VERSION}.img.gz
+
+and at least one of the following files:
+
+bc. linaro-trusty-developer-ifc6410-${VERSION}.img.gz
+linaro-trusty-gnome-ifc6410-${VERSION}.img.gz
+
+Where @${VERSION}@ represents the build id is in the form: @TIMESTAMP-BUILD_NUMBER@.
+
+All images downloaded from Linaro are compressed files and need to be uncompressed first:
+
+bc. gunzip *.img.gz
+
+h4. Managing the proprietary firmware
+
+To properly use this release, proprietary firmware blobs are required. Such blobs are needed for audio, power management, video and graphics. While it is possible to boot the release without the firmware installed, it is not recommended, as various errors might occur. The proprietatry blob must be acquired separetely from Inforce Techweb website since Linaro is not redistributing them in this release.
+
+For bootloader, kernel and firmware, this release is based on _Inforce IFC6410 Android BSP Rel v 1.5_, which you need to download from Inforce Techweb. The ZIP file @Inforce-IFC6410_AndroidBSP_880160_Rel_Beta_V1.5.zip@ includes all the proprietary firmware blobs required to use this Ubuntu-based Linaro build.
+
+The release provides a _fake_ firmware image. It is _fake_ because it does not contain any firmware, and is only a placeholder for users to install the firmware blobs. The _fake_ firmware image can be flashed as per the instructions in the next sections, of course some functionalities will not work without the proprietary firmware blobs. To install the firmware and get all the features of the release, you should extract the firmware from the Inforce BSP release, install them in the firmware image, and flash the updated firmware image as per the instructions in the next sections.
+
+To do so, first locate the file @proprietary.tar.gz@ in the @source@ folder after extracting the Inforce BSP release ZIP file. Then follow the next instructions that show how to _loop mount_ the _fake_ firmware image included in the release and inject the proprietary firmware blobs.
+
+bc. tar xzf proprietary.tar.gz
+mkdir image
+sudo mount -o loop firmware-ifc6410-${VERSION}.img image
+sudo tar xzf proprietary.tar.gz -C image/ --strip-components 8 proprietary/prebuilt/target/product/msm8960/system/etc/firmware/
+sudo umount image
+rm -f image
+
+The firmware image @firmware-ifc640-${VERSION}@ has been updated, and now contains all the relevant proprietary firmware blobs.
+
+h4. Installing the Gnome based image
+
+Connect the IFC6410 to the development host (USB for fastboot, UART for the serial console), and make sure that it is booted in fastboot mode, and waiting for commands, then you can flash the images:
+
+bc. sudo fastboot flash boot boot-ifc6410-${VERSION}.img
+sudo fastboot flash cache firmware-ifc6410-${VERSION}.img
+sudo fastboot flash -S 768M userdata linaro-trusty-gnome-ifc6410-${VERSION}.img
+
+Note:
+* fastboot should be able to split large files automatically, but it does not work on IFC6410. As such, it is mandatory to add @-S 768M@, when flashing files larger than 768MB.
+* the root file system must be flashed in the @userdata@ partition, and the boot image must be flashed in the @boot@ partition, otherwise the system will not boot.
+* the firmware image can be flashed in any partition larger than 64MB, it is recommended to use @cache@ partition, but not strictly required.
+
+h4. Running the Gnome based image
+
+The Gnome based image is expected to provide a _desktop-like_ experience, as such it is recommended to use an HDMI monitor, as well as USB keyboard and mouse.
+
+The default bootargs embedded in the released boot image will intentionally prevent the graphical login manager (GDM) to start, since trying to start graphical environment without the proprietary firmware installed will lead to various boot errors. To prevent GDM to start, the keyword @text@ was added into the bootargs. If you have properly installed and flashed into eMMC the proprietary firmware blobs and want to use the graphical interface, you can either start the login manager from the serial console, or alternatively you can change the bootargs.
+
+To boot to the serial console and get a root prompt, you can simply run:
+
+bc. sudo fastboot continue
+
+Note: The default bootargs enable the kernel messages to be displayed on the serial console.
+
+Once you have a root prompt on the serial console, you have a functional Ubuntu system. If you want to start the login manager to see the graphical interface on the HDMI monitor, from the serial console simply run
+
+bc. start gdm
+
+If you want to boot directly to the login manager, you can boot the image with different bootargs (e.g. remove the keyword @text@). For example, you can run the following command:
+
+bc. sudo fastboot boot boot-ifc6410-${VERSION}.img -c "console=ttyHSL0,115200n8 root=/dev/mmcblk0p13 rootwait rw"
+
+Finally, if you want to make the bootargs change persistent, you can modify the released boot image and reflash it into the @boot@ partition:
+
+bc. abootimg -u boot-ifc6410-${VERSION}.img -c "cmdline=console=ttyHSL0,115200n8 root=/dev/mmcblk0p13 rootwait rw"
+sudo fastboot flash boot boot-ifc6410-${VERSION}.img
+
+Note: @abootimg@ is a tool to read/write/update Android boot partition, and is available in most standard Linux distribution, simply install the package using your Linux distribution methods. If you are using Ubuntu on your PC, simply run @sudo apt-get install abootimg@.
+
+h4. Installing the Developer based image
+
+Connect the IFC6410 to the development host (USB for fastboot, UART for the serial console), and make sure that it is booted in fastboot mode, and waiting for commands, then you can flash the images:
+
+bc. sudo fastboot flash boot boot-ifc6410-${VERSION}.img
+sudo fastboot flash cache firmware-ifc6410-${VERSION}.img
+sudo fastboot flash userdata linaro-trusty-developer-ifc6410-${VERSION}.img
+
+Note:
+* the root file system must be flashed in the @userdata@ partition, and the boot image must be flashed in the @boot@ partition, otherwise the system will not boot.
+* the firmware image can be flashed in any partition larger than 64MB, it is recommended to use @cache@ partition, but not strictly required.
+
+h4. Running the Developer based image
+
+To boot to the serial console and get a root prompt, you can simply run:
+
+bc. sudo fastboot continue
+
+Note: The default bootargs enable the kernel messages to be displayed on the serial console.
+
+Once you have a root prompt on the serial console, you have a functional Ubuntu system.
+
+h4. How to get the source
+
+TBD
+* how to get kernel source code
+* how to get packages
+* how to boot a custom kernel
