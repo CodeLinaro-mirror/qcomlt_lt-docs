@@ -12,7 +12,8 @@ h4. Features
 * The following board features are supported:
 ** Quad Core Krait 300 1.7GHz CPU
 ** Adreno 320 GPU, powered by @freedreno@ GPU driver (mesa 10.1)
-** Cpufreq, in-kernel thermal management
+** Cpufreq
+** Initial, very conservative in-kernel thermal management
 ** Audio playback (analog, digital)
 ** HDMI display
 ** UART, Ethernet, SD, eMMC
@@ -49,12 +50,11 @@ The release provides a _fake_ firmware image. It is _fake_ because it does not c
 
 To do so, first locate the file @proprietary.tar.gz@ in the @source@ folder after extracting the Inforce BSP release ZIP file. Then follow the next instructions that show how to _loop mount_ the _fake_ firmware image included in the release and inject the proprietary firmware blobs.
 
-bc. tar xzf proprietary.tar.gz
-mkdir image
+bc. mkdir image
 sudo mount -o loop firmware-ifc6410-${VERSION}.img image
 sudo tar xzf proprietary.tar.gz -C image/ --strip-components 8 proprietary/prebuilt/target/product/msm8960/system/etc/firmware/
 sudo umount image
-rm -f image
+rmdir image
 
 The firmware image @firmware-ifc640-${VERSION}@ has been updated, and now contains all the relevant proprietary firmware blobs.
 
@@ -87,7 +87,7 @@ Once you have a root prompt on the serial console, you have a functional Ubuntu 
 
 bc. start gdm
 
-If you want to boot directly to the login manager, you can boot the image with different bootargs (e.g. remove the keyword @text@). For example, you can run the following command:
+The login manager window should appear within a few seconds, and you can log with the user @linaro@, using the password @linaro@. If you want to boot directly to the login manager, you can boot the image with different bootargs (e.g. remove the keyword @text@). For example, you can run the following command:
 
 bc. sudo fastboot boot boot-ifc6410-${VERSION}.img -c "console=ttyHSL0,115200n8 root=/dev/mmcblk0p13 rootwait rw"
 
@@ -120,17 +120,86 @@ Note: The default bootargs enable the kernel messages to be displayed on the ser
 
 Once you have a root prompt on the serial console, you have a functional Ubuntu system.
 
-h4. How to get the source
+h4. Known issues and limitations
 
-TBD
-* how to get kernel source code
-* how to get packages
-* how to boot a custom kernel
+* Sometimes networking does not properly configure the DNS entries during the first boot when using Ethernet, if facing network issues, running @dhclient eth0@ should fix the problem
+* In Gnome, the default sound configuration will use _main speaker_ which is not valid on IFC6410. The two valid sound configuration are _HDMI_ and _Headphones_. To change the sound output device in Gnome, go to the _Sound Settings_ in the main _System Settings_.
+* Few software codecs are installed by default, you might install additional codecs such as @gstreamer1.0-libav@, @gstreamer1.0-plugins-bad@ or @gstreamer1.0-plugins-ugly@.
+* The current thermal management policy is very conservative and the CPU are quickly throttled down to lower CPU frequency. This will be improved in further releases. To check the thermal related kernel message you can run @dmesg | grep msm_thermal@.
+
+h4. How to get and customize the kernel source code
+
+The Linux kernel used in this release is available via tags in the Linaro Qualcomm Landing Team git repository:
+
+bc. https://git.linaro.org/landing-teams/working/qualcomm/kernel.git
+git://git.linaro.org/landing-teams/working/qualcomm/kernel.git
+tag: ubuntu-ifc6410-14.05
+defconfig: ifc6410_defconfig
+
+The kernel compresssed image (zImage) is located in the @boot@ image and partition and the kernel modules are installed in the root file system. It is possible for a user to rebuild the kernel and run a custom kernel image instead of the released kernel. You can build the kernel using any recent GCC release using the git tree, tag and defconfig mentioned above. To boot a custom @zImage@ once, you can run the following @fastboot@ command:
+
+bc. sudo fastboot boot -c "console=ttyHSL0,115200,n8 root=/dev/mmcblk0p13 rootwait rw text" -b 0x80200000 zImage
+
+If you have followed these instructions, the root file system was flashed into the @userdata@ partition which is known as @/dev/mmcblk0p13@ from Linux kernel. The @-c@ arguments represent the @bootargs@ that will be passed to the kernel during the boot.
+
+If you want to permanently use a custom @zImage@, you can update the boot image and reflash it into the @boot@ partition:
+
+bc. abootimg -u boot-ifc6410-${VERSION}.img -k zImage
+sudo fastboot flash boot boot-ifc6410-${VERSION}.img
+
+h4. How to get and customize Ubuntu packages source code
+
+This release is based on Ubuntu 14.04 (aka trusty), and it is not possible to use a different Ubuntu release (e.g. it is not possible to downgrade to an older Ubuntu release, nor is it possible to use a newer release, such as the one being currently developed: 14.10).
+
+All the packages installed in the root file system are coming either from Ubuntu archives or from Linaro maintained Personal Packages Archives (PPA). The Linaro PPA used for this release are:
+* "For packages used in all Linaro builds, on all platforms":https://launchpad.net/~linaro-maintainers/+archive/overlay/+packages?field.name_filter=&field.status_filter=published&field.series_filter=trusty
+* "For packages used only for Snapdragon Linux Platform":https://launchpad.net/~linaro-maintainers/+archive/qcom-overlay/+packages?field.name_filter=&field.status_filter=published&field.series_filter=trusty
+
+The list of packages that were overlaid by Linaro to run for this Snapdragon Linux Platform release are: mesa, cogl, libdrm, xf86-video-freedreno and alsa-lib. These packages are thus the one maintained in the Linaro PPAs.
+
+Since all packages are maintained in proper archives, it is possible for our users to update their environment with commands such as:
+
+bc. apt-get update
+apt-get upgrade
+
+For some time, Linaro will maintain these PPAs up-to-date, and whenever a new package version (bug fix) is pushed in the Ubuntu archives, the same fix will be applied and uploaded in the Linaro PPAs. If you face any issue after upgrading the installation, please report it.
+
+All user space software is packaged using Ubuntu or Debian packaging process, since Debian is _the rock upon which Ubuntu is built_. As such you can find extensive information about using, patching and building packages in the "Ubuntu packaging guide":http://packaging.ubuntu.com/html or "The Debian New Maintainers Guide ":https://www.debian.org/doc/manuals/maint-guide. If you quickly want to rebuild _any_ package, you can run the following commands to fetch the package source code and install all build dependencies:
+
+bc. apt-get update
+apt-get source <pkg>
+apt-get build-dep <pkg>
+
+Then you can rebuild the package locally with:
+
+bc. cd <pkg-version>
+dpkg-buildpackage -b -us -uc
+
+Notes:
+* you can drop patches in @debian/patches/@ and update @debian/patches/series@ before building with @dpkg-buildpackage@ to customize the source code.
+* all associated @.deb@ files will be located in the root folder, and can be installed in the system with @dpkg -i <pkg>.deb@.
+* all these commands should be executed on the target directly, not on the development host. It is generally _enough_ to build packages natively, on the target platform. For most packages, it is possible to cross compile Ubuntu/Debian packages however this goes beyond the scope of these release notes.
 
 h4. How to install the root filesystem on external SD card or USB
 
-TBD
+The root file system can be installed on SD card or external USB drive instead of being flashed to the eMMC. The method is to extract the content of the root file system image from the release, and copy it onto a proper partition on an SD card or USB drive, then boot the target platform with the proper @root=@ argument in the bootargs.  The root file system image file is using an Android sparse image format to optimize the file size. To convert a sparse image into a mountable _raw_ image file, and mount it on your host, run:
+
+bc. simg2img linaro-trusty-gnome-ifc6410-${VERSION}.img linaro-trusty-gnome-ifc6410-${VERSION}.img.raw
+mkdir rootfs
+sudo mount -o loop linaro-trusty-gnome-ifc6410-${VERSION}.img.raw rootfs
+
+Note that @simg2img@ is available in most standard Linux distribution, simply install the package using your Linux distribution methods. If you are using Ubuntu on your PC, simply run @sudo apt-get install android-tools-fsutils@. Assuming the SD card or USB drive that should contain the root file system is properly formated as ext4 parition and mounted on your host as @/mnt/disk@, you can copy the content of the image with:
+
+bc. cd rootfs
+sudo cp -a * /mnt/disk
+
+It is very important to run the copy with admin privileges and with @-a@ in order to preserve files ownership and permission.
+
+The SD card or USB drive is now ready to be plugged and used on the target. For USB drive it is recommended to use externally powered USB drive or through an externally powered USB HUB. When booting with the root file system on USB drive or SD card, the @boot@ partition from the eMMC is still being used for the kernel and initrd. As such you need to update the @boot@ image with the new bootargs, and reflash it. If using a USB drive or SD card with a single partition, the device to boot from will be either @/dev/sda1@ for USB drive or @/dev/mmcblk1p1@ for SD card. For example, for USB drive, run:
+
+bc. abootimg -u boot-ifc6410-${VERSION}.img -c "cmdline=console=ttyHSL0,115200n8 root=/dev/sda1 rootwait rw"
+sudo fastboot flash boot boot-ifc6410-${VERSION}.img
 
 h4. Feedback and Support
 
-TBD
+For any question or support request, please go to http://mydragonboard.org/community/hw-sw-8064/. For any bug or issue it is recommended to provide as much information as possible, and at the very list please include the output of @dpkg -l@ to list all packages installed.
