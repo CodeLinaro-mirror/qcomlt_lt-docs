@@ -3,7 +3,7 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 h4. Features
 
 * Provides a working Ubuntu environment with access to Ubuntu repositories (apt-get) and updates. It is based on Ubuntu 14.04 (Trusty Tahr).
-* It is based on Linux Kernel v3.4 from "Code Aurora Forum":https://www.codeaurora.org
+* It is based on Linux Kernel v3.4 from "Code Aurora Forum":https://www.codeaurora.org, and proprietary firmware from Inforce IFC6410 Android BSP Rel v1.5.
 * The following prebuilt images are released:
 ** @boot@ image that includes prebuilt kernel and initrd
 ** @developer@ image that includes Ubuntu core packages as well as typical development packages
@@ -40,13 +40,14 @@ bc. gunzip *.img.gz
 
 h4. Managing the proprietary firmware
 
-To properly use this release, proprietary firmware blobs are required. Such blobs are needed for audio, power management, video and graphics. While it is possible to boot the release without the firmware installed, it is not recommended, as various errors might occur. The proprietary blob must be acquired separately from Inforce Techweb website since Linaro is not redistributing them in this release.
+To properly use this release, a set of proprietary firmware blobs must be acquired separately from "Inforce Techweb website":http://www.inforcecomputing.com/techweb/ as Linaro is not redistributing them in this release. 
+These firmware blobs are needed for audio, power management, video and graphics support. While it is possible to boot the release without the firmware installed, it is not recommended, as various errors can occur.
 
 For bootloader, kernel and firmware, this release is based on _Inforce IFC6410 Android BSP Rel v 1.5_, which you need to download from Inforce Techweb. The ZIP file @Inforce-IFC6410_AndroidBSP_880160_Rel_Beta_V1.5.zip@ includes all the proprietary firmware blobs required to use this Ubuntu-based Linaro build.
 
-The release provides a _fake_ firmware image. It is _fake_ because it does not contain any firmware, and is only a placeholder for users to install the firmware blobs. The _fake_ firmware image can be flashed as per the instructions in the next sections; of course some functionalities will not work without the proprietary firmware blobs. To install the firmware and get all the features of the release, you should extract the firmware from the Inforce BSP release, install them in the firmware image, and flash the updated firmware image as per the instructions in the next sections.
+The Linaro release does not contain any proprietary software and thus provides an _empty_ firmware image. The provided firmware image is only a placeholder for users to install the firmware blobs downloaded from Inforce website. The empty firmware image can be flashed as per the instructions in the next sections; of course some functionality will not work without the proprietary firmware blobs. To install the firmware and get all the features of the release, you should extract the firmware from the Inforce BSP release, install them in the firmware image, and flash the updated firmware image as per the instructions in the next sections.
 
-To do so, first locate the file @proprietary.tar.gz@ in the @source@ folder after extracting the Inforce BSP release ZIP file. Then follow the next instructions that show how to _loop mount_ the _fake_ firmware image included in the release and inject the proprietary firmware blobs.
+To install the firmware blobs, first locate the file @proprietary.tar.gz@ in the @source@ folder after extracting the Inforce BSP release ZIP file. Then follow the next instructions on how to _loop mount_ the empty firmware image included in the release and inject Inforce's proprietary firmware blobs.
 
 bc. mkdir image
 sudo mount -o loop firmware-ifc6410-${VERSION}.img image
@@ -94,7 +95,9 @@ Finally, if you want to make the bootargs change persistent, you can modify the 
 bc. abootimg -u boot-ifc6410-${VERSION}.img -c "cmdline=console=ttyHSL0,115200n8 root=/dev/mmcblk0p13 rootwait rw"
 sudo fastboot flash boot boot-ifc6410-${VERSION}.img
 
-Note: @abootimg@ is a tool to read/write/update Android boot partition, and is available in most standard Linux distribution; simply install the package using your Linux distribution methods. If you are using Ubuntu on your PC, simply run @sudo apt-get install abootimg@.
+Note: @abootimg@ is a tool to read/write/update Android boot partition, and is available in most standard Linux distribution; simply install the package using your Linux distribution methods. If you are using Ubuntu on your PC, simply run:
+
+bc. sudo apt-get install abootimg
 
 h4. Installing the Developer based image
 
@@ -117,13 +120,6 @@ bc. sudo fastboot continue
 Note: The default bootargs enable the kernel messages to be displayed on the serial console.
 
 Once you have a root prompt on the serial console, you have a functional Ubuntu system.
-
-h4. Known issues and limitations
-
-* Sometimes networking does not properly configure the DNS entries during the first boot when using Ethernet, if facing network issues, running @dhclient eth0@ should fix the problem
-* In Gnome, the default sound configuration will use _main speaker_ which is not valid on IFC6410. The two valid sound configurations are _HDMI_ and _Headphones_. To change the sound output device in Gnome, go to the _Sound Settings_ in the main _System Settings_.
-* Few software codecs are installed by default; you might install additional codecs such as @gstreamer1.0-libav@, @gstreamer1.0-plugins-bad@ or @gstreamer1.0-plugins-ugly@.
-* The current thermal management policy is very conservative and the CPUs are quickly throttled down to lower CPU frequency. This will be improved in further releases. To check the thermal related kernel message you can run @dmesg | grep msm_thermal@.
 
 h4. How to get and customize the kernel source code
 
@@ -198,6 +194,15 @@ The SD card or USB drive is now ready to be plugged and used on the target. For 
 bc. abootimg -u boot-ifc6410-${VERSION}.img -c "cmdline=console=ttyHSL0,115200n8 root=/dev/sda1 rootwait rw"
 sudo fastboot flash boot boot-ifc6410-${VERSION}.img
 
+h4. Known issues and limitations
+
+* Sometimes networking does not properly configure the DNS entries during the first boot when using Ethernet, if facing network issues, running @dhclient eth0@ should fix the problem
+* Sometimes the time and date are not set properly during the first boot. Assuming there is network available, you can run @ntpdate ntp.ubuntu.com@ at the command prompt to set the time and date.
+* In Gnome, the default sound configuration will use _main speaker_ which is not valid on IFC6410. The two valid sound configurations are _HDMI_ and _Headphones_. To change the sound output device in Gnome, go to the _Sound Settings_ in the main _System Settings_.
+* In the Gnome login manager, 2 fallback sessions are proposed: using Metacity or Compiz. Compiz is not working, and there is no plan to fix that, as Compiz is obsolete. Metacity is working fine, and provides an altertanive graphical interface that does not require GPU composition.
+* Few software codecs are installed by default; you might install additional codecs such as @gstreamer1.0-libav@, @gstreamer1.0-plugins-bad@ or @gstreamer1.0-plugins-ugly@.
+* The current thermal management policy is very conservative and the CPUs are quickly throttled down to lower CPU frequency. This will be improved in further releases. To check the thermal related kernel message you can run @dmesg | grep msm_thermal@.
+
 h4. Feedback and Support
 
-For any question or support request, please go to http://mydragonboard.org/community/hw-sw-8064/. For any bug or issue it is recommended to provide as much information as possible, and at the very list please include the output of @dpkg -l@ to list all packages installed.
+For any question or support request, please go to "My Dragon Board Community":http://mydragonboard.org/community/hw-sw-8064/. For any bug or issue it is recommended to provide as much information as possible, and at the very list please include the output of @dpkg -l@ to list all packages installed.
