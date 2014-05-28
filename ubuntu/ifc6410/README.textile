@@ -20,8 +20,6 @@ h4. Features
 ** USB2.0 (Mouse, Keyboard, Storage)
 ** Wifi using QCA6234x
 
-*Note: Ubuntu flavoured images released as Linaro Member builds are not for production use, modification or redistribution, but are to be used for evaluation purposes only.*
-
 h4. Download the release binaries
 
 To install the release on the IFC6410 Board, you need to download the following files:
