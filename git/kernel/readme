@@ -1,0 +1,27 @@
+<p>
+  Description of branches in this repository.
+</p>
+<p>
+  Caution, all branches in this tree are subject to regular rebasing and
+  reorganisation.
+</p>
+<table border="1" cellpadding="4" style="border-collapse: collapse">
+  <tr><td><b>tracking-*</b></td>
+    <td>Topic branches for latest Linux release, containing features and patches
+      not yet in mainline.</td>
+  </tr>
+  <tr><td><b><a href="https://git.linaro.org/gitweb?p=landing-teams/working/qualcomm/kernel.git;a=shortlog;h=refs/heads/integration-linux-qcomlt"
+		style="text-decoration:none">integration-linux-qcomlt</a></b></td>
+    <td>Mainline Linux with all topic branches merged in.</td>
+  </tr>
+  <tr><td><b>freedreno/*</b></td>
+    <td>Kernel release for Ubuntu-based (with freedreno support) Linaro member build.</td>
+  </tr>
+  <tr><td><b>inforce/*/*</b></td>
+    <td>Inforce kernel releases, organized by board and BSP version</td>
+  </tr>
+  <tr><td><b><a href="https://git.linaro.org/gitweb?p=landing-teams/working/qualcomm/kernel.git;a=shortlog;h=refs/heads/master"
+		style="text-decoration:none">master</a></b></td>
+    <td>Mainline Linux mirror.</td>
+  </tr>
+</table>
