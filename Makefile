@@ -17,4 +17,4 @@ clean:
 %.textile: %.textile.in vars.mk Makefile
 	@echo "Processing $<"
 	@cp $< $@
-	@perl -p -e 's/##(.*)##/$$ENV{$$1}/eg' < $< > $@
+	@perl -p -e 's/##(\w+)##/$$ENV{$$1}/eg' < $< > $@
