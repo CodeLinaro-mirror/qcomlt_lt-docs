@@ -1,9 +1,19 @@
 The Linaro Qualcomm Landing Team is pleased to announce the new release of the _Snapdragon 600 Linux Platform_ for Inforce IFC6410. The  _Snapdragon 600 Linux Platform_ ##RELEASE## release is an Ubuntu-based Linaro Member Build that provides a _desktop like_ environment using Ubuntu and the Gnome desktop.
 
+h4. What's new in this release
+
+* Graphics stack upgrade from Mesa 10.1 to Mesa 10.2.1 with librdrm 2.4.54, X11 freedreno video driver 1.1.0
+* OpenGL 2.1
+* SATA support, including using SATA for root file system
+* Bug fixed:
+** rsyslog was not starting properly because filesystem permissions were corrupted in /var/log
+** SSH server was missing from the image
+** Ethernet was working at boot with the Gnome image, hence system date was wrong
+
 h4. Features
 
 * Provides a working Ubuntu environment with access to Ubuntu repositories (apt-get) and updates. It is based on Ubuntu ##UBUNTU_REL## (Trusty Tahr).
-* It is based on Linux Kernel v3.4 from "Code Aurora Forum":https://www.codeaurora.org, and proprietary firmware from Inforce IFC6410 Android BSP Rel v1.5.
+* It is based on Linux Kernel v3.4 from "Code Aurora Forum":https://www.codeaurora.org, and proprietary firmware from ##INFORCE_VERSION##.
 * The following prebuilt images are released:
 ** @boot@ image that includes prebuilt kernel and initrd
 ** @developer@ image that includes Ubuntu core packages as well as typical development packages
@@ -11,7 +21,10 @@ h4. Features
 * All images have a pre-configured user called @linaro@, and the password for this user is set to @linaro@
 * The following board features are supported:
 ** Quad Core Krait 300 1.7GHz CPU
-** Adreno 320 GPU, powered by @freedreno@ GPU driver (mesa 10.1)
+** Adreno 320 GPU, powered by @freedreno@ GPU driver
+*** OpenGL 2.1
+*** Mesa 10.2.1
+*** XA support enabled
 ** Cpufreq
 ** Initial, very conservative in-kernel thermal management
 ** Audio playback (analog, digital)
@@ -19,6 +32,10 @@ h4. Features
 ** UART, Ethernet, SD, eMMC, SATA
 ** USB2.0 (Mouse, Keyboard, Storage)
 ** Wifi using QCA6234x
+
+h4. Information about the IFC6410 board
+
+If you need more information about the Inforce IFC6410 board, please check the following "Linaro wiki":https://wiki.linaro.org/Boards/IFC6410. This wiki page provides additional information to setup the board and get started with Ubuntu on the IFC6410 (e.g. customize the kernel, rebuild the images, ...).
 
 h4. Download the release binaries
 
@@ -43,7 +60,7 @@ h4. Managing the proprietary firmware
 To properly use this release, a set of proprietary firmware blobs must be acquired separately from "Inforce Techweb website":http://www.inforcecomputing.com/techweb/ as Linaro is not redistributing them in this release. 
 These firmware blobs are needed for audio, power management, video and graphics support. While it is possible to boot the release without the firmware installed, it is not recommended, as various errors can occur.
 
-For bootloader, kernel and firmware, this release is based on _Inforce IFC6410 Android BSP Rel v 1.5_, which you need to download from Inforce Techweb. The ZIP file @Inforce-IFC6410_AndroidBSP_880160_Rel_Beta_V1.5.zip@ includes all the proprietary firmware blobs required to use this Ubuntu-based Linaro build.
+For bootloader, kernel and firmware, this release is based on _##INFORCE_VERSION##_, which you need to download from Inforce Techweb. The ZIP file @##INFORCE_FILE##@ includes all the proprietary firmware blobs required to use this Ubuntu-based Linaro build.
 
 The Linaro release does not contain any proprietary software and thus provides an _empty_ firmware image. The provided firmware image is only a placeholder for users to install the firmware blobs downloaded from Inforce website. The empty firmware image can be flashed as per the instructions in the next sections; of course some functionality will not work without the proprietary firmware blobs. To install the firmware and get all the features of the release, you should extract the firmware from the Inforce BSP release, install them in the firmware image, and flash the updated firmware image as per the instructions in the next sections.
 
@@ -51,7 +68,7 @@ To install the firmware blobs, first locate the file @proprietary.tar.gz@ in the
 
 bc. mkdir image
 sudo mount -o loop firmware-ifc6410-##VERSION##.img image
-sudo tar xzf proprietary.tar.gz -C image/ --strip-components 8 proprietary/prebuilt/target/product/msm8960/system/etc/firmware/
+sudo tar xzf proprietary.tar.gz -C image/ ##INFORCE_STRIP##
 sudo umount image
 rmdir image
 
@@ -145,38 +162,11 @@ h4. How to get and customize Ubuntu packages source code
 
 This release is based on Ubuntu 14.04 (aka trusty), and it is not possible to use a different Ubuntu release (e.g. it is not possible to downgrade to an older Ubuntu release, nor is it possible to use a newer release, such as the one being currently developed: 14.10).
 
-All the packages installed in the root file system are coming either from Ubuntu archives or from Linaro maintained Personal Packages Archives (PPA). The Linaro PPA used for this release are:
-* "For packages used in all Linaro builds, on all platforms":https://launchpad.net/~linaro-maintainers/+archive/overlay/+packages?field.name_filter=&field.status_filter=published&field.series_filter=trusty
-* "For packages used only for Snapdragon Linux Platform":https://launchpad.net/~linaro-maintainers/+archive/qcom-overlay/+packages?field.name_filter=&field.status_filter=published&field.series_filter=trusty
+For more information, please refer to the "Linaro wiki":https://wiki.linaro.org/Boards/IFC6410#How_to_rebuild_and_customize_any_user_space_Ubuntu_package.
 
-The list of packages that were overlaid by Linaro to run for this Snapdragon Linux Platform release are: mesa, cogl, libdrm, xf86-video-freedreno and alsa-lib. These packages are thus the one maintained in the Linaro PPAs.
+h4. How to install the root filesystem on external storage
 
-Since all packages are maintained in proper archives, it is possible for our users to update their environment with commands such as:
-
-bc. apt-get update
-apt-get upgrade
-
-For some time, Linaro will maintain these PPAs up-to-date, and whenever a new package version (bug fix) is pushed in the Ubuntu archives, the same fix will be applied and uploaded in the Linaro PPAs. If you face any issue after upgrading the installation, please report it.
-
-All user space software is packaged using Ubuntu or Debian packaging process, since Debian is _the rock upon which Ubuntu is built_. As such you can find extensive information about using, patching and building packages in the "Ubuntu packaging guide":http://packaging.ubuntu.com/html or "The Debian New Maintainers Guide ":https://www.debian.org/doc/manuals/maint-guide. If you quickly want to rebuild _any_ package, you can run the following commands to fetch the package source code and install all build dependencies:
-
-bc. apt-get update
-apt-get source <pkg>
-apt-get build-dep <pkg>
-
-Then you can rebuild the package locally with:
-
-bc. cd <pkg-version>
-dpkg-buildpackage -b -us -uc
-
-Notes:
-* you can drop patches in @debian/patches/@ and update @debian/patches/series@ before building with @dpkg-buildpackage@ to customize the source code.
-* all associated @.deb@ files will be located in the root folder, and can be installed in the system with @dpkg -i <pkg>.deb@.
-* all these commands should be executed on the target directly, not on the development host. It is generally _enough_ to build packages natively, on the target platform. For most packages, it is possible to cross compile Ubuntu/Debian packages however this goes beyond the scope of these release notes.
-
-h4. How to install the root filesystem on external SD card or USB
-
-The root file system can be installed on SD card or external USB drive instead of being flashed to the eMMC. The method is to extract the content of the root file system image from the release, and copy it onto a proper partition on an SD card or USB drive, then boot the target platform with the proper @root=@ argument in the bootargs.  The root file system image file is using an Android sparse image format to optimize the file size. To convert a sparse image into a mountable _raw_ image file, and mount it on your host, run:
+The root file system can be installed on SD card, external USB drive or external SATA drive instead of being flashed to the eMMC. The method is to extract the content of the root file system image from the release, and copy it onto a proper partition on an SD card or USB drive, then boot the target platform with the proper @root=@ argument in the bootargs.  The root file system image file is using an Android sparse image format to optimize the file size. To convert a sparse image into a mountable _raw_ image file, and mount it on your host, run:
 
 bc. simg2img linaro-trusty-gnome-ifc6410-##VERSION##.img linaro-trusty-gnome-ifc6410-##VERSION##.img.raw
 mkdir rootfs
@@ -189,15 +179,13 @@ sudo cp -a * /mnt/disk
 
 It is very important to run the copy with admin privileges and with @-a@ in order to preserve files ownership and permission.
 
-The SD card or USB drive is now ready to be plugged and used on the target. For USB drive it is recommended to use externally powered USB drive or through an externally powered USB HUB. When booting with the root file system on USB drive or SD card, the @boot@ partition from the eMMC is still being used for the kernel and initrd. As such you need to update the @boot@ image with the new bootargs, and reflash it. If using a USB drive or SD card with a single partition, the device to boot from will be either @/dev/sda1@ for USB drive or @/dev/mmcblk1p1@ for SD card. For example, for USB drive, run:
+The SD card or USB drive is now ready to be plugged and used on the target. For USB drive it is recommended to use externally powered USB drive or through an externally powered USB HUB. When booting with the root file system on USB drive or SD card, the @boot@ partition from the eMMC is still being used for the kernel and initrd. As such you need to update the @boot@ image with the new bootargs, and reflash it. If using a USB or SATA drive or SD card with a single partition, the device to boot from will be either @/dev/sda1@ for USB drive or @/dev/mmcblk1p1@ for SD card. For example, for USB drive, run:
 
-bc. abootimg -u boot-ifc6410-##VERSION##.img -c "cmdline=console=ttyHSL0,115200n8 root=/dev/sda1 rootwait rw"
+bc. abootimg -u boot-ifc6410-##VERSION##.img -c "cmdline=console=ttyHSL0,115200n8 root=/dev/sda1 rootwait rw text"
 sudo fastboot flash boot boot-ifc6410-##VERSION##.img
 
 h4. Known issues and limitations
 
-* Sometimes networking does not properly configure the DNS entries during the first boot when using Ethernet, if facing network issues, running @dhclient eth0@ should fix the problem
-* Sometimes the time and date are not set properly during the first boot. Assuming there is network available, you can run @ntpdate ntp.ubuntu.com@ at the command prompt to set the time and date.
 * In Gnome, the default sound configuration will use _main speaker_ which is not valid on IFC6410. The two valid sound configurations are _HDMI_ and _Headphones_. To change the sound output device in Gnome, go to the _Sound Settings_ in the main _System Settings_.
 * In the Gnome login manager, 2 fallback sessions are proposed: using Metacity or Compiz. Compiz is not working, and there is no plan to fix that, as Compiz is obsolete. Metacity is working fine, and provides an altertanive graphical interface that does not require GPU composition.
 * Few software codecs are installed by default; you might install additional codecs such as @gstreamer1.0-libav@, @gstreamer1.0-plugins-bad@ or @gstreamer1.0-plugins-ugly@.
