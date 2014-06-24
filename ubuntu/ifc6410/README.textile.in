@@ -2,13 +2,13 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Graphics stack upgrade from Mesa 10.1 to Mesa 10.2.1 with librdrm 2.4.54, X11 freedreno video driver 1.1.0
-* OpenGL 2.1
-* SATA support, including using SATA for root file system
+* The Graphics stack has been upgraded from Mesa 10.1 to Mesa 10.2.1 with librdrm 2.4.54, X11 freedreno video driver 1.1.0
+* Support for OpenGL 2.1
+* SATA support, including using SATA for root file system has been added
 * Bug fixed:
 ** rsyslog was not starting properly because filesystem permissions were corrupted in /var/log
-** SSH server was missing from the image
-** Ethernet was working at boot with the Gnome image, hence system date was wrong
+** SSH server was added to the image
+** Ethernet was not working at boot with the Gnome image, hence system date was wrong
 
 h4. Features
 
@@ -35,7 +35,7 @@ h4. Features
 
 h4. Information about the IFC6410 board
 
-If you need more information about the Inforce IFC6410 board, please check the following "Linaro wiki":https://wiki.linaro.org/Boards/IFC6410. This wiki page provides additional information to setup the board and get started with Ubuntu on the IFC6410 (e.g. customize the kernel, rebuild the images, ...).
+For more information about Linaro's Snapdragon 600 Linux Platform Build and the Inforce IFC6410 board, please check the "Linaro wiki":https://wiki.linaro.org/Boards/IFC6410. This wiki page provides additional information on board setup and getting started with Ubuntu on the IFC6410 (e.g. customize the kernel, rebuild the images, ...).
 
 h4. Download the release binaries
 
