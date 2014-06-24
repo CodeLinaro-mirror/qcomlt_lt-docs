@@ -1,8 +1,8 @@
-The Linaro Qualcomm Landing Team is pleased to announce the new release of the _Snapdragon 600 Linux Platform_ for Inforce IFC6410. The  _Snapdragon 600 Linux Platform_ 14.05 release is an Ubuntu-based Linaro Member Build that provides a _desktop like_ environment using Ubuntu and the Gnome desktop.
+The Linaro Qualcomm Landing Team is pleased to announce the new release of the _Snapdragon 600 Linux Platform_ for Inforce IFC6410. The  _Snapdragon 600 Linux Platform_ ##RELEASE## release is an Ubuntu-based Linaro Member Build that provides a _desktop like_ environment using Ubuntu and the Gnome desktop.
 
 h4. Features
 
-* Provides a working Ubuntu environment with access to Ubuntu repositories (apt-get) and updates. It is based on Ubuntu 14.04 (Trusty Tahr).
+* Provides a working Ubuntu environment with access to Ubuntu repositories (apt-get) and updates. It is based on Ubuntu ##UBUNTU_REL## (Trusty Tahr).
 * It is based on Linux Kernel v3.4 from "Code Aurora Forum":https://www.codeaurora.org, and proprietary firmware from Inforce IFC6410 Android BSP Rel v1.5.
 * The following prebuilt images are released:
 ** @boot@ image that includes prebuilt kernel and initrd
@@ -16,7 +16,7 @@ h4. Features
 ** Initial, very conservative in-kernel thermal management
 ** Audio playback (analog, digital)
 ** HDMI display
-** UART, Ethernet, SD, eMMC
+** UART, Ethernet, SD, eMMC, SATA
 ** USB2.0 (Mouse, Keyboard, Storage)
 ** Wifi using QCA6234x
 
@@ -24,15 +24,15 @@ h4. Download the release binaries
 
 To install the release on the IFC6410 Board, you need to download the following files:
 
-bc. boot-ifc6410-${VERSION}.img.gz
-firmware-ifc6410-${VERSION}.img.gz
+bc. boot-ifc6410-##VERSION##.img.gz
+firmware-ifc6410-##VERSION##.img.gz
 
 and at least one of the following files:
 
-bc. linaro-trusty-developer-ifc6410-${VERSION}.img.gz
-linaro-trusty-gnome-ifc6410-${VERSION}.img.gz
+bc. linaro-trusty-developer-ifc6410-##VERSION##.img.gz
+linaro-trusty-gnome-ifc6410-##VERSION##.img.gz
 
-Where @${VERSION}@ represents the build id is in the form: @TIMESTAMP-BUILD_NUMBER@.
+The build id is in the form: @TIMESTAMP-BUILD_NUMBER@.
 
 All images downloaded from Linaro are compressed files and need to be uncompressed first:
 
@@ -50,20 +50,20 @@ The Linaro release does not contain any proprietary software and thus provides a
 To install the firmware blobs, first locate the file @proprietary.tar.gz@ in the @source@ folder after extracting the Inforce BSP release ZIP file. Then follow the next instructions on how to _loop mount_ the empty firmware image included in the release and inject Inforce's proprietary firmware blobs.
 
 bc. mkdir image
-sudo mount -o loop firmware-ifc6410-${VERSION}.img image
+sudo mount -o loop firmware-ifc6410-##VERSION##.img image
 sudo tar xzf proprietary.tar.gz -C image/ --strip-components 8 proprietary/prebuilt/target/product/msm8960/system/etc/firmware/
 sudo umount image
 rmdir image
 
-The firmware image @firmware-ifc640-${VERSION}@ has been updated, and now contains all the relevant proprietary firmware blobs.
+The firmware image @firmware-ifc640-##VERSION##@ has been updated, and now contains all the relevant proprietary firmware blobs.
 
 h4. Installing the Gnome based image
 
 Connect the IFC6410 to the development host (USB for fastboot, UART for the serial console), and make sure that it is booted in fastboot mode, and waiting for commands, then you can flash the images:
 
-bc. sudo fastboot flash boot boot-ifc6410-${VERSION}.img
-sudo fastboot flash cache firmware-ifc6410-${VERSION}.img
-sudo fastboot flash -S 768M userdata linaro-trusty-gnome-ifc6410-${VERSION}.img
+bc. sudo fastboot flash boot boot-ifc6410-##VERSION##.img
+sudo fastboot flash cache firmware-ifc6410-##VERSION##.img
+sudo fastboot flash -S 768M userdata linaro-trusty-gnome-ifc6410-##VERSION##.img
 
 Note:
 * fastboot should be able to split large files automatically, but it does not work on IFC6410. As such, it is mandatory to add @-S 768M@, when flashing files larger than 768MB.
@@ -88,12 +88,12 @@ bc. start gdm
 
 The login manager window should appear within a few seconds, and you can log with the user @linaro@, using the password @linaro@. If you want to boot directly to the login manager, you can boot the image with different bootargs (e.g. remove the keyword @text@). For example, you can run the following command:
 
-bc. sudo fastboot boot boot-ifc6410-${VERSION}.img -c "console=ttyHSL0,115200n8 root=/dev/mmcblk0p13 rootwait rw"
+bc. sudo fastboot boot boot-ifc6410-##VERSION##.img -c "console=ttyHSL0,115200n8 root=/dev/mmcblk0p13 rootwait rw"
 
 Finally, if you want to make the bootargs change persistent, you can modify the released boot image and reflash it into the @boot@ partition:
 
-bc. abootimg -u boot-ifc6410-${VERSION}.img -c "cmdline=console=ttyHSL0,115200n8 root=/dev/mmcblk0p13 rootwait rw"
-sudo fastboot flash boot boot-ifc6410-${VERSION}.img
+bc. abootimg -u boot-ifc6410-##VERSION##.img -c "cmdline=console=ttyHSL0,115200n8 root=/dev/mmcblk0p13 rootwait rw"
+sudo fastboot flash boot boot-ifc6410-##VERSION##.img
 
 Note: @abootimg@ is a tool to read/write/update Android boot partition, and is available in most standard Linux distribution; simply install the package using your Linux distribution methods. If you are using Ubuntu on your PC, simply run:
 
@@ -103,9 +103,9 @@ h4. Installing the Developer based image
 
 Connect the IFC6410 to the development host (USB for fastboot, UART for the serial console), and make sure that it is booted in fastboot mode, and waiting for commands, then you can flash the images:
 
-bc. sudo fastboot flash boot boot-ifc6410-${VERSION}.img
-sudo fastboot flash cache firmware-ifc6410-${VERSION}.img
-sudo fastboot flash userdata linaro-trusty-developer-ifc6410-${VERSION}.img
+bc. sudo fastboot flash boot boot-ifc6410-##VERSION##.img
+sudo fastboot flash cache firmware-ifc6410-##VERSION##.img
+sudo fastboot flash userdata linaro-trusty-developer-ifc6410-##VERSION##.img
 
 Note:
 * the root file system must be flashed in the @userdata@ partition, and the boot image must be flashed in the @boot@ partition, otherwise the system will not boot.
@@ -127,7 +127,7 @@ The Linux kernel used in this release is available via tags in the Linaro Qualco
 
 bc. https://git.linaro.org/landing-teams/working/qualcomm/kernel.git
 git://git.linaro.org/landing-teams/working/qualcomm/kernel.git
-tag: ubuntu-ifc6410-14.05
+tag: ubuntu-ifc6410-##RELEASE##
 defconfig: ifc6410_defconfig
 
 The kernel compresssed image (zImage) is located in the @boot@ image and partition and the kernel modules are installed in the root file system. It is possible for a user to rebuild the kernel and run a custom kernel image instead of the released kernel. You can build the kernel using any recent GCC release using the git tree, tag and defconfig mentioned above. To boot a custom @zImage@ once, you can run the following @fastboot@ command:
@@ -138,8 +138,8 @@ If you have followed these instructions, the root file system was flashed into t
 
 If you want to permanently use a custom @zImage@, you can update the boot image and reflash it into the @boot@ partition:
 
-bc. abootimg -u boot-ifc6410-${VERSION}.img -k zImage
-sudo fastboot flash boot boot-ifc6410-${VERSION}.img
+bc. abootimg -u boot-ifc6410-##VERSION##.img -k zImage
+sudo fastboot flash boot boot-ifc6410-##VERSION##.img
 
 h4. How to get and customize Ubuntu packages source code
 
@@ -178,9 +178,9 @@ h4. How to install the root filesystem on external SD card or USB
 
 The root file system can be installed on SD card or external USB drive instead of being flashed to the eMMC. The method is to extract the content of the root file system image from the release, and copy it onto a proper partition on an SD card or USB drive, then boot the target platform with the proper @root=@ argument in the bootargs.  The root file system image file is using an Android sparse image format to optimize the file size. To convert a sparse image into a mountable _raw_ image file, and mount it on your host, run:
 
-bc. simg2img linaro-trusty-gnome-ifc6410-${VERSION}.img linaro-trusty-gnome-ifc6410-${VERSION}.img.raw
+bc. simg2img linaro-trusty-gnome-ifc6410-##VERSION##.img linaro-trusty-gnome-ifc6410-##VERSION##.img.raw
 mkdir rootfs
-sudo mount -o loop linaro-trusty-gnome-ifc6410-${VERSION}.img.raw rootfs
+sudo mount -o loop linaro-trusty-gnome-ifc6410-##VERSION##.img.raw rootfs
 
 Note that @simg2img@ is available in most standard Linux distribution; simply install the package using your Linux distribution methods. If you are using Ubuntu on your PC, simply run @sudo apt-get install android-tools-fsutils@. Assuming the SD card or USB drive that should contain the root file system is properly formatted as ext4 partition and mounted on your host as @/mnt/disk@, you can copy the content of the image with:
 
@@ -191,8 +191,8 @@ It is very important to run the copy with admin privileges and with @-a@ in orde
 
 The SD card or USB drive is now ready to be plugged and used on the target. For USB drive it is recommended to use externally powered USB drive or through an externally powered USB HUB. When booting with the root file system on USB drive or SD card, the @boot@ partition from the eMMC is still being used for the kernel and initrd. As such you need to update the @boot@ image with the new bootargs, and reflash it. If using a USB drive or SD card with a single partition, the device to boot from will be either @/dev/sda1@ for USB drive or @/dev/mmcblk1p1@ for SD card. For example, for USB drive, run:
 
-bc. abootimg -u boot-ifc6410-${VERSION}.img -c "cmdline=console=ttyHSL0,115200n8 root=/dev/sda1 rootwait rw"
-sudo fastboot flash boot boot-ifc6410-${VERSION}.img
+bc. abootimg -u boot-ifc6410-##VERSION##.img -c "cmdline=console=ttyHSL0,115200n8 root=/dev/sda1 rootwait rw"
+sudo fastboot flash boot boot-ifc6410-##VERSION##.img
 
 h4. Known issues and limitations
 

@@ -1,0 +1,3 @@
+export RELEASE:=14.06
+export VERSION:=20140620-18
+export UBUNTU_REL:=14.04

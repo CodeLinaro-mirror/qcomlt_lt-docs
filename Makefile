@@ -1,12 +1,20 @@
 include ubuntu/ifc6410/Makefile
+include vars.mk
 
-OUT=$(subst .textile,.html,$(TEXTILE))
+HTML=$(subst .textile,.html,$(TEXTILE))
 
-all: $(OUT)
+textile: $(TEXTILE)
+html: $(HTML)
 
 clean:
-	rm -f $(OUT)
+	rm -f $(HTML) $(TEXTILE)
 
+.PRECIOUS: %.textile
 %.html: %.textile
 	@echo "Processing $<"
 	@python -c "import sys,textile; print textile.textile(sys.stdin.read())" < $<  > $@
+
+%.textile: %.textile.in vars.mk Makefile
+	@echo "Processing $<"
+	@cp $< $@
+	@perl -p -e 's/##(.*)##/$$ENV{$$1}/eg' < $< > $@
