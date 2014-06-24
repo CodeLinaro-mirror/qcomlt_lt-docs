@@ -12,6 +12,8 @@ h4. What's new in this release
 
 h4. Features
 
+The following features are currently supported by the ##RELEASE## version of the Snapdragon 600 Linux Platform for Inforce IFC6410:
+
 * Provides a working Ubuntu environment with access to Ubuntu repositories (apt-get) and updates. It is based on Ubuntu ##UBUNTU_REL## (Trusty Tahr).
 * It is based on Linux Kernel v3.4 from "Code Aurora Forum":https://www.codeaurora.org, and proprietary firmware from ##INFORCE_VERSION##.
 * The following prebuilt images are released:
