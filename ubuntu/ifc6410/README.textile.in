@@ -241,6 +241,18 @@ h4. Known issues and limitations
 * In the Gnome login manager, 2 fallback sessions are proposed: using Metacity or Compiz. Compiz is not working, and there is no plan to fix that, as Compiz is obsolete. Metacity is working fine, and provides an altertanive graphical interface that does not require GPU composition.
 * Few software codecs are installed by default; you might install additional codecs such as  @gstreamer1.0-plugins-bad@ or @gstreamer1.0-plugins-ugly@.
 * The current thermal management policy is very conservative and the CPUs are quickly throttled down to lower CPU frequency. This will be improved in further releases. To check the thermal related kernel message you can run @dmesg | grep msm_thermal@.
+* The developer image does not include the the Linaro Qualcomm overlay by default, unlike the Gnome image. If you need to install packages overlaid by Linaro, once you have booted the developer image, you need to create the file @/etc/apt/sources.list.d/linaro-maintainers-qcom-##UBUNTU_REL_NICK##.list@ with the following content:
+
+bc. deb http://ppa.launchpad.net/linaro-maintainers/qcom-overlay/ubuntu ##UBUNTU_REL_NICK## main
+deb-src http://ppa.launchpad.net/linaro-maintainers/qcom-overlay/ubuntu ##UBUNTU_REL_NICK## main
+
+* If you mix and match Gstreamer 1.2 and 1.4 packages on your system you might end up with some @dpkg@ dependency issues. It can happen if you install @gstreamer1.0-plugins-good@ or @gstreamer1.0-plugins-bad@ before doing @sudo apt-get update@ for example. In this case the following commands should resolve the conflicts:
+
+bc. sudo apt-get update
+sudo apt-get purge gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-0 gstreamer1.0-plugins-bad-videoparsers gstreamer1.0-plugins-bad-faad
+sudo apt-get install gstreamer1.0-plugins-good
+sudo apt-get purge libgstreamer-plugins-good1.0-0
+sudo apt-get install gstreamer1.0-plugins-bad
 
 h4. Feedback and Support
 
