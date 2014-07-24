@@ -2,13 +2,13 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* The Graphics stack has been upgraded from Mesa 10.1 to Mesa 10.2.1 with librdrm 2.4.54, X11 freedreno video driver 1.1.0
-* Support for OpenGL 2.1
-* SATA support, including using SATA for root file system has been added
+* The v3.4 Linux kernel is based off Inforce BSP v2.0.
+* The interactive governor is no longer used by default, and ondemand governor is used instead.
+* Gstreamer components have been upgraded to v1.4, the core Gstreamer packages are installed in the desktop image by default, and non essential packages are available in the Linaro Qualcomm overlay PPA.
+* A C sample test application is provided to use the video hardware decoder (VIDC), with support for MPEG4 and H264, for more information, read the section below called "Multimedia use cases".
+* A new bug tracking system has been put in place for all Linaro projects, all issues with this release should now be reported using the Linaro bug tracking system. More information at the end of the release notes.
 * Bug fixed:
-** rsyslog was not starting properly because filesystem permissions were corrupted in /var/log
-** SSH server was added to the image
-** Ethernet was not working at boot with the Gnome image, hence system date was wrong
+** gstreamer1.0-libav was missing from the image
 
 h4. Features
 
@@ -21,19 +21,20 @@ The following features are currently supported by the ##RELEASE## version of the
 ** @developer@ image that includes Ubuntu core packages as well as typical development packages
 ** @gnome@ image that includes a minimal Gnome Shell environment GUI
 * All images have a pre-configured user called @linaro@, and the password for this user is set to @linaro@
+* The root file system can be installed on eMMC or any other external media such as USB, SD card, SATA.
 * The following board features are supported:
 ** Quad Core Krait 300 1.7GHz CPU
 ** Adreno 320 GPU, powered by @freedreno@ GPU driver
 *** OpenGL 2.1
 *** Mesa 10.2.1
-*** XA support enabled
+*** xf86-video-freedreno driver v1.1.0, with XA support enabled
 ** Cpufreq
 ** Initial, very conservative in-kernel thermal management
 ** Audio playback (analog, digital)
 ** HDMI display
 ** UART, Ethernet, SD, eMMC, SATA
 ** USB2.0 (Mouse, Keyboard, Storage)
-** Wifi using QCA6234x
+** Wifi using QCA6234x, using a backport of the Atheros ath6kl driver, instead of using compat-wireless
 
 h4. Information about the IFC6410 board
 
@@ -118,6 +119,54 @@ Note: @abootimg@ is a tool to read/write/update Android boot partition, and is a
 
 bc. sudo apt-get install abootimg
 
+h4. Multimedia use cases
+
+A package called @vidctest@ is released in the Linaro PPA, and can be installed on the board with:
+
+bc. sudo apt-get update
+sudo apt-get install vidctest
+
+This aplication provides a sample C code to use the hardware video decoders. Unlike Android where OpenMax APIs are used to instantiate and use video codecs, the Snapdragon Linux Platform is using directly the kernel driver interface, called @vidc@. The test application is using ION to allocate video buffers, and directly controls the video hardware using VIDC @ioctl@. The test application does not render the output video frames, instead the output frames are dumped into a file called @output.yuv@. The output frames contain raw video data, using NV12 tiled format. 
+
+The support for this non standard raw video format has been added to Gstreamer 1.4 which is the main reason why Gstreamer 1.4 is the version used in this release. This raw video format is depicted in details "here":http://linuxtv.org/downloads/v4l-dvb-apis/re31.html. You can use Gstreamer to generate a raw video frame test pattern using this format and render in a X11 window. To do so, you first need to install the following packages on the board:
+
+bc. sudo apt-get update
+sudo apt-get install gstreamer1.0-tools gstreamer1.0-plugins-bad
+
+Then you can run the following commands from the root console prompt, that first initialize a minimal X11 window manager:
+
+bc. export DISPLAY=:0
+X&
+metacity&
+gst-launch-1.0 videotestsrc ! video/x-raw,format=NV12_64Z32,width=1280,height=720 ! videoconvert ! ximagesink
+
+This Gstreamer application will generate raw video frames and render them in an X11 window. The scaling and color conversion are all done using the CPU, as you can see from the CPU load. Gstreamer also provides another video sink that can be used as an alternative: @glimagesink@. This Gstreamer video sink is working fine with this release, and it uses the GPU, through the freedreno driver to render the raw video frames:
+
+bc. gst-launch-1.0 videotestsrc ! video/x-raw,format=NV12_64Z32,width=1280,height=720 ! videoconvert ! glimagesink
+
+In this case the CPU is used for the conversion from NV12 tiled format to raw un-tiled YUV, and the GPU is used for scaling and color converstion, you can check the CPU load is much less.
+
+To decode a video file using @vidctest@ application, you first need to download a video file sample, such as the infamous "Big Buck Bunny":http://www.bigbuckbunny.org/index.php/download/. You can then decode the file on the board using the following command:
+
+bc. sudo vidctest 1 <path to video file>
+
+The entire file is decoded and a file called @output.yuv@ is created. You may decide to abort the decoding after a few hundreds frame, since the output file size grows very quickly. You can then render the output file using the following Gstreamer application:
+
+bc. gst-launch-1.0 filesrc location=output.yuv ! videoparse format=nv12-64z32 width=1280 height=720  ! videoconvert ! glimagesink
+
+The width and heigth parameters must be changed based on the original video resolution.
+
+Note: there is a limitation currently when rendering from a file like in the above application. The alignment between the Luma and Chroma planes in the raw video buffer might differ with what Gstreamer is expecting, depending on the video resolution. For a correct visual rendering it is recommended to use 1280x720 resolution for now. The rationale is the following: the VIDC decoder requires that both the Luma and the Chroma planes are aligned on 8kb boundary, while the buffer format in Gstreamer expects them to be aligned on 4kb. As such depending on the size of the Luma plane in bytes, Gstreamer will read the Chroma properly or not. To ensure this condition is met, the Luma plane size in bytes must be a multiple of 8kb, so that the Chroma plane is aligned with both 8kb and 4kb. The size of the Luma plane for this raw video tiled buffer format is @ROUND(width, 128) * ROUND(height, 32)@. For example, for 1280x720, it gives: @ROUND(1280, 128) * ROUND(720, 32)@ which is @1280 * 736@ which is a multiple of 8192 (8kb). If you use a resolution that does not meet this criteria the rendering will be distorted.
+
+In the upcoming releases, support for decoding with Gstreamer will be added, and none of limitations above will exist. The main puropose of this release is to provide an early/alpha access to decoding using Qualcomm video hardware acceleration. Several enhancements are being discussed, such as adding support for the Gallium OpenMax video state tracker, or getting rid of the dependency on ION memory allocation.
+
+The source code for the @vidctest@ application is available in the following git "tree":https://git.linaro.org/landing-teams/working/qualcomm/vidctest.git, and it can be built using the following commands:
+
+bc. sudo apt-get install build-essential autoconf git libavformat-dev libavutil-dev libavcodec-dev
+git clone https://git.linaro.org/landing-teams/working/qualcomm/vidctest.git
+./autogen.sh
+make
+
 h4. Installing the Developer based image
 
 Connect the IFC6410 to the development host (USB for fastboot, UART for the serial console), and make sure that it is booted in fastboot mode, and waiting for commands, then you can flash the images:
@@ -164,7 +213,7 @@ h4. How to get and customize Ubuntu packages source code
 
 This release is based on Ubuntu 14.04 (aka trusty), and it is not possible to use a different Ubuntu release (e.g. it is not possible to downgrade to an older Ubuntu release, nor is it possible to use a newer release, such as the one being currently developed: 14.10).
 
-For more information, please refer to the "Linaro wiki":https://wiki.linaro.org/Boards/IFC6410#How_to_rebuild_and_customize_any_user_space_Ubuntu_package.
+For more information, please refer to the "Linaro wiki":https://wiki.linaro.org/Boards/IFC6410/LinaroUbuntu#rebuilduserspace.
 
 h4. How to install the root filesystem on external storage
 
@@ -190,9 +239,9 @@ h4. Known issues and limitations
 
 * In Gnome, the default sound configuration will use _main speaker_ which is not valid on IFC6410. The two valid sound configurations are _HDMI_ and _Headphones_. To change the sound output device in Gnome, go to the _Sound Settings_ in the main _System Settings_.
 * In the Gnome login manager, 2 fallback sessions are proposed: using Metacity or Compiz. Compiz is not working, and there is no plan to fix that, as Compiz is obsolete. Metacity is working fine, and provides an altertanive graphical interface that does not require GPU composition.
-* Few software codecs are installed by default; you might install additional codecs such as @gstreamer1.0-libav@, @gstreamer1.0-plugins-bad@ or @gstreamer1.0-plugins-ugly@.
+* Few software codecs are installed by default; you might install additional codecs such as  @gstreamer1.0-plugins-bad@ or @gstreamer1.0-plugins-ugly@.
 * The current thermal management policy is very conservative and the CPUs are quickly throttled down to lower CPU frequency. This will be improved in further releases. To check the thermal related kernel message you can run @dmesg | grep msm_thermal@.
 
 h4. Feedback and Support
 
-For any question or support request, please go to "My Dragon Board Community":http://mydragonboard.org/community/hw-sw-8064/. For any bug or issue it is recommended to provide as much information as possible, and at the very list please include the output of @dpkg -l@ to list all packages installed.
+Please submit any question or issues to the "Linaro bug tracking system":https://bugs.linaro.org/. To submit a bug, select "File a Bug", then Product: "Qualcomm LT". Bugs will be reviewed and prioritized by the team. For any bug report it is recommended to provide as much information as possible, and at the very list please include the name of the release you are using, the output of @dpkg -l@ to list all packages installed, as well, as the boot log (output of @dmesg@).
