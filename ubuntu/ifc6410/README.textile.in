@@ -14,7 +14,7 @@ h4. Features
 
 The following features are currently supported by the ##RELEASE## version of the Snapdragon 600 Linux Platform for Inforce IFC6410:
 
-* Provides a working Ubuntu environment with access to Ubuntu repositories (apt-get) and updates. It is based on Ubuntu ##UBUNTU_REL## (Trusty Tahr).
+* Provides a working Ubuntu environment with access to Ubuntu repositories (apt-get) and updates. It is based on Ubuntu ##UBUNTU_REL## (aka ##UBUNTU_REL_NICK##).
 * It is based on Linux Kernel v3.4 from "Code Aurora Forum":https://www.codeaurora.org, and proprietary firmware from ##INFORCE_VERSION##.
 * The following prebuilt images are released:
 ** @boot@ image that includes prebuilt kernel and initrd
@@ -49,8 +49,8 @@ firmware-ifc6410-##VERSION##.img.gz
 
 and at least one of the following files:
 
-bc. linaro-trusty-developer-ifc6410-##VERSION##.img.gz
-linaro-trusty-gnome-ifc6410-##VERSION##.img.gz
+bc. linaro-##UBUNTU_REL_NICK##-developer-ifc6410-##VERSION##.img.gz
+linaro-##UBUNTU_REL_NICK##-gnome-ifc6410-##VERSION##.img.gz
 
 The build id is in the form: @TIMESTAMP-BUILD_NUMBER@.
 
@@ -83,7 +83,7 @@ Connect the IFC6410 to the development host (USB for fastboot, UART for the seri
 
 bc. sudo fastboot flash boot boot-ifc6410-##VERSION##.img
 sudo fastboot flash cache firmware-ifc6410-##VERSION##.img
-sudo fastboot flash -S 768M userdata linaro-trusty-gnome-ifc6410-##VERSION##.img
+sudo fastboot flash -S 768M userdata linaro-##UBUNTU_REL_NICK##-gnome-ifc6410-##VERSION##.img
 
 Note:
 * fastboot should be able to split large files automatically, but it does not work on IFC6410. As such, it is mandatory to add @-S 768M@, when flashing files larger than 768MB.
@@ -173,7 +173,7 @@ Connect the IFC6410 to the development host (USB for fastboot, UART for the seri
 
 bc. sudo fastboot flash boot boot-ifc6410-##VERSION##.img
 sudo fastboot flash cache firmware-ifc6410-##VERSION##.img
-sudo fastboot flash userdata linaro-trusty-developer-ifc6410-##VERSION##.img
+sudo fastboot flash userdata linaro-##UBUNTU_REL_NICK##-developer-ifc6410-##VERSION##.img
 
 Note:
 * the root file system must be flashed in the @userdata@ partition, and the boot image must be flashed in the @boot@ partition, otherwise the system will not boot.
@@ -211,7 +211,7 @@ sudo fastboot flash boot boot-ifc6410-##VERSION##.img
 
 h4. How to get and customize Ubuntu packages source code
 
-This release is based on Ubuntu 14.04 (aka trusty), and it is not possible to use a different Ubuntu release (e.g. it is not possible to downgrade to an older Ubuntu release, nor is it possible to use a newer release, such as the one being currently developed: 14.10).
+This release is based on Ubuntu ##UBUNTU_REL## (aka ##UBUNTU_REL_NICK##), and it is not possible to use a different Ubuntu release (e.g. it is not possible to downgrade to an older Ubuntu release, nor is it possible to use a newer release, such as the one being currently developed).
 
 For more information, please refer to the "Linaro wiki":https://wiki.linaro.org/Boards/IFC6410/LinaroUbuntu#rebuilduserspace.
 
@@ -219,9 +219,9 @@ h4. How to install the root filesystem on external storage
 
 The root file system can be installed on SD card, external USB drive or external SATA drive instead of being flashed to the eMMC. The method is to extract the content of the root file system image from the release, and copy it onto a proper partition on an SD card or USB drive, then boot the target platform with the proper @root=@ argument in the bootargs.  The root file system image file is using an Android sparse image format to optimize the file size. To convert a sparse image into a mountable _raw_ image file, and mount it on your host, run:
 
-bc. simg2img linaro-trusty-gnome-ifc6410-##VERSION##.img linaro-trusty-gnome-ifc6410-##VERSION##.img.raw
+bc. simg2img linaro-##UBUNTU_REL_NICK##-gnome-ifc6410-##VERSION##.img linaro-##UBUNTU_REL_NICK##-gnome-ifc6410-##VERSION##.img.raw
 mkdir rootfs
-sudo mount -o loop linaro-trusty-gnome-ifc6410-##VERSION##.img.raw rootfs
+sudo mount -o loop linaro-##UBUNTU_REL_NICK##-gnome-ifc6410-##VERSION##.img.raw rootfs
 
 Note that @simg2img@ is available in most standard Linux distribution; simply install the package using your Linux distribution methods. If you are using Ubuntu on your PC, simply run @sudo apt-get install android-tools-fsutils@. Assuming the SD card or USB drive that should contain the root file system is properly formatted as ext4 partition and mounted on your host as @/mnt/disk@, you can copy the content of the image with:
 
