@@ -3,7 +3,7 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 h4. What's new in this release
 
 * The v3.4 Linux kernel is based off Inforce BSP v2.0.
-* The interactive governor is no longer used by default, and ondemand governor is used instead.
+* The _interactive_ cpufreq governor is no longer used by default, and _ondemand_ cpufreq governor is used instead.
 * Gstreamer components have been upgraded to v1.4, the core Gstreamer packages are installed in the desktop image by default, and non essential packages are available in the Linaro Qualcomm overlay PPA.
 * A C sample test application is provided to use the video hardware decoder (VIDC), with support for MPEG4 and H264, for more information, read the section below called "Multimedia use cases".
 * A new bug tracking system has been put in place for all Linaro projects, all issues with this release should now be reported using the Linaro bug tracking system. More information at the end of the release notes.
@@ -256,4 +256,6 @@ sudo apt-get install gstreamer1.0-plugins-bad
 
 h4. Feedback and Support
 
-Please submit any question or issues to the "Linaro bug tracking system":https://bugs.linaro.org/. To submit a bug, select "File a Bug", then Product: "Qualcomm LT". Bugs will be reviewed and prioritized by the team. For any bug report it is recommended to provide as much information as possible, and at the very list please include the name of the release you are using, the output of @dpkg -l@ to list all packages installed, as well, as the boot log (output of @dmesg@).
+For general question or support request, please go to "My Dragon Board Community":http://mydragonboard.org/community/hw-sw-8064/.
+
+For any bug related to the Linaro Member Build, please submit issues to the "Linaro bug tracking system":https://bugs.linaro.org/. To submit a bug, select "File a Bug", then Product: "Qualcomm LT". Bugs will be reviewed and prioritized by the team. For any bug report it is recommended to provide as much information as possible, and at the very list please include the name of the release you are using, the output of @dpkg -l@ to list all packages installed, as well, as the boot log (output of @dmesg@).
