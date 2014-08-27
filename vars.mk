@@ -1,5 +1,5 @@
-export RELEASE:=14.07
-export VERSION:=20140722-23
+export RELEASE:=14.08
+export VERSION:=20140826-25
 export UBUNTU_REL:=14.04
 export UBUNTU_REL_NICK:=trusty
 export INFORCE_VERSION:=Inforce IFC6410 Android BSP Rel v1.5

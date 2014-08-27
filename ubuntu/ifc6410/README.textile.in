@@ -2,13 +2,12 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* The v3.4 Linux kernel is based off Inforce BSP v2.0.
-* The _interactive_ cpufreq governor is no longer used by default, and _ondemand_ cpufreq governor is used instead.
-* Gstreamer components have been upgraded to v1.4, the core Gstreamer packages are installed in the desktop image by default, and non essential packages are available in the Linaro Qualcomm overlay PPA.
-* A C sample test application is provided to use the video hardware decoder (VIDC), with support for MPEG4 and H264, for more information, read the section below called "Multimedia use cases".
-* A new bug tracking system has been put in place for all Linaro projects, all issues with this release should now be reported using the Linaro bug tracking system. More information at the end of the release notes.
+* Mesa was upgraded to 10.2.6 stable release
+* librdrm was upgraded to 2.4.56
+* The KMS/DRM kernel subsystem from v3.16 was backported to bring bug fixes and enhancements for freedreno driver
+* MSM Watchdog kernel feature was disabled to avoid unexpected lockup during _developer_ use cases (large compilation, large amount of debug traces, ...)
 * Bug fixed:
-** gstreamer1.0-libav was missing from the image
+** N/A
 
 h4. Features
 
@@ -26,15 +25,16 @@ The following features are currently supported by the ##RELEASE## version of the
 ** Quad Core Krait 300 1.7GHz CPU
 ** Adreno 320 GPU, powered by @freedreno@ GPU driver
 *** OpenGL 2.1
-*** Mesa 10.2.1
+*** Mesa 10.2.6
 *** xf86-video-freedreno driver v1.1.0, with XA support enabled
-** Cpufreq
+** Cpufreq, using ondemand governor by default
 ** Initial, very conservative in-kernel thermal management
 ** Audio playback (analog, digital)
 ** HDMI display
 ** UART, Ethernet, SD, eMMC, SATA
 ** USB2.0 (Mouse, Keyboard, Storage)
 ** Wifi using QCA6234x, using a backport of the Atheros ath6kl driver, instead of using compat-wireless
+* A C sample test application is provided to use the video hardware decoder (VIDC), with support for MPEG4 and H264, for more information, read the section below called "Multimedia use cases".
 
 h4. Information about the IFC6410 board
 
