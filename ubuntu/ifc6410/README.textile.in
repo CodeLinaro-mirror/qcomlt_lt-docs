@@ -2,12 +2,12 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Mesa was upgraded to 10.2.6 stable release
-* librdrm was upgraded to 2.4.56
-* The KMS/DRM kernel subsystem from v3.16 was backported to bring bug fixes and enhancements for freedreno driver
-* MSM Watchdog kernel feature was disabled to avoid unexpected lockup during _developer_ use cases (large compilation, large amount of debug traces, ...)
+* Improved thermal management support
+* Support for IFC6410 Rev A1
+* Added support for Compulab COM CM-QS600 (through SBC-QS600)
 * Bug fixed:
-** N/A
+** "CONFIG_NFSD is disabled":https://bugs.linaro.org/show_bug.cgi?id=611
+** "Analog audio is not heard on the August codedrop for 6410":https://bugs.linaro.org/show_bug.cgi?id=666
 
 h4. Features
 
@@ -28,7 +28,7 @@ The following features are currently supported by the ##RELEASE## version of the
 *** Mesa 10.2.6
 *** xf86-video-freedreno driver v1.1.0, with XA support enabled
 ** Cpufreq, using ondemand governor by default
-** Initial, very conservative in-kernel thermal management
+** In-kernel thermal management
 ** Audio playback (analog, digital)
 ** HDMI display
 ** UART, Ethernet, SD, eMMC, SATA
@@ -258,4 +258,6 @@ h4. Feedback and Support
 
 For general question or support request, please go to "My Dragon Board Community":http://mydragonboard.org/community/hw-sw-8064/.
 
-For any bug related to the Linaro Member Build, please submit issues to the "Linaro bug tracking system":https://bugs.linaro.org/. To submit a bug, select "File a Bug", then Product: "Qualcomm LT". Bugs will be reviewed and prioritized by the team. For any bug report it is recommended to provide as much information as possible, and at the very list please include the name of the release you are using, the output of @dpkg -l@ to list all packages installed, as well, as the boot log (output of @dmesg@).
+For any bug related to the Linaro Member Build, please submit issues to the "Linaro bug tracking system":https://bugs.linaro.org/. To submit a bug, select "File a Bug", then Product: "Qualcomm LT", or simply follow this "link":https://bugs.linaro.org/enter_bug.cgi?product=Qualcomm%20LT.
+
+Bugs will be reviewed and prioritized by the team. For any bug report it is recommended to provide as much information as possible, and at the very list please include the name of the release you are using, the output of @dpkg -l@ to list all packages installed, as well, as the boot log (output of @dmesg@).
