@@ -5,6 +5,7 @@ h4. What's new in this release
 * Improved thermal management support
 * Support for IFC6410 Rev A1
 * Added support for Compulab COM CM-QS600 (through SBC-QS600)
+* Support for Android Debug Bridge (adb)
 * Bug fixed:
 ** "CONFIG_NFSD is disabled":https://bugs.linaro.org/show_bug.cgi?id=611
 ** "Analog audio is not heard on the August codedrop for 6410":https://bugs.linaro.org/show_bug.cgi?id=666
@@ -21,7 +22,11 @@ The following features are currently supported by the ##RELEASE## version of the
 ** @gnome@ image that includes a minimal Gnome Shell environment GUI
 * All images have a pre-configured user called @linaro@, and the password for this user is set to @linaro@
 * The root file system can be installed on eMMC or any other external media such as USB, SD card, SATA.
-* The following board features are supported:
+* Android Debug Bridge (adb) can be used to connect to the target
+* The following Snapdragon 600 based boards are supported:
+** Inforce IFC6410 Rev P1 and A1, Inforce IFC6412
+** Compulab CM-QS600
+* The following Snapdragon 600 features are supported:
 ** Quad Core Krait 300 1.7GHz CPU
 ** Adreno 320 GPU, powered by @freedreno@ GPU driver
 *** OpenGL 2.1
@@ -235,12 +240,20 @@ The SD card or USB drive is now ready to be plugged and used on the target. For 
 bc. abootimg -u boot-ifc6410-##VERSION##.img -c "cmdline=console=ttyHSL0,115200n8 root=/dev/sda1 rootwait rw text"
 sudo fastboot flash boot boot-ifc6410-##VERSION##.img
 
+h4. Android Debug Bridge
+
+adb can be used to connect to the target, for example it can be used to reboot the board into fastboot mode once the boot partition has been flashed. For more information about how to configure adb on the target, please refer to the "Linaro wiki":https://wiki.linaro.org/Boards/IFC6410/LinaroUbuntu#How_to_install_setup_and_use_Android_ADB.
+
 h4. Known issues and limitations
 
 * In Gnome, the default sound configuration will use _main speaker_ which is not valid on IFC6410. The two valid sound configurations are _HDMI_ and _Headphones_. To change the sound output device in Gnome, go to the _Sound Settings_ in the main _System Settings_.
 * In the Gnome login manager, 2 fallback sessions are proposed: using Metacity or Compiz. Compiz is not working, and there is no plan to fix that, as Compiz is obsolete. Metacity is working fine, and provides an altertanive graphical interface that does not require GPU composition.
 * Few software codecs are installed by default; you might install additional codecs such as  @gstreamer1.0-plugins-bad@ or @gstreamer1.0-plugins-ugly@.
 * The current thermal management policy is very conservative and the CPUs are quickly throttled down to lower CPU frequency. This will be improved in further releases. To check the thermal related kernel message you can run @dmesg | grep msm_thermal@.
+* Once you have flashed the boot partition with a valid boot image, the board will automatically boot that image when powered on. To avoid automatically booting you can jumper the board as explained in this "page":http://mydragonboard.org/2013/forcing-ifc6410-into-fastboot/. If you cannot use this method and still needs to reboot into fastboot mode, you can erase the boot partition on a running target using the following command:
+
+bc. sudo cat /dev/zero > /dev/mmcblk0p7
+
 * The developer image does not include the the Linaro Qualcomm overlay by default, unlike the Gnome image. If you need to install packages overlaid by Linaro, once you have booted the developer image, you need to create the file @/etc/apt/sources.list.d/linaro-maintainers-qcom-##UBUNTU_REL_NICK##.list@ with the following content:
 
 bc. deb http://ppa.launchpad.net/linaro-maintainers/qcom-overlay/ubuntu ##UBUNTU_REL_NICK## main
