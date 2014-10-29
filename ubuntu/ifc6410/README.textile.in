@@ -205,13 +205,14 @@ A very first version of Gstreamer video decoder plugin is now available. It is n
 
 Assuming you have installed the Gnome image, the following instructions can be used to compile the plugin:
 
-bc.sudo apt-get install build-essential git autotools-dev autoconf libtool libgstreamer-plugins-base1.0-dev
+bc. sudo apt-get install build-essential git autotools-dev autoconf libtool libgstreamer-plugins-base1.0-dev
 git clone http://git.linaro.org/landing-teams/working/qualcomm/gst-plugin-qcvideo.git
 cd gst-plugin-qcvideo/
 ./autogen.sh
 make
 
 To use the plugin, you can use the following commands
+
 bc. sudo apt-get install gstreamer1.0-tools gstreamer1.0-plugins-bad
 export GST_PLUGIN_PATH=`pwd`/src/.libs
 X&
