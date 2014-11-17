@@ -14,8 +14,12 @@
 		style="text-decoration:none">integration-linux-qcomlt</a></b></td>
     <td>Mainline Linux with all topic branches merged in.</td>
   </tr>
+  <tr><td><b>release/qcomlt-VERSION</b></td>
+    <td>Kernel release for Ubuntu-based Linaro member build using Linux kernel VERSION.</td>
+  </tr>
   <tr><td><b>freedreno/*</b></td>
-    <td>Kernel release for Ubuntu-based (with freedreno support) Linaro member build.</td>
+    <td>Kernel release for Ubuntu-based (with freedreno support) Linaro member
+      build using Linux kernel v3.4.</td>
   </tr>
   <tr><td><b>inforce/*/*</b></td>
     <td>Inforce kernel releases, organized by board and BSP version</td>
