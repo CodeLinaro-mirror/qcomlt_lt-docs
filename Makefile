@@ -1,4 +1,4 @@
-include ubuntu/snapdragon/Makefile
+include ubuntu/boards/snapdragon/Makefile
 include vars.mk
 
 HTML=$(subst .textile,.html,$(TEXTILE))
