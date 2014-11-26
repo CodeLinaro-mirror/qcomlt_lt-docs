@@ -1,5 +1,5 @@
 export RELEASE:=14.11
-export VERSION:=20141124-54
+export VERSION:=20141126-56
 export UBUNTU_REL:=14.10
 export UBUNTU_REL_NICK:=utopic
 export INFORCE_VERSION:=Inforce IFC6410 Android BSP Rel v1.5
