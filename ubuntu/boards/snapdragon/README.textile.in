@@ -4,7 +4,7 @@ h4. What's new in this release
 
 * This release is based on Linux kernel v3.18
 * Bluetooth support is enabled for IFC6410 using the mainline ar3k BT drivers and Bluez stack. File transfer, keyboard, mouse and PAN have been validated in this release.
-* The graphic stack has been updated and is using Mesa master branch as of 12/10/2014
+* The graphic stack is using Xorg 1.16 and has been updated to use Mesa master branch as of 12/10/2014
 * The serial device node name has been changed from ttyHSL to ttyMSM since Linux kernel 3.14
 * Bug fixed:
 ** "cpufreq wrongly configured CLK in Linaro 3.17 integration branch":https://bugs.linaro.org/show_bug.cgi?id=998
@@ -38,7 +38,7 @@ The Linaro Linux version ##RELEASE## for the Snapdragon 600 supports the followi
 ** HDMI display
 ** UART, Ethernet, SD, eMMC, SATA
 ** USB2.0 (Mouse, Keyboard, Storage)
-** Wifi and Bluetooth using on-board QCA6234x
+** Wifi and Bluetooth using on-board QCA6234x, on IFC6410 only, not on Compulab QS600
 
 h4. Information about the IFC6410 board
 
