@@ -3,7 +3,7 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 h4. What's new in this release
 
 * Support for CPU thermal sensors (sensors 7..10 are respectively for CPU0..CPU3)
-* Support for HDMI audio has been added (requires DSP proprietary firmware)
+* Support for HDMI audio has been added (requires latest DSP proprietary firmware)
 * Support for Compulab Utilite2 board
 * The graphic stack has been updated to use Mesa master branch as of 01/05/2015
 * Bug fixed:
