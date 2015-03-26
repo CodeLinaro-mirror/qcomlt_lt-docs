@@ -4,7 +4,7 @@ h4. What's new in this release
 
 * Based on Linux kernel 3.19
 * Upgrade to Mesa master branch as of 03/10/2015 (commit: 5750595c)
-* Hardware accelerated video playback support (using Linux kernel 3.4), see instructions below
+* Hardware accelerated video playback support (using Linux kernel 3.4 from the Linaro 14.10 release), see instructions below
 * Upgrade images build to Docker-based infrastructure
 
 The current Linaro member monthly builds for Snapdragon 600 processor provides a kernel based on the current Linux kernel ("www.kernel.org":https://www.kernel.org) available at the time of the release. The goals of the Linaro Linux releases for Snapdragon 600 processor are to align with the latest Linux Kernel, close the gaps in features provided and migrate from the existing 3.4 vendor kernel. Developers can continue to use the "Linaro Linux release 14.10 for Snapdragon 600 processor":http://releases.linaro.org/14.10/ubuntu/ifc6410/, which is based on Linux kernel v3.4 and Ubuntu 14.04 if needed.
