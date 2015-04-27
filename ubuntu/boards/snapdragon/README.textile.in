@@ -71,7 +71,7 @@ bc. boot-qcom-apq8064-cm-qs600-qcom-snapdragon-##VERSION##.img.gz
 
 For the eInfochips ERAGON600, please download:
 
-bc. boot-qcom-apq8064-eragon600-qcom-snapdragon-##VERSION##.img.gz
+bc. boot-qcom-apq8064-eI_ERAGON600-qcom-snapdragon-##VERSION##.img.gz
 
 The build id is in the form: @TIMESTAMP-BUILD_NUMBER@.
 
@@ -122,7 +122,7 @@ bc. sudo fastboot flash boot boot-qcom-apq8064-cm-qs600-qcom-snapdragon-##VERSIO
 
 on eInfochips ERAGON600 with:
 
-bc. sudo fastboot flash boot boot-qcom-apq8064-eragon600-qcom-snapdragon-##VERSION##.img
+bc. sudo fastboot flash boot boot-qcom-apq8064-eI_ERAGON600-qcom-snapdragon-##VERSION##.img
 
 Your system is now up-to-date, and you are running Linaro ##RELEASE## on your development board. If you have followed all the instructions above, and you are getting any error, please report them as bugs (see Support section below).
 
@@ -173,7 +173,7 @@ sudo fastboot flash cache firmware-qcom-snapdragon-##VERSION##.img
 
 for eInfochips ERAGON600
 
-bc. sudo fastboot flash boot boot-qcom-apq8064-eragon600-qcom-snapdragon-##VERSION##.img
+bc. sudo fastboot flash boot boot-qcom-apq8064-eI_ERAGON600-qcom-snapdragon-##VERSION##.img
 sudo fastboot flash cache firmware-eragon600-v1.0.img
 
 then:
@@ -234,7 +234,7 @@ bc. sudo fastboot boot boot-qcom-apq8064-ifc6410-qcom-snapdragon-##VERSION##.img
 
 For  eInfochips ERAGON600, you can run the following command:
 
-bc. sudo fastboot boot boot-qcom-apq8064-eragon600-qcom-snapdragon-##VERSION##.img -c "console=ttyMSM0,115200n8 root=/dev/mmcblk0p13 rootwait rw"
+bc. sudo fastboot boot boot-qcom-apq8064-eI_ERAGON600-qcom-snapdragon-##VERSION##.img -c "console=ttyMSM0,115200n8 root=/dev/mmcblk0p13 rootwait rw"
 
 Finally, if you want to make the bootargs change persistent, you can modify the released boot image and reflash it into the @boot@ partition:
 
@@ -245,8 +245,8 @@ sudo fastboot flash boot boot-qcom-apq8064-ifc6410-qcom-snapdragon-##VERSION##.i
 
 for eInfochips ERAGON600
 
-bc. abootimg -u boot-qcom-apq8064-eragon600-qcom-snapdragon-##VERSION##.img -c "cmdline=console=ttyMSM0,115200n8 root=/dev/mmcblk0p13 rootwait rw"
-sudo fastboot flash boot boot-qcom-apq8064-eragon600-qcom-snapdragon-##VERSION##.img
+bc. abootimg -u boot-qcom-apq8064-eI_ERAGON600-qcom-snapdragon-##VERSION##.img -c "cmdline=console=ttyMSM0,115200n8 root=/dev/mmcblk0p13 rootwait rw"
+sudo fastboot flash boot boot-qcom-apq8064-eI_ERAGON600-qcom-snapdragon-##VERSION##.img
 
 Note: @abootimg@ is a tool to read/write/update Android boot partition, and is available in most standard Linux distribution; simply install the package using your Linux distribution methods. If you are using Ubuntu on your PC, simply run:
 
@@ -268,7 +268,7 @@ sudo fastboot flash cache firmware-qcom-snapdragon-##VERSION##.img
 
 for eInfochips ERAGON600
 
-bc. sudo fastboot flash boot boot-qcom-apq8064-eragon600-qcom-snapdragon-##VERSION##.img
+bc. sudo fastboot flash boot boot-qcom-apq8064-eI_ERAGON600-qcom-snapdragon-##VERSION##.img
 sudo fastboot flash cache firmware-eragon600-v1.0.img
 
 then:
@@ -382,8 +382,8 @@ sudo fastboot flash boot boot-qcom-apq8064-ifc6410-qcom-snapdragon-##VERSION##.i
 
 for ERAGON600:
 
-bc. abootimg -u boot-qcom-apq8064-eragon600-qcom-snapdragon-##VERSION##.img -k zImage
-sudo fastboot flash boot boot-qcom-apq8064-eragon600-qcom-snapdragon-##VERSION##.img
+bc. abootimg -u boot-qcom-apq8064-eI_ERAGON600-qcom-snapdragon-##VERSION##.img -k zImage
+sudo fastboot flash boot boot-qcom-apq8064-eI_ERAGON600-qcom-snapdragon-##VERSION##.img
 
 h4. How to get and customize Ubuntu packages source code
 
@@ -417,8 +417,8 @@ sudo fastboot flash boot boot-qcom-apq8064-ifc6410-qcom-snapdragon-##VERSION##.i
 
 for eInfochips ERAGON600
 
-bc. abootimg -u boot-qcom-apq8064-eragon600-qcom-snapdragon-##VERSION##.img -c "cmdline=console=ttyMSM0,115200n8 root=/dev/sda1 rootwait rw text"
-sudo fastboot flash boot boot-qcom-apq8064-eragon600-qcom-snapdragon-##VERSION##.img
+bc. abootimg -u boot-qcom-apq8064-eI_ERAGON600-qcom-snapdragon-##VERSION##.img -c "cmdline=console=ttyMSM0,115200n8 root=/dev/sda1 rootwait rw text"
+sudo fastboot flash boot boot-qcom-apq8064-eI_ERAGON600-qcom-snapdragon-##VERSION##.img
 
 h4. Gstreamer video playback technology preview
 
