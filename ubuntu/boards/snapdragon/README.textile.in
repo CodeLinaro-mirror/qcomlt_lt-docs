@@ -2,11 +2,8 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Based on Linux kernel 3.19
-* Upgrade to Mesa master branch as of 03/10/2015 (commit: 5750595c)
-* Hardware accelerated video playback support (using Linux kernel 3.4 from the Linaro 14.10 release), see instructions below
-* Upgrade images build to Docker-based infrastructure
 * Added support for eInfochips ERAGON600 Development board (based on ERAGON600 SOM), which will be available for purchase from eInfochips soon  ("Pre order at":http://einfochips.viewpage.co/pre-order-now-eragon600-qualcomm). For fetaures and release note please refer "Release Note":http://www.supportcenter.einfochips.com/ERAGON600_Ubuntu_Linux_ReleaseNote.pdf (Coming soon).
+* Added Bluetooth support for Compulab CM-QS600
 
 The current Linaro member monthly builds for Snapdragon 600 processor provides a kernel based on the current Linux kernel ("www.kernel.org":https://www.kernel.org) available at the time of the release. The goals of the Linaro Linux releases for Snapdragon 600 processor are to align with the latest Linux Kernel, close the gaps in features provided and migrate from the existing 3.4 vendor kernel. Developers can continue to use the "Linaro Linux release 14.10 for Snapdragon 600 processor":http://releases.linaro.org/14.10/ubuntu/ifc6410/, which is based on Linux kernel v3.4 and Ubuntu 14.04 if needed.
 
@@ -36,7 +33,7 @@ The Linaro Linux version ##RELEASE## for the Snapdragon 600 supports the followi
 ** UART, Ethernet, SD, eMMC, SATA
 ** USB2.0 (Mouse, Keyboard, Storage)
 ** Wifi using on-board QCA6234x
-** Bluetooth using on-board QCA6234x, on IFC6410 and ERAGON600 only, not on Compulab Utilite2
+** Bluetooth using on-board QCA6234x
 ** CPU thermal sensors
 
 h4. Information about the IFC6410 board

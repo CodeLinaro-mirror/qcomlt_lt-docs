@@ -1,5 +1,5 @@
-export RELEASE:=15.03
-export VERSION:=20150323-94
+export RELEASE:=15.04
+export VERSION:=20150417-100
 export UBUNTU_REL:=14.10
 export KERNEL_VER:=3.19.0
 export UBUNTU_REL_NICK:=utopic
