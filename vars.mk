@@ -8,3 +8,4 @@ export INFORCE_FILE:=Inforce-IFC6410_AndroidBSP_880160_Rel_Beta_V1.5.zip
 export INFORCE_STRIP:=--strip-components 8 proprietary/prebuilt/target/product/msm8960/system/etc/firmware/
 export EINFOCHIPS_VERSION:=eInfochips-ERAGON600-Ubuntu-Linux-BSP-Relv1.0
 export EINFOCHIPS_FILE:=firmware-eragon600-v1.0.img
+export LINARO_GCC:=http://releases.linaro.org/14.11/components/toolchain/binaries/arm-linux-gnueabihf/gcc-linaro-4.9-2014.11-x86_64_arm-linux-gnueabihf.tar.xz

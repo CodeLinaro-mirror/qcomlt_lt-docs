@@ -340,13 +340,15 @@ defconfig: qcom_defconfig
 
 The kernel compresssed image (@zImage@) is located in the @boot@ image and partition and the kernel modules are installed in the root file system. It is possible for a user to rebuild the kernel and run a custom kernel image instead of the released kernel. You can build the kernel using any recent GCC release using the git tree, tag and defconfig mentioned above. This release only supports booting with device tree, as such both the device tree blobs need to be built as well. DTBs files need to be appended to the kernel image when the booltloader do not support device tree protocol, such as on the IFC6410 and the Utilite2.
 
+Even though it is possible to build natively, on the target board, It is recommended to build the Linux kernel on a PC development host. In which case you need to install a cross compiler for the ARM architecture. It is recommended to download the "Linaro GCC cross compiler":##LINARO_GCC##.
+
 To build the Linux kernel, you can use the following instructions:
 
 bc. git clone -n http://git.linaro.org/landing-teams/working/qualcomm/kernel.git
 cd kernel
 git checkout -b kernel-##RELEASE## ubuntu-qcom-snapdragon-##RELEASE##
 export ARCH=arm
-export CROSS_COMPILE=<path to your GCC cross compiler>/arm-linux-gnueabi-
+export CROSS_COMPILE=<path to your GCC cross compiler>/arm-linux-gnueabihf-
 make qcom_defconfig
 make -j4 zImage dtbs
 
