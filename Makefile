@@ -1,3 +1,5 @@
+# required so that further += assignment are immediate, not defered...
+TEXTILE:=
 include ubuntu/boards/snapdragon/Makefile
 include vars.mk
 
