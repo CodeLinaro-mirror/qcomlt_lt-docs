@@ -1,7 +1,6 @@
 # required so that further += assignment are immediate, not defered...
 TEXTILE:=
 include ubuntu/boards/snapdragon/Makefile
-include vars.mk
 
 HTML=$(subst .textile,.html,$(TEXTILE))
 
@@ -19,4 +18,4 @@ clean:
 %.textile: %.textile.in vars.mk Makefile
 	@echo "Processing $< to $@"
 	@cp $< $@
-	@perl -p -e 's/##(\w+)##/$$ENV{$$1}/eg' < $< > $@
+	@./vars.sh ./vars.mk $< $@
