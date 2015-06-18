@@ -13,10 +13,10 @@ clean:
 
 .PRECIOUS: %.textile
 %.html: %.textile
-	@echo "Processing $<"
+	@echo "Converting $< to $@"
 	@python -c "import sys,textile; print textile.textile(sys.stdin.read())" < $<  > $@
 
 %.textile: %.textile.in vars.mk Makefile
-	@echo "Processing $<"
+	@echo "Processing $< to $@"
 	@cp $< $@
 	@perl -p -e 's/##(\w+)##/$$ENV{$$1}/eg' < $< > $@
