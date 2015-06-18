@@ -15,7 +15,7 @@ clean:
 	@echo "Converting $< to $@"
 	@python -c "import sys,textile; print textile.textile(sys.stdin.read())" < $<  > $@
 
-%.textile: %.textile.in vars.mk Makefile
+%.textile: %.textile.in %.textile.vars Makefile
 	@echo "Processing $< to $@"
 	@cp $< $@
-	@./vars.sh ./vars.mk $< $@
+	@./vars.sh $@.vars $< $@
