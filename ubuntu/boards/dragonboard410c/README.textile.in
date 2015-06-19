@@ -76,7 +76,7 @@ export CROSS_COMPILE=<path to your GCC cross compiler>/aarch64-linux-gnu-
 make defconfig
 make -j4 Image dtbs
 
-You now need to create a valid boot image with your own kernel build. Please refer to this "wiki":https://github.com/96boards/documentation/wiki/DB410cBootImage for detailed instructions to create such a boot image.
+You now need to create a valid boot image with your own kernel build. Please refer to this "wiki":https://github.com/96boards/documentation/wiki/Dragonboard-410c-Boot-Image for detailed instructions to create such a boot image.
 
 Assuming you have now built a valid boot image called @boot-db410c.img@, you can run the following @fastboot@ command to boot it on the board:
 
