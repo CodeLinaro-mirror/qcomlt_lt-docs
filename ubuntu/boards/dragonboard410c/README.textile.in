@@ -3,7 +3,7 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 h4. What's new in this release
 
 * Upgrade to Mesa 10.6.2
-* Added support for Bluetooth (Audio headset, Keyboard, Mouse)
+* Bluetooth support is now available by default at boot
 * Initial support for h/w accelerated video playback using Gstreamer (v4l2dec plugin)
 * Migrate kernel distro configuration to "distro.config file":https://git.linaro.org/landing-teams/working/qualcomm/kernel.git/blob/f8a46972ba59f51cbda34f4e9eee6b4d1fbe2731:/kernel/configs/distro.config
 * Various improvements in display/monitor support, especially with low resolutions.
