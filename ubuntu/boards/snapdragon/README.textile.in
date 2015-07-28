@@ -331,10 +331,9 @@ In the Gnome sounds settings application, the Bluetooth headeset will show up, m
 
 h4. How to get and customize the kernel source code
 
-The Linux kernel used in this release is available via tags in the Linaro Qualcomm Landing Team git repository:
+The Linux kernel used in this release is available via tags in the "Linaro Qualcomm Landing Team git repository":https://git.linaro.org/landing-teams/working/qualcomm/kernel.git:
 
-bc. https://git.linaro.org/landing-teams/working/qualcomm/kernel.git
-git: http://git.linaro.org/landing-teams/working/qualcomm/kernel.git
+bc. git: http://git.linaro.org/landing-teams/working/qualcomm/kernel.git
 tag: ubuntu-qcom-snapdragon-##RELEASE##
 defconfig: qcom_defconfig
 

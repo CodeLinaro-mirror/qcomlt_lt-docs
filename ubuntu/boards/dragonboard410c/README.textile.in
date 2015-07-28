@@ -73,10 +73,9 @@ If you have flashed the developer image, when booting the board you will end up 
 
 h4. How to get and customize the kernel source code
 
-The Linux kernel used in this release is available via tags in the Linaro Qualcomm Landing Team git repository:
+The Linux kernel used in this release is available via tags in the "Linaro Qualcomm Landing Team git repository":https://git.linaro.org/landing-teams/working/qualcomm/kernel.git:
 
-bc. https://git.linaro.org/landing-teams/working/qualcomm/kernel.git
-git: http://git.linaro.org/landing-teams/working/qualcomm/kernel.git
+bc. git: http://git.linaro.org/landing-teams/working/qualcomm/kernel.git
 tag: ubuntu-qcom-dragonboard410c-##RELEASE##
 defconfig: arch/arm64/defconfig kernel/configs/distro.config
 
