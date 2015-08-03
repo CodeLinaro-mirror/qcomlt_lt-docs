@@ -103,6 +103,26 @@ If you want to permanently use a custom kernel image, you can update the boot im
 
 bc. sudo fastboot flash boot boot-db410c.img
 
+h4. How to get and customize the bootloader
+
+While the first stage bootloader is proprietary and released as firmware blob available on "Qualcomm Developer Network":##QDN_FIRMWARE_LINK##, the second stage bootloader is @LK@ and is open source.
+
+The original LK source code is available on "CodeAurora.org":https://www.codeaurora.org/cgit/quic/la/kernel/lk/, and the source code which is used in this release can be found in the "Linaro Qualcomm Landing Team git repository":https://git.linaro.org/landing-teams/working/qualcomm/lk.git:
+
+bc. git: http://git.linaro.org/landing-teams/working/qualcomm/lk.git
+tag: ubuntu-qcom-dragonboard410c-##LK_RELEASE##
+
+To build the LK bootloader, you can use the following instructions:
+
+bc. git clone git://codeaurora.org/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8.git -b ##LK_GCC_REL##
+git clone http://git.linaro.org/landing-teams/working/qualcomm/lk.git -b ubuntu-qcom-dragonboard410c-##LK_RELEASE##
+cd lk
+make -j4 msm8916 EMMC_BOOT=1 TOOLCHAIN_PREFIX=<path to arm-eabi-4.8 tree>/bin/arm-eabi-
+
+The second stage bootloader is flashed on the @aboot@ partition, you can now flash your board with:
+
+bc. sudo fastboot aboot ./build-msm8916/emmc_appsboot.mbn
+
 h4. How to get and customize Ubuntu packages source code
 
 This release is based on Ubuntu ##UBUNTU_REL## (aka ##UBUNTU_REL_NICK##), and it is not possible to use a different Ubuntu release (e.g. it is not possible to downgrade to an older Ubuntu release, nor is it possible to use a newer release, such as the one being currently developed).
