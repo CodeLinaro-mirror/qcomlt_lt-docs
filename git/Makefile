@@ -1,4 +1,4 @@
-DIRS=kernel
+DIRS=kernel lk
 
 .PHONY : $(DIRS)
 

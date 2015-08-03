@@ -1,0 +1,19 @@
+<p>
+  This repository is a clone of lk project from CodeAurora.org:
+  git://codeaurora.org/quic/la/kernel/lk
+</p>
+<p>
+  Description of branches in this repository.
+</p>
+<table border="1" cellpadding="4" style="border-collapse: collapse">
+  <tr><td><b>release/VERSION</b></td>
+    <td>Release branches used for Ubuntu-based 96boards.org build. VERSION is
+  the tag from the original project used as the basline. This branch might have
+  additional patches on top.</td>
+  </tr>
+  <tr><td><b><a
+  href="https://git.linaro.org/gitweb?p=landing-teams/working/qualcomm/lk.git;a=shortlog;h=refs/heads/master"
+  style="text-decoration:none">master</a></b></td>
+    <td>Master branch of the original project.</td>
+  </tr>
+</table>
