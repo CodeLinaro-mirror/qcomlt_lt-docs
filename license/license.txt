@@ -5,7 +5,7 @@ BINDING LEGAL AGREEMENT ENTERED INTO BY AND BETWEEN YOU (OR IF YOU ARE ENTERING
 INTO THIS AGREEMENT ON BEHALF OF AN ENTITY, THEN THE ENTITY THAT YOU REPRESENT)
 AND QUALCOMM TECHNOLOGIES, INC. ("QTI" "WE" "OUR" OR "US").  THIS IS THE
 AGREEMENT THAT APPLIES TO YOUR USE OF THE DESIGNATED AND/OR LINKED APPLICATIONS,
-THE ENCLOSED QUALCOMM TECHNOLOGIES’ MATERIALS, INCLUDING RELATED DOCUMENTATION
+THE ENCLOSED QUALCOMM TECHNOLOGIES' MATERIALS, INCLUDING RELATED DOCUMENTATION
 AND ANY UPDATES OR IMPROVEMENTS THEREOF (COLLECTIVELY, "MATERIALS").  BY USING
 OR COMPLETING THE INSTALLATION OF THE MATERIALS, YOU ARE ACCEPTING THIS
 AGREEMENT AND YOU AGREE TO BE BOUND BY ITS TERMS AND CONDITIONS.  IF YOU DO NOT
@@ -22,7 +22,7 @@ AND CONDITIONS SET FORTH IN THIS AGREEMENT.
 Subject to the terms and conditions of this Agreement, including, without
 limitation, the restrictions, conditions, limitations and exclusions set forth
 in this Agreement, QTI hereby grants to you a nonexclusive, limited license
-under QTI’s copyrights to: (i) install and use the Materials; and (ii) to
+under QTI's copyrights to: (i) install and use the Materials; and (ii) to
 reproduce and redistribute the binary code portions of the Materials (the
 "Redistributable Binary Code").  You may make and use a reasonable number of
 copies of any documentation.
