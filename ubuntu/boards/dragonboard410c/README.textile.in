@@ -87,8 +87,11 @@ cd kernel
 git checkout -b kernel-##RELEASE## ubuntu-qcom-dragonboard410c-##RELEASE##
 export ARCH=arm64
 export CROSS_COMPILE=<path to your GCC cross compiler>/aarch64-linux-gnu-
+git cherry-pick -n e4df9dd88bb3b37d84db277e0f6a5d59cf5ac737
 make defconfig distro.config
 make -j4 Image dtbs KERNELRELEASE=##KERNEL_VER##.0-linaro-lt-qcom
+
+Note: the cherry-pick is needed to fix a build issue that was reported against 15.09 release.
 
 h5. Building a boot image
 
