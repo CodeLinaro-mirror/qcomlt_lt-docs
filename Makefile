@@ -1,7 +1,7 @@
 # required so that further += assignment are immediate, not defered...
 TEXTILE:=
-include ubuntu/boards/snapdragon/Makefile
-include ubuntu/boards/dragonboard410c/Makefile
+include debian/boards/snapdragon/Makefile
+include debian/boards/dragonboard410c/Makefile
 
 HTML=$(subst .textile,.html,$(TEXTILE))
 
