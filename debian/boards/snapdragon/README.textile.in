@@ -1,21 +1,18 @@
-The Linaro Qualcomm Landing Team is pleased to announce the new release of the _Linaro Linux release for Qualcomm(tm) Snapdragon(R) 600 processor_. The Linaro Linux release ##RELEASE## is an Ubuntu-based Linaro Member Build that provides developers with a _desktop like_ environment using Ubuntu and the LXDE desktop, as well as a console-only image.
+The Linaro Qualcomm Landing Team is pleased to announce the new release of the _Linaro Linux release for Qualcomm(tm) Snapdragon(R) 600 processor_. The Linaro Linux release ##RELEASE## is an Debian-based Linaro Member Build that provides developers with a _desktop like_ environment using Debian and the LXDE desktop, as well as a console-only image.
 
 h4. What's new in this release
 
-* Migrate to Linux kernel v4.2.4 (stable)
-* Add support for Inforce IFC6410PLUS SBC
-
-The current Linaro member monthly builds for Snapdragon 600 processor provides a kernel based on Linux kernel version ##KERNEL_VER##. The goals of the Linaro Linux releases for Snapdragon 600 processor are to align with the latest Linux Kernel ("www.kernel.org":https://www.kernel.org), close the gaps in features provided and migrate from the existing 3.4 vendor kernel. Developers can continue to use the "Linaro Linux release 14.10 for Snapdragon 600 processor":http://releases.linaro.org/14.10/ubuntu/ifc6410/, which is based on Linux kernel v3.4 and Ubuntu 14.04 if needed.
+* Migrate from Ubuntu 15.04 to Debian 8.0
 
 h4. Features
 
 The Linaro Linux version ##RELEASE## for the Snapdragon 600 supports the following features:
 
-* Provides a working Ubuntu environment with access to Ubuntu repositories (apt-get) and updates. It is based on Ubuntu ##UBUNTU_REL## (aka ##UBUNTU_REL_NICK##).
+* Provides a working Debian environment with access to Debian repositories (apt-get) and updates. It is based on Debian ##OS_REL## (aka ##OS_REL_NICK##).
 * It is based on proprietary firmware from ##INFORCE_VERSION## for IFC6410 (or IFC6410PLUS) and ##EINFOCHIPS_VERSION## for ERAGON600.
 * The following prebuilt images are released:
 ** @boot@ image that includes prebuilt kernel and initrd
-** @developer@ image that includes Ubuntu core packages as well as typical development packages
+** @developer@ image that includes Debian core packages as well as typical development packages
 ** @alip@ image that includes a desktop based on LXDE
 * All images have a pre-configured user called @linaro@, and the password for this user is set to @linaro@
 * The root file system can be installed on eMMC or any other external media such as USB, SD card, SATA.
@@ -40,7 +37,7 @@ The Linaro Linux version ##RELEASE## for the Snapdragon 600 supports the followi
 
 h4. Information about the IFC6410 and IFC6410PLUS boards
 
-For more information about Linaro Linux release for Snapdragon 600 processor and the Inforce IFC6410 board, please check the "Linaro wiki":https://wiki.linaro.org/Boards/IFC6410. This wiki page provides additional information on board setup and getting started with Ubuntu on the IFC6410 (e.g. customize the kernel, rebuild the images, ...).
+For more information about Linaro Linux release for Snapdragon 600 processor and the Inforce IFC6410 board, please check the "Linaro wiki":https://wiki.linaro.org/Boards/IFC6410. This wiki page provides additional information on board setup and getting started with Debian on the IFC6410 (e.g. customize the kernel, rebuild the images, ...).
 
 The IFC6410 is no longer available for purchase and has been replaced by the Inforce IFC6410PLUS. For more information about this board, please check this "website":http://www.inforcecomputing.com/products/single-board-computers/6410-plus-single-board-computer-sbc. The instructions in the release notes are the same for both the IFC6410 and the IFC6410PLUS.
 
@@ -57,8 +54,8 @@ h4. Download the release binaries
 To install this release on a Snapdragon 600 based board, you need to download the following files:
 
 bc. firmware-qcom-snapdragon-##VERSION##.img.gz
-linaro-##UBUNTU_REL_NICK##-developer-qcom-snapdragon-##VERSION##.img.gz
-linaro-##UBUNTU_REL_NICK##-alip-qcom-snapdragon-##VERSION##.img.gz
+linaro-##OS_REL_NICK##-developer-qcom-snapdragon-##VERSION##.img.gz
+linaro-##OS_REL_NICK##-alip-qcom-snapdragon-##VERSION##.img.gz
 
 You also need to download the proper boot partition, based on the actual board you are using. 
 
@@ -84,11 +81,11 @@ h4. Upgrading an already installed version of Linaro Linux release for Snapdrago
 
 If you are already running on your board a previous version of the Linaro Linux release for Snapdragon 600 processor, you can upgrade your current installation by following the instructions in this section.
 
-In order to upgrade an existing release, you must ensure that you are running a previous release that is based on Ubuntu ##UBUNTU_REL## (aka ##UBUNTU_REL_NICK##), e.g. the same Ubuntu version that this release supports. If you are unsure about which version of Ubuntu you are running, you can check the corresponding Linaro Linux release notes, or you can run the following command on your board:
+In order to upgrade an existing release, you must ensure that you are running a previous release that is based on Debian ##OS_REL## (aka ##OS_REL_NICK##), e.g. the same Debian version that this release supports. If you are unsure about which version of Debian you are running, you can check the corresponding Linaro Linux release notes, or you can run the following command on your board:
 
 bc. lsb_release -a
 
-For now the Linaro Linux release do not support Ubuntu distro version upgrade, when that happens you need to re-install the release completely, using the instructions in the rest of these release notes. If you are running the proper version of Ubuntu, you can proceed with the upgrade.
+For now the Linaro Linux release does not support Debian distro version upgrade, when that happens you need to re-install the release completely, using the instructions in the rest of these release notes. If you are running the proper version of Debian, you can proceed with the upgrade.
 
 To upgrade your current installation, three main components need to be updated:
 * the boot partition (e.g. kernel)
@@ -136,7 +133,7 @@ The Linaro release does not contain any proprietary software and thus provides a
 
 h5. For Inforce IFC6410 (or IFC6410PLUS)
 
-For bootloader, kernel and firmware, this release is based on _##INFORCE_VERSION##_, which you need to download from Inforce Techweb. The ZIP file @##INFORCE_FILE##@ includes all the proprietary firmware blobs required to use this Ubuntu-based Linaro build.
+For bootloader, kernel and firmware, this release is based on _##INFORCE_VERSION##_, which you need to download from Inforce Techweb. The ZIP file @##INFORCE_FILE##@ includes all the proprietary firmware blobs required to use this Debian-based Linaro build.
 
 To install the firmware blobs, first locate the file @proprietary.tar.gz@ in the @source@ folder after extracting the Inforce BSP release ZIP file. Then follow the next instructions on how to _loop mount_ the empty firmware image included in the release and inject Inforce's proprietary firmware blobs.
 
@@ -150,7 +147,7 @@ The firmware image @firmware-ifc640-##VERSION##@ has been updated, and now conta
 
 h5. For eInfochips ERAGON600
 
-For bootloader, kernel and firmware, this release is based on _##EINFOCHIPS_VERSION##_, which you need to download from "eInfochips support centre":http://www.supportcenter.einfochips.com (Coming Soon). The ZIP file @##EINFOCHIPS_FILE##@ includes all the proprietary firmware blobs required to use this Ubuntu-based Linaro build.
+For bootloader, kernel and firmware, this release is based on _##EINFOCHIPS_VERSION##_, which you need to download from "eInfochips support centre":http://www.supportcenter.einfochips.com (Coming Soon). The ZIP file @##EINFOCHIPS_FILE##@ includes all the proprietary firmware blobs required to use this Debian-based Linaro build.
 
 To install the firmware blobs, first locate the file @firmware-eragon600-v1.0.img.gz@ in the @binaries@ folder after extracting the eInfochips ERAGON600 BSP release ZIP file. Then follow the next instructions to extract the firmware image.
 
@@ -179,7 +176,7 @@ sudo fastboot flash cache firmware-eragon600-v1.0.img
 
 then:
 
-bc. sudo fastboot flash -S 768M userdata linaro-##UBUNTU_REL_NICK##-alip-qcom-snapdragon-##VERSION##.img
+bc. sudo fastboot flash -S 768M userdata linaro-##OS_REL_NICK##-alip-qcom-snapdragon-##VERSION##.img
 
 Note:
 * fastboot should be able to split large files automatically, but it does not work. As such, it is mandatory to add @-S 768M@, when flashing files larger than 768MB as a workaround.
@@ -188,7 +185,7 @@ Note:
 
 Flashing the LXDE image takes several minutes. Be patient. You should see the following fastboot traces on the PC while flashing the image:
 
-bc. sudo fastboot flash -S 768M userdata linaro-##UBUNTU_REL_NICK##-alip-qcom-snapdragon-##VERSION##.img
+bc. sudo fastboot flash -S 768M userdata linaro-##OS_REL_NICK##-alip-qcom-snapdragon-##VERSION##.img
 sending sparse 'userdata' (785202 KB)...
 OKAY [ 55.368s]
 writing 'userdata'...
@@ -223,7 +220,7 @@ bc. sudo fastboot continue
 
 Note: The default bootargs enable the kernel messages to be displayed on the serial console.
 
-Once you have a root prompt on the serial console, you have a functional Ubuntu system. If you want to start the login manager to see the graphical interface on the HDMI monitor, from the serial console simply run
+Once you have a root prompt on the serial console, you have a functional Debian system. If you want to start the login manager to see the graphical interface on the HDMI monitor, from the serial console simply run
 
 bc. systemctl start ligthdm
 
@@ -249,7 +246,7 @@ for eInfochips ERAGON600
 bc. abootimg -u boot-qcom-apq8064-eI_ERAGON600-qcom-snapdragon-##VERSION##.img -c "cmdline=console=ttyMSM0,115200n8 root=/dev/disk/by-partlabel/userdata rootwait rw"
 sudo fastboot flash boot boot-qcom-apq8064-eI_ERAGON600-qcom-snapdragon-##VERSION##.img
 
-Note: @abootimg@ is a tool to read/write/update Android boot partition, and is available in most standard Linux distribution; simply install the package using your Linux distribution methods. If you are using Ubuntu on your PC, simply run:
+Note: @abootimg@ is a tool to read/write/update Android boot partition, and is available in most standard Linux distribution; simply install the package using your Linux distribution methods. If you are using Debian or Ubuntu on your PC, simply run:
 
 bc. sudo apt-get install abootimg
 
@@ -274,7 +271,7 @@ sudo fastboot flash cache firmware-eragon600-v1.0.img
 
 then:
 
-bc. sudo fastboot flash -S 768M userdata linaro-##UBUNTU_REL_NICK##-developer-qcom-snapdragon-##VERSION##.img
+bc. sudo fastboot flash -S 768M userdata linaro-##OS_REL_NICK##-developer-qcom-snapdragon-##VERSION##.img
 
 Note:
 * the root file system must be flashed in the @userdata@ partition, and the boot image must be flashed in the @boot@ partition, otherwise the system will not boot.
@@ -288,7 +285,7 @@ bc. sudo fastboot continue
 
 Note: The default bootargs enable the kernel messages to be displayed on the serial console.
 
-Once you have a root prompt on the serial console, you have a functional Ubuntu system.
+Once you have a root prompt on the serial console, you have a functional Debian system.
 
 h4. Configuring and using Bluetooth and WLAN
 
@@ -331,7 +328,7 @@ h4. How to get and customize the kernel source code
 The Linux kernel used in this release is available via tags in the "Linaro Qualcomm Landing Team git repository":https://git.linaro.org/landing-teams/working/qualcomm/kernel.git:
 
 bc. git: http://git.linaro.org/landing-teams/working/qualcomm/kernel.git
-tag: ubuntu-qcom-snapdragon-##RELEASE##
+tag: debian-qcom-snapdragon-##RELEASE##
 defconfig: qcom_defconfig kernel/configs/distro.config
 
 The kernel compresssed image (@zImage@) is located in the @boot@ image and partition and the kernel modules are installed in the root file system. It is possible for a user to rebuild the kernel and run a custom kernel image instead of the released kernel. You can build the kernel using any recent GCC release using the git tree, tag and defconfig mentioned above. This release only supports booting with device tree, as such both the device tree blobs need to be built as well. DTBs files need to be appended to the kernel image when the booltloader do not support device tree protocol, such as on the IFC6410 (or IFC6410PLUS) and the Utilite2.
@@ -342,7 +339,7 @@ To build the Linux kernel, you can use the following instructions:
 
 bc. git clone -n http://git.linaro.org/landing-teams/working/qualcomm/kernel.git
 cd kernel
-git checkout -b kernel-##RELEASE## ubuntu-qcom-snapdragon-##RELEASE##
+git checkout -b kernel-##RELEASE## debian-qcom-snapdragon-##RELEASE##
 export ARCH=arm
 export CROSS_COMPILE=<path to your GCC cross compiler>/arm-linux-gnueabihf-
 make qcom_defconfig distro.config
@@ -380,21 +377,40 @@ for ERAGON600:
 bc. abootimg -u boot-qcom-apq8064-eI_ERAGON600-qcom-snapdragon-##VERSION##.img -k zImage
 sudo fastboot flash boot boot-qcom-apq8064-eI_ERAGON600-qcom-snapdragon-##VERSION##.img
 
-h4. How to get and customize Ubuntu packages source code
+h4. How to get and customize Debian packages source code
 
-This release is based on Ubuntu ##UBUNTU_REL## (aka ##UBUNTU_REL_NICK##), and it is not possible to use a different Ubuntu release (e.g. it is not possible to downgrade to an older Ubuntu release, nor is it possible to use a newer release, such as the one being currently developed).
+This release is based on Debian ##OS_REL## (aka ##OS_REL_NICK##), and it is not possible to use a different Debian release (e.g. it is not possible to downgrade to an older Debian release, nor is it possible to use a newer release, such as the one being currently developed).
 
-For more information, please refer to the "Linaro wiki":https://wiki.linaro.org/Boards/IFC6410/LinaroUbuntu#rebuilduserspace.
+Since all packages installed in Linaro Debian-based images are maintained either in Debian archives or in Linaro repositories, it is possible for users to update their environment with commands such as:
+
+bc. sudo apt-get update
+sudo apt-get upgrade
+
+All user space software is packaged using Ubuntu/Debian packaging process. As such you can find extensive information about using, patching and building packages in the Ubuntu packaging guide or The Debian New Maintainers Guide. If you quickly want to rebuild any package, you can run the following commands to fetch the package source code and install all build dependencies:
+
+bc. sudo apt-get update
+sudo apt-get build-dep <pkg>
+apt-get source <pkg>
+
+Then you can rebuild the package locally with:
+
+bc. cd <pkg-version>
+dpkg-buildpackage -b -us -uc
+
+Notes:
+* you can drop patches in debian/patches/ and update debian/patches/series before building with dpkg-buildpackage to customize the source code.
+* all associated .deb files will be located in the root folder, and can be installed in the system with dpkg -i <pkg>.deb.
+* all these commands should be executed on the target directly, not on the development host. It is generally enough to build packages natively, on the target platform. For some packages, it is possible to cross compile Ubuntu/Debian packages however this goes beyond the scope of this wiki page. 
 
 h4. How to install the root filesystem on external storage
 
 The root file system can be installed on SD card, external USB drive or external (m)SATA drive instead of being flashed to the eMMC. The method is to extract the content of the root file system image from the release, and copy it onto a proper partition on an SD card or USB drive, then boot the target platform with the proper @root=@ argument in the bootargs.  The root file system image file is using an Android sparse image format to optimize the file size. To convert a sparse image into a mountable _raw_ image file, and mount it on your host, run:
 
-bc. simg2img linaro-##UBUNTU_REL_NICK##-alip-qcom-snapdragon-##VERSION##.img linaro-##UBUNTU_REL_NICK##-alip-qcom-snapdragon-##VERSION##.img.raw
+bc. simg2img linaro-##OS_REL_NICK##-alip-qcom-snapdragon-##VERSION##.img linaro-##OS_REL_NICK##-alip-qcom-snapdragon-##VERSION##.img.raw
 mkdir rootfs
-sudo mount -o loop linaro-##UBUNTU_REL_NICK##-alip-qcom-snapdragon-##VERSION##.img.raw rootfs
+sudo mount -o loop linaro-##OS_REL_NICK##-alip-qcom-snapdragon-##VERSION##.img.raw rootfs
 
-Note that @simg2img@ is available in most standard Linux distribution; simply install the package using your Linux distribution methods. If you are using Ubuntu on your PC, simply run @sudo apt-get install android-tools-fsutils@. Assuming the SD card or USB drive that should contain the root file system is properly formatted as ext4 partition and mounted on your host as @/mnt/disk@, you can copy the content of the image with:
+Note that @simg2img@ is available in most standard Linux distribution; simply install the package using your Linux distribution methods. If you are using Ubuntu or Debian on your PC, simply run @sudo apt-get install android-tools-fsutils@. Assuming the SD card or USB drive that should contain the root file system is properly formatted as ext4 partition and mounted on your host as @/mnt/disk@, you can copy the content of the image with:
 
 bc. cd rootfs
 sudo cp -a * /mnt/disk
@@ -417,7 +433,7 @@ sudo fastboot flash boot boot-qcom-apq8064-eI_ERAGON600-qcom-snapdragon-##VERSIO
 
 h4. Using X11 with modesetting video driver and GLAMOR
 
-While not enabled by default, it is possible use evaluate X11/GLAMOR. In order to start X server with the modesetting driver, with GLAMOR support, your first need to make sure that X server is not running:
+While not enabled by default, it is possible to use X11/GLAMOR. In order to start X server with the modesetting driver, with GLAMOR support, your first need to make sure that X server is not running:
 
 bc. sudo systemctl stop lightdm
 
@@ -431,72 +447,6 @@ To switch back to freedreno video driver, please run:
 bc. sudo systemctl stop lightdm
 sudo sed -i 's/modesetting/freedreno/' /usr/share/X11/xorg.conf.d/42-freedreno.conf
 sudo systemctl start lightdm
-
-h4. Gstreamer video playback technology preview
-
-An initial version of Gstreamer video decoder plugin is now available. It is not included in the image by default, and this section provides detailed information to build and use the Gstreamer plugin.
-
-This plugin can decode MPEG4 and H264 videos, and it generates raw video using a custom NV12 tiled format. The support for this non standard raw video format has been added to upstream Gstreamer v1.4. This raw video format is depicted in details "here":http://linuxtv.org/downloads/v4l-dvb-apis/re31.html. To render the video frames when Xorg is used, it is recommended to use the Gstreamer plugin @glimagesink@ which uses the GPU for scaling and color conversion, instead of the CPU.
-
-In order to install all the required Gstreamer dependencies on your board, please run the following commands:
-
-bc. sudo apt-get update
-sudo apt-get install gstreamer1.0-tools gstreamer1.0-plugins-ugly gstreamer1.0-plugins-bad
-
-If you are running the developer image, you need to install the following additional packages:
-
-bc. sudo apt-get install xserver-xorg xserver-xorg-video-freedreno gstreamer1.0-plugins-good
-
-Also, to use video acceleration, a specific kernel must be used for now. Hence you need to download, install and boot the kernel from the Linaro 14.10 release:
-
-On the board running the current release, you need to run the following commands:
-
-bc. cd /tmp
-wget http://releases.linaro.org/14.10/ubuntu/ifc6410/linux-image-3.4.0-linaro-ifc6410_3.4.0-linaro-ifc6410-1_armhf.deb
-dpkg -x linux-image-3.4.0-linaro-ifc6410_3.4.0-linaro-ifc6410-1_armhf.deb linaro_14.10
-cp -a linaro_14.10/lib/modules/3.4.0-linaro-ifc6410/ /lib/modules
-
-On your PC, download the following file:
-
-bc. wget http://releases.linaro.org/14.10/ubuntu/ifc6410/boot-ifc6410-20141024-37.img.gz
-gunzip boot-ifc6410-20141024-37.img.gz
-
-Finally, you need to reboot the board, and boot with the Linaro 14.10 kernel, you just downloaded, e.g. on your PC:
-
-bc. sudo fastboot boot boot-ifc6410-20141024-37.img
-
-You now need to rebuild the plugin from source, you can fetch the source code, and rebuild on your board directly:
-
-bc. sudo apt-get install build-essential git autotools-dev autoconf libtool libdrm-dev libgstreamer-plugins-base1.0-dev
-git clone http://git.linaro.org/landing-teams/working/qualcomm/gst-plugin-qcvideo.git
-cd gst-plugin-qcvideo/
-./autogen.sh
-make
-sudo make install
-
-Once the plugin is installed and the board booted with the 3.4 kernel from Linaro 14.10, you can use the plugin:
-
-bc. export DISPLAY=:0
-export GST_PLUGIN_PATH=/usr/local/lib/gstreamer-1.0/
-X&
-gst-launch-1.0 playbin uri=http://mirrorblender.top-ix.org/peach/bigbuckbunny_movies/big_buck_bunny_720p_surround.avi
-
-Note that depending on your network bandwidth, it is probably better to download the video file and play it locally.
-
-If you are running the desktop image, you can also login with the @linaro@ user, and from the terminal console, you can run:
-
-bc. gst-launch-1.0 playbin uri=http://mirrorblender.top-ix.org/peach/bigbuckbunny_movies/big_buck_bunny_720p_surround.avi
-
-To print the plugin debug messages you can use the standard Gstreamer debug infrastructure:
-
-bc. export GST_DEBUG=qcvideodec:5
-gst-launch-1.0 playbin uri=http://mirrorblender.top-ix.org/peach/bigbuckbunny_movies/big_buck_bunny_720p_surround.avi
-
-If you want to generate a test pattern using the custom NV12 tiled format, and render it, you can run:
-
-bc. gst-launch-1.0 videotestsrc ! video/x-raw,format=NV12_64Z32,width=1280,height=720 ! videoconvert ! glimagesink
-
-Firefox is using Gstreamer as its main media framework, as a consequence, if you try to open a web page with HTML video, such as Video.js:"http://www.videojs.com/", then the video will be decoded using hardware acceleration. If @GST_DEBUG@ is set before you start Firefox, you will be able to see the plugin debug messages in the terminal.
 
 h4. Known issues and limitations
 
