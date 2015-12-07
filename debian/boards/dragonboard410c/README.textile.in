@@ -1,28 +1,32 @@
-The Linaro Qualcomm Landing Team is pleased to announce the new release of the _Linaro Linux release for Qualcomm(tm) Snapdragon(R) 410 processor_. The Linaro Linux release ##RELEASE## is an Ubuntu-based Linaro Build that provides developers with a _desktop like_ environment using Ubuntu and the LXDE desktop, as well as a console-only image.
+The Linaro Qualcomm Landing Team is pleased to announce the new release of the _Linaro Linux release for Qualcomm(tm) Snapdragon(R) 410 processor_. The Linaro Linux release ##RELEASE## is a Debian-based Linaro Build that provides developers with a _desktop like_ environment using Debian and the LXDE desktop, as well as a console-only image.
 
 h4. What's new in this release
 
-* Based on Linux kernel v4.2
-* Support for Grove Starter Kit for 96boards
-* Support for high speed UART (with DMA)
-* Initial support for X11/GLAMOR
+* Based on Linux kernel v4.2.4
+* Migration from Ubuntu 15.04 to Debian 8.0 (jessie)
+* Support for hardware video encoder (v4l2 kernel driver and Gstreamer plugins)
+* Support for SPI on Low Speed expansion connector
 * Bug fixed:
 ** "GPIO-F (e.g. PIN28 on Low speed expansion) should be 1.8V , not 3.7V":https://bugs.96boards.org/show_bug.cgi?id=101
-** "SCM calls when kernel built with linaro gcc 4.9.3":https://bugs.96boards.org/show_bug.cgi?id=80
-** "WiFi and BT LEDs never flash":https://bugs.96boards.org/show_bug.cgi?id=53
-** "User leds names do no match the specifications":https://bugs.96boards.org/show_bug.cgi?id=54
-** "Kernel module binfmt_misc to prepare Dragonboard410c for Exagear":https://bugs.96boards.org/show_bug.cgi?id=67
+** "Xorg memory leak":https://bugs.96boards.org/show_bug.cgi?id=75
+** Compilation error "fatal error: msm_vidc.h: No such file or directory"
+** "wifi: wcn36xx: ERROR SMD_EVENT (259) not supported":https://bugs.96boards.org/show_bug.cgi?id=120
+** "Click LXCE icon > System Tools > Htop doesn't run htop":https://bugs.96boards.org/show_bug.cgi?id=122
+** "HDMI resolution change not working":https://bugs.96boards.org/show_bug.cgi?id=156
+** "HDMI display sleep, no way to wake back up?":https://bugs.96boards.org/show_bug.cgi?id=165
+** Thermal management issue that could lead to unexpected thermal shutdown
+** USB read and write performances that were preventing USB webcam to function properly
 
 h4. Features
 
 The Linaro Linux version ##RELEASE## for the Snapdragon 410 supports the following features:
 
-* Provides a working Ubuntu environment with access to Ubuntu repositories (apt-get) and updates. It is based on Ubuntu ##UBUNTU_REL## (aka ##UBUNTU_REL_NICK##).
+* Provides a working Debian environment with access to Debian repositories (apt-get) and updates. It is based on Debian ##OS_REL## (aka ##OS_REL_NICK##).
 * It is based on Linux kernel ##KERNEL_VER##.
 * It is based on proprietary firmware available on "Qualcomm Developer Network":##QDN_FIRMWARE_LINK##.
 * The following images are released:
 ** @boot@ image that includes prebuilt kernel and initrd
-** @developer@ image that includes Ubuntu core packages as well as typical development packages
+** @developer@ image that includes core packages as well as typical development packages (headless)
 ** @alip@ image that includes a minimal desktop environment GUI using LXDE
 * All images have a pre-configured user called @linaro@, and the password for this user is set to @linaro@
 * The root file system should be flashed in the onboard eMMC.
@@ -37,7 +41,7 @@ The Linaro Linux version ##RELEASE## for the Snapdragon 410 supports the followi
 ** UART, SD, eMMC
 ** USB2.0 (Mouse, Keyboard, Storage, Ethernet)
 ** Wifi and Bluetooth using integrated WCN3620, using proprietary firmware and "wcn36xx driver":http://wireless.kernel.org/en/users/Drivers/wcn36xx
-** Hardware accelerated video playback using dedicated Snapdragon coprocessor
+** Hardware accelerated video codecs using dedicated Snapdragon coprocessor
 
 h4. Information about the DragonBoard 410c
 
@@ -73,7 +77,7 @@ h5. Building the Linux kernel from source
 The Linux kernel used in this release is available via tags in the "Linaro Qualcomm Landing Team git repository":https://git.linaro.org/landing-teams/working/qualcomm/kernel.git:
 
 bc. git: http://git.linaro.org/landing-teams/working/qualcomm/kernel.git
-tag: ubuntu-qcom-dragonboard410c-##RELEASE##
+tag: debian-qcom-dragonboard410c-##RELEASE##
 defconfig: arch/arm64/defconfig kernel/configs/distro.config
 
 The kernel image (@Image@) is located in the @boot@ image and partition and the kernel modules are installed in the root file system. It is possible for a user to rebuild the kernel and run a custom kernel image instead of the released kernel. You can build the kernel using any recent GCC release using the git tree, tag and defconfig mentioned above. This release only supports booting with device tree, as such both the device tree blobs need to be built as well.
@@ -84,11 +88,15 @@ To build the Linux kernel, you can use the following instructions:
 
 bc. git clone -n http://git.linaro.org/landing-teams/working/qualcomm/kernel.git
 cd kernel
-git checkout -b kernel-##RELEASE## ubuntu-qcom-dragonboard410c-##RELEASE##
+git checkout -b kernel-##RELEASE## debian-qcom-dragonboard410c-##RELEASE##
 export ARCH=arm64
 export CROSS_COMPILE=<path to your GCC cross compiler>/aarch64-linux-gnu-
 make defconfig distro.config
-make -j4 Image dtbs KERNELRELEASE=##KERNEL_VER##.0-linaro-lt-qcom
+make -j4 Image dtbs KERNELRELEASE=##KERNEL_VER##-linaro-lt-qcom
+
+Additionally, you might want or need to compile the kernel modules:
+
+bc. make -j4 modules KERNELRELEASE=##KERNEL_VER##-linaro-lt-qcom
 
 h5. Building a boot image
 
@@ -107,12 +115,12 @@ bc. ./skales/dtbTool -o dt.img -s 2048 arch/arm64/boot/dts/qcom/
 
 To create the boot image, you also need a ramdisk image, and you can use the one from the release:
 
-bc. wget http://builds.96boards.org/releases/dragonboard410c/linaro/ubuntu/##RELEASE##/initrd.img-##KERNEL_VER##.0-linaro-lt-qcom
+bc. wget http://builds.96boards.org/releases/dragonboard410c/linaro/debian/##RELEASE##/initrd.img-##KERNEL_VER##-linaro-lt-qcom
 
 The tool @mkbootimg@ (also in the git tree previously cloned) is a standalone application that will process all files and create the boot image that can then be booted on the target board, or flash into the on-board eMMC. The boot image also contains the kernel bootargs, which can be changed as needed in the next command:
 
 bc. ./skales/mkbootimg --kernel arch/arm64/boot/Image \
-                   --ramdisk initrd.img-##KERNEL_VER##.0-linaro-lt-qcom \
+                   --ramdisk initrd.img-##KERNEL_VER##-linaro-lt-qcom \
                    --output boot-db410c.img \
                    --dt dt.img \
                    --pagesize 2048 \
@@ -136,12 +144,12 @@ While the first stage bootloader is proprietary and released as firmware blob av
 The original LK source code is available on "CodeAurora.org":https://www.codeaurora.org/cgit/quic/la/kernel/lk/, and the source code which is used in this release can be found in the "Linaro Qualcomm Landing Team git repository":https://git.linaro.org/landing-teams/working/qualcomm/lk.git:
 
 bc. git: http://git.linaro.org/landing-teams/working/qualcomm/lk.git
-tag: ubuntu-qcom-dragonboard410c-##LK_RELEASE##
+tag: debian-qcom-dragonboard410c-##LK_RELEASE##
 
 To build the LK bootloader, you can use the following instructions:
 
 bc. git clone git://codeaurora.org/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8.git -b ##LK_GCC_REL##
-git clone http://git.linaro.org/landing-teams/working/qualcomm/lk.git -b ubuntu-qcom-dragonboard410c-##LK_RELEASE##
+git clone http://git.linaro.org/landing-teams/working/qualcomm/lk.git -b debian-qcom-dragonboard410c-##LK_RELEASE##
 cd lk
 make -j4 msm8916 EMMC_BOOT=1 TOOLCHAIN_PREFIX=<path to arm-eabi-4.8 tree>/bin/arm-eabi-
 
@@ -149,16 +157,16 @@ The second stage bootloader is flashed on the @aboot@ partition, you can now fla
 
 bc. sudo fastboot aboot ./build-msm8916/emmc_appsboot.mbn
 
-h4. How to get and customize Ubuntu packages source code
+h4. How to get and customize Debian/Ubuntu packages source code
 
-This release is based on Ubuntu ##UBUNTU_REL## (aka ##UBUNTU_REL_NICK##), and it is not possible to use a different Ubuntu release (e.g. it is not possible to downgrade to an older Ubuntu release, nor is it possible to use a newer release, such as the one being currently developed).
+This release is based on Debian ##OS_REL## (aka ##OS_REL_NICK##), and it is not possible to use a different Debian release (e.g. it is not possible to downgrade to an older Debian release, nor is it possible to use a newer release, such as the one being currently developed).
 
-Since all packages installed in Linaro Ubuntu-based images are maintained either in Ubuntu archives or in Linaro repositories, it is possible for users to update their environment with commands such as:
+Since all packages installed in Linaro Debian-based images are maintained either in Debian archives or in Linaro repositories, it is possible for users to update their environment with commands such as:
 
 bc. sudo apt-get update
 sudo apt-get upgrade
 
-All user space software is packaged using Ubuntu or Debian packaging process, since Debian is the rock upon which Ubuntu is built. As such you can find extensive information about using, patching and building packages in the Ubuntu packaging guide or The Debian New Maintainers Guide. If you quickly want to rebuild any package, you can run the following commands to fetch the package source code and install all build dependencies:
+All user space software is packaged using Ubuntu or Debian packaging process. As such you can find extensive information about using, patching and building packages in the Ubuntu packaging guide or The Debian New Maintainers Guide. If you quickly want to rebuild any package, you can run the following commands to fetch the package source code and install all build dependencies:
 
 bc. sudo apt-get update
 sudo apt-get build-dep <pkg>
