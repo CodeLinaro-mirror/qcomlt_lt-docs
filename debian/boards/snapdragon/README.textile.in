@@ -2,7 +2,11 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Migrate from Ubuntu 15.04 to Debian 8.0
+* Upgrade to Debian 8.3.
+* Upgrade to Linux kernel 4.4.
+* Upgrade graphics components: Mesa 11.1.2, Xserver 1.17.3, Freedreno X11 video driver 1.4.0.
+* Add support to auto resize the rootfs image during the first boot.
+* Add support for HDMI audio
 
 h4. Features
 
@@ -24,11 +28,11 @@ The Linaro Linux version ##RELEASE## for the Snapdragon 600 supports the followi
 * The following Snapdragon 600 features are supported:
 ** Quad Core Krait 300 CPU (up to 1.7GHz)
 ** Adreno 320 GPU, powered by @freedreno@ Mesa/Gallium GPU driver
-*** OpenGL 2.1, OpenGLES 2.0
-*** xf86-video-freedreno driver v1.3.0, with XA support enabled
-*** xf86-video-modesetting with GLAMOR support
+*** OpenGL 3.1, OpenGLES 3.0, GLX, EGL
+*** xf86-video-freedreno driver v1.4.0, with XA support enabled
+*** modesetting with GLAMOR support
 ** Cpufreq, using ondemand governor by default
-** HDMI display
+** HDMI display and audio
 ** UART, Ethernet, SD, eMMC, SATA
 ** USB2.0 (Mouse, Keyboard, Storage)
 ** Wifi using on-board QCA6234x
