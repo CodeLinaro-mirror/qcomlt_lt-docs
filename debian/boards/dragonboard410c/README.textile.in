@@ -2,13 +2,14 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Upgrade to Debian 8.3.
-* Upgrade to Linux kernel 4.4.
-* Add support for analog audio playback and record (warning: ALIP image default to analog audio, see additional information).
-* Upgrade graphics components: Mesa 11.1.2, Xserver 1.17.3, Freedreno X11 video driver 1.4.0.
-* Add support to auto resize the rootfs image during the first boot.
+* Upgrade to Debian 8.4.
+* Upgrade to Linux kernel 4.4.8
+* Added support for Soft AP mode in wcn36xx
+* Added SPI_SPIDEV as module, and proper aliases in DTS
 * Bug fixed:
-** "Ubuntu can't ssh in":https://bugs.96boards.org/show_bug.cgi?id=66
+** "qcom-lt/release/qcomlt-4.4: panic() during tests after disabling DEBUG_LOCK_ALLOC":https://bugs.96boards.org/show_bug.cgi?id=305
+** "Provide instructions to create a bootable SD card":https://bugs.96boards.org/show_bug.cgi?id=114
+** "hwclock doesn't work (no /dev/rtc)":https://bugs.96boards.org/show_bug.cgi?id=337
 
 h4. Features
 
