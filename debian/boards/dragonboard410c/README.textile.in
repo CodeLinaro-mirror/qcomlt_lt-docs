@@ -149,7 +149,7 @@ make -j4 msm8916 EMMC_BOOT=1 TOOLCHAIN_PREFIX=<path to arm-eabi-4.8 tree>/bin/ar
 
 The second stage bootloader is flashed on the @aboot@ partition, you can now flash your board with:
 
-bc. sudo fastboot aboot ./build-msm8916/emmc_appsboot.mbn
+bc. sudo fastboot flash aboot ./build-msm8916/emmc_appsboot.mbn
 
 h4. How to get and customize Debian/Ubuntu packages source code
 
