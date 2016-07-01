@@ -2,14 +2,37 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Upgrade to Debian 8.4.
-* Upgrade to Linux kernel 4.4.8
-* Added support for Soft AP mode in wcn36xx
-* Added SPI_SPIDEV as module, and proper aliases in DTS
+* Upgrade to Debian 8.5.
+* Upgrade to Linux kernel 4.4.9
+* Added support for GPS (see below)
+* Added initial support for CSI based camera (see below)
+* WLAN MAC address is now set in DTB file, not in /lib/firmware/wlan/macaddr0
+* Improved audio gain control for analog audio
+* Moved left over debug config options in debug.config, and removed them from default config
 * Bug fixed:
-** "qcom-lt/release/qcomlt-4.4: panic() during tests after disabling DEBUG_LOCK_ALLOC":https://bugs.96boards.org/show_bug.cgi?id=305
-** "Provide instructions to create a bootable SD card":https://bugs.96boards.org/show_bug.cgi?id=114
-** "hwclock doesn't work (no /dev/rtc)":https://bugs.96boards.org/show_bug.cgi?id=337
+** "WLAN MAC address can be truncated":https://bugs.96boards.org/show_bug.cgi?id=359
+** "UART corruption every 4096 bytes":https://bugs.96boards.org/show_bug.cgi?id=374
+** "SD card read performance on Debian and Yocto is lower than on Android":https://bugs.96boards.org/show_bug.cgi?id=345
+** "iozone random access performance on flash memory":https://bugs.96boards.org/show_bug.cgi?id=348
+** "Linux Guide lacks information on how to configure WiFi":https://bugs.96boards.org/show_bug.cgi?id=142
+** "Analog Audio Playback - right only or left only wav heard on both left and right sides":https://bugs.96boards.org/show_bug.cgi?id=358
+* Known issues:
+** "Bluetooth address is the same on all Dragonboards":https://bugs.96boards.org/show_bug.cgi?id=343
+** "Audio stops working when the DSP firmware is loaded and booted":https://bugs.96boards.org/show_bug.cgi?id=416
+** "Openbox has severe lag for some applications":https://bugs.96boards.org/show_bug.cgi?id=72
+** "[WiFi] First packet after idle is slow":https://bugs.96boards.org/show_bug.cgi?id=300
+** "gps user space proxy can hang on SIGHUP":https://bugs.96boards.org/show_bug.cgi?id=413
+** "glmark2 crash on 1080p":https://bugs.96boards.org/show_bug.cgi?id=410
+** "[WiFi] hal_remove_bsskey response failed":https://bugs.96boards.org/show_bug.cgi?id=319
+** "UART corruption in transition between console printing and uart operation":https://bugs.96boards.org/show_bug.cgi?id=378
+** "Must be root to use ping and arping commands":https://bugs.96boards.org/show_bug.cgi?id=206
+** "hardware reset must be asserted for 17 seconds":https://bugs.96boards.org/show_bug.cgi?id=127
+
+h4. Important note(s) about this release
+
+A firmware/bootloader upgrade is required for this release. If you install using the SD card method, then the new bootloaders are flashed automatically, if you install with the fastboot images, then you need to install the latest bootloader package from http://builds.96boards.org/releases/dragonboard410c/linaro/rescue/16.06/.
+
+For the WLAN issue 272 ("periodic 10-15sec wifi connectivity loss":https://bugs.96boards.org/show_bug.cgi?id=272), this release includes a potential fix. However this patch is still being discussed with upstream maintainers, so this bug is not closed yet, however based on the testing done so far, the situation has improved a lot.
 
 h4. Features
 
@@ -36,6 +59,11 @@ The Linaro Linux version ##RELEASE## for the Snapdragon 410 supports the followi
 ** USB2.0 (Mouse, Keyboard, Storage, Ethernet)
 ** Wifi and Bluetooth using integrated WCN3620, using proprietary firmware and "wcn36xx driver":http://wireless.kernel.org/en/users/Drivers/wcn36xx
 ** Hardware accelerated video codecs using dedicated Snapdragon coprocessor
+** Onboard GPS using Qualcomm GNSS subsystem
+** CSI interface with external ISP only, sample driver included for OV5645, with support for the following features:
+*** CSI0 or CSI1 on the high speed expansion connector (not both at the same time)
+*** streaming from the camera sensor or CSID test generator
+*** fixed resolution of 1920x1080 and 8bit packed UYVY format
 
 h4. Information about the DragonBoard 410c
 
@@ -192,6 +220,70 @@ To switch back to freedreno video driver, please run:
 bc. sudo systemctl stop lightdm
 sudo sed -i 's/modesetting/freedreno/' /usr/share/X11/xorg.conf.d/42-freedreno.conf
 sudo systemctl start lightdm
+
+h4. Using the onboard GPS
+
+The GPS software stack mostly runs on the DSP subsystem. The communication between the main CPU and the DSP is done with a specific IPC driver called QRTR (see ./net/qrtr/ in the kernel source tree). Because of bug 416, the DSP is not started automatically at boot. To start the GPS, the DSP needs to be started first. Once the DSP is started any gpsd client can be started and will be able to retrieve GPS data.
+
+Please note that the sensitivity of the onboard antenna is quite low, so getting a FIX will take several minutes. Please refer to the dedicated application note to install an external antenna for better GPS performance.
+
+To get started with GPS, first install the following packages:
+
+bc. $ sudo apt-get install gpsd-clients gnss-gpsd
+
+The package gnss-gpsd will bring all the needed dependencies to use the onboard GPS. Then you need to start the DSP:
+
+bc. $ sudo systemctl start qdsp-start.service
+
+From now on, you can use any gpsd client, such as gpsmon or xgps.
+
+h4. Using CSI camera
+
+This is the very first release with CSI based camera support. Only basic use cases are supported at the moment. More feature will be added, such as support for scaling, cropping or multiple cameras.
+
+The release is configured to expect the OV5645 sensor on the CSI0, though the CSI port can be configured in the device tree. The setup is validated using an upcoming STM based mezzanine (STM32F446 sensor board).
+
+This release includes drivers for:
+* OV5645 camera sensor;
+* QC MSM camera sub-system (CSIPHY, CSID, ISPIF, VFE);
+* QC Camera control interface.
+
+The OV5645 camera sensor driver is in a final stage of implementation and is currently undergoing review in upstream lists.
+
+The CAMSS (camera sub-system) driver is in a state of implementation. The CAMSS HW on 8016 consists of two CSIPHY modules, the CSID modules, ISPIF module and VFE module. The driver currently includes almost ready parts for configuration of the CSIPHY and CSID modules while the parts which configure the ISPIF and VFE are in a process of implementation. It is a V4L2 driver which also utilizes the media controller framework to model the internal topology of the system.
+
+The CCI (camera control interface) driver is a version which originates from QC Android driver and is now separated from the CAMSS driver and compiled on our linux. For this another V4L2 driver and media device are created - this is only a temporary work to enable control on the camera sensor. Proper implementation will follow.
+
+Make sure that you have the following package installed:
+
+bc. $ sudo apt-get install v4l-utils
+
+To ensure that your sensor is properly connected, you can inspect the output of the following command:
+
+bc. $ sudo media-ctl -d /dev/media1 -p
+
+If everything is ok, you should see something like this:
+
+bc. entity 8: ov5645 1-0078 (1 pad, 1 link)
+type V4L2 subdev subtype Unknown flags 0
+device node name /dev/v4l-subdev6
+pad0: Source
+[fmt:UYVY8_2X8/1920x1080 field:none
+crop:(0,0)/0x0]
+-> "msm_csiphy0":0 [ENABLED,IMMUTABLE]
+
+At this point you need to configure the pipeline: link CSIPHY to CSID and CSID to ISPIF, and configure formats on OV5645, CSIPHY and CSID:
+
+bc. $ sudo media-ctl -d /dev/media1 -l '"msm_csiphy0":1->"msm_csid0":0[1],"msm_csid0":1->"msm_ispif":0[1]'
+$ sudo media-ctl -d /dev/media1 -V '"ov5645 1-0078":0[fmt:UYVY2X8/1920x1080],"msm_csiphy0":0[fmt:UYVY2X8/1920x1080],"msm_csid0":0[fmt:UYVY2X8/1920x1080]'
+
+At this point, the pipeline should be configured and ready to be used by any application that can use v4l2. For example, you can use Gstreamer to take a JPEG picture:
+
+bc. $ gst-launch-1.0 v4l2src device=/dev/video0 num-buffers=1 ! 'video/x-raw,format=UYVY,width=1920,height=1080,framerate=30/1' ! jpegenc ! filesink location=image01.jpg
+
+Or you can use Gstreamer to show a live preview from the camera:
+
+bc. $ gst-launch-1.0 v4l2src ! glimagesink
 
 h4. Audio configuration settings
 
