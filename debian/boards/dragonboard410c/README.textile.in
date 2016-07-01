@@ -229,11 +229,11 @@ Please note that the sensitivity of the onboard antenna is quite low, so getting
 
 To get started with GPS, first install the following packages:
 
-bc. $ sudo apt-get install gpsd-clients gnss-gpsd
+bc. sudo apt-get install gpsd-clients gnss-gpsd
 
 The package gnss-gpsd will bring all the needed dependencies to use the onboard GPS. Then you need to start the DSP:
 
-bc. $ sudo systemctl start qdsp-start.service
+bc. sudo systemctl start qdsp-start.service
 
 From now on, you can use any gpsd client, such as gpsmon or xgps.
 
@@ -256,11 +256,11 @@ The CCI (camera control interface) driver is a version which originates from QC 
 
 Make sure that you have the following package installed:
 
-bc. $ sudo apt-get install v4l-utils
+bc. sudo apt-get install v4l-utils
 
 To ensure that your sensor is properly connected, you can inspect the output of the following command:
 
-bc. $ sudo media-ctl -d /dev/media1 -p
+bc. sudo media-ctl -d /dev/media1 -p
 
 If everything is ok, you should see something like this:
 
@@ -274,16 +274,35 @@ crop:(0,0)/0x0]
 
 At this point you need to configure the pipeline: link CSIPHY to CSID and CSID to ISPIF, and configure formats on OV5645, CSIPHY and CSID:
 
-bc. $ sudo media-ctl -d /dev/media1 -l '"msm_csiphy0":1->"msm_csid0":0[1],"msm_csid0":1->"msm_ispif":0[1]'
-$ sudo media-ctl -d /dev/media1 -V '"ov5645 1-0078":0[fmt:UYVY2X8/1920x1080],"msm_csiphy0":0[fmt:UYVY2X8/1920x1080],"msm_csid0":0[fmt:UYVY2X8/1920x1080]'
+bc. sudo media-ctl -d /dev/media1 -l '"msm_csiphy0":1->"msm_csid0":0[1],"msm_csid0":1->"msm_ispif":0[1]'
+sudo media-ctl -d /dev/media1 -V '"ov5645 1-0078":0[fmt:UYVY2X8/1920x1080],"msm_csiphy0":0[fmt:UYVY2X8/1920x1080],"msm_csid0":0[fmt:UYVY2X8/1920x1080]'
 
 At this point, the pipeline should be configured and ready to be used by any application that can use v4l2. For example, you can use Gstreamer to take a JPEG picture:
 
-bc. $ gst-launch-1.0 v4l2src device=/dev/video0 num-buffers=1 ! 'video/x-raw,format=UYVY,width=1920,height=1080,framerate=30/1' ! jpegenc ! filesink location=image01.jpg
+bc. gst-launch-1.0 v4l2src device=/dev/video0 num-buffers=1 ! 'video/x-raw,format=UYVY,width=1920,height=1080,framerate=30/1' ! jpegenc ! filesink location=image01.jpg
 
 Or you can use Gstreamer to show a live preview from the camera:
 
-bc. $ gst-launch-1.0 v4l2src ! glimagesink
+bc. gst-launch-1.0 v4l2src ! glimagesink
+
+If you do not have any sensor, it is possible to use the internal CSI generator (CSID). In order to use the CSID, you will have to rebuild the device tree blob (DTB). Indeed in the kernel source tree, you need to edit the file arch/arm64/boot/dts/qcom/msm8916.dtsi, and remove the following nodes: @csiphy0_ep@ and <code>camera@78</code>, then following the instructions from above to recompile the kernel, device tree and boot image.
+
+Then once you have booted the device with this new kernel, download and compile the @yavta@ tool from "here":http://git.ideasonboard.org/yavta.git:
+
+bc. git clone git://git.ideasonboard.org/yavta.git
+cd yavta
+make
+
+Then, enable the test generator:
+
+bc. sudo ./yavta --no-query -w '0x009f0903 1' /dev/v4l-subdev2
+
+Then, configure the pipeline:
+
+bc. sudo media-ctl -d /dev/media1 -l '"msm_csid0":1->"msm_ispif":0[1]'
+sudo media-ctl -d /dev/media1 -V '"msm_csid0":0[fmt:UYVY2X8/1920x1080]'
+
+Finally, you can use any v4l2 application, such as Gstreamer.
 
 h4. Audio configuration settings
 
