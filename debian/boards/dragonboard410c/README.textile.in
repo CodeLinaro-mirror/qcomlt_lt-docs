@@ -2,26 +2,25 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Upgrade to Debian 8.5.
-* Upgrade to Linux kernel 4.4.9
-* Added support for GPS (see below)
-* Added initial support for CSI based camera (see below)
-* WLAN MAC address is now set in DTB file, not in /lib/firmware/wlan/macaddr0
-* Improved audio gain control for analog audio
-* Moved left over debug config options in debug.config, and removed them from default config
+* Upgrade to Debian 8.6
+* Upgrade to Linux kernel 4.4.23
+* Switch to PSCI by default , with support for cpuidle, SMP, hotplug and restart.
+* Improved stability of CSI and camera
+* Added support for dual CSI camera
+* Fixed a memory leak in the bluetooth driver
+* Extend connectivity options in kernel config (6LowPAN support and extend bluetooth options for BT LE 6LoWPAN)
+* Reworked tools and scripts to generate the SD card installer, which now uses the current kernel, not the 4.0 kernel from launch
+* Updated QCOM bootloader and firmware package (v1.4)
 * Bug fixed:
-** "WLAN MAC address can be truncated":https://bugs.96boards.org/show_bug.cgi?id=359
-** "UART corruption every 4096 bytes":https://bugs.96boards.org/show_bug.cgi?id=374
-** "SD card read performance on Debian and Yocto is lower than on Android":https://bugs.96boards.org/show_bug.cgi?id=345
-** "iozone random access performance on flash memory":https://bugs.96boards.org/show_bug.cgi?id=348
-** "Linux Guide lacks information on how to configure WiFi":https://bugs.96boards.org/show_bug.cgi?id=142
-** "Analog Audio Playback - right only or left only wav heard on both left and right sides":https://bugs.96boards.org/show_bug.cgi?id=358
+** "cpu hotplug throws error as Operation not supported":https://bugs.96boards.org/show_bug.cgi?id=112
+** "Provide instructions to create a custom SD Install image":https://bugs.96boards.org/show_bug.cgi?id=115
+** "Spelling mistake in final installer dialogue flasing misses h":https://bugs.96boards.org/show_bug.cgi?id=70
+** "gps user space proxy can hang on SIGHUP":https://bugs.96boards.org/show_bug.cgi?id=413
 * Known issues:
 ** "Bluetooth address is the same on all Dragonboards":https://bugs.96boards.org/show_bug.cgi?id=343
 ** "Audio stops working when the DSP firmware is loaded and booted":https://bugs.96boards.org/show_bug.cgi?id=416
 ** "Openbox has severe lag for some applications":https://bugs.96boards.org/show_bug.cgi?id=72
 ** "[WiFi] First packet after idle is slow":https://bugs.96boards.org/show_bug.cgi?id=300
-** "gps user space proxy can hang on SIGHUP":https://bugs.96boards.org/show_bug.cgi?id=413
 ** "glmark2 crash on 1080p":https://bugs.96boards.org/show_bug.cgi?id=410
 ** "[WiFi] hal_remove_bsskey response failed":https://bugs.96boards.org/show_bug.cgi?id=319
 ** "UART corruption in transition between console printing and uart operation":https://bugs.96boards.org/show_bug.cgi?id=378
@@ -30,9 +29,7 @@ h4. What's new in this release
 
 h4. Important note(s) about this release
 
-A firmware/bootloader upgrade is required for this release. If you install using the SD card method, then the new bootloaders are flashed automatically, if you install with the fastboot images, then you need to install the latest bootloader package from http://builds.96boards.org/releases/dragonboard410c/linaro/rescue/16.06/.
-
-For the WLAN issue 272 ("periodic 10-15sec wifi connectivity loss":https://bugs.96boards.org/show_bug.cgi?id=272), this release includes a potential fix. However this patch is still being discussed with upstream maintainers, so this bug is not closed yet, however based on the testing done so far, the situation has improved a lot.
+A firmware/bootloader upgrade was required for this release. If you install using the SD card method, then the new bootloaders are flashed automatically, if you install with the fastboot images, then you need to install the latest bootloader package from http://builds.96boards.org/releases/dragonboard410c/linaro/rescue/16.09/.
 
 h4. Features
 
@@ -239,9 +236,9 @@ From now on, you can use any gpsd client, such as gpsmon or xgps.
 
 h4. Using CSI camera
 
-This is the very first release with CSI based camera support. Only basic use cases are supported at the moment. More feature will be added, such as support for scaling, cropping or multiple cameras.
+Only basic use cases are supported at the moment. More feature will be added, such as support for scaling, cropping.
 
-The release is configured to expect the OV5645 sensor on the CSI0, though the CSI port can be configured in the device tree. The setup is validated using an upcoming STM based mezzanine (STM32F446 sensor board).
+The release is configured with no camera, and users with camera are expected to configure the DTS file accordingly. Please check commit "dts: Remove camera sensors from dtsi" in the kernel, it should mostly be a matter of reverting this patch. Note that this patch assume that 2 OV5645 sensors are connected on each CSI port. The setup is validated using an upcoming STM based mezzanine ("STM32F446 sensor board":http://www.96boards.org/products/mezzanine/stm32sensor/).
 
 This release includes drivers for:
 * OV5645 camera sensor;
