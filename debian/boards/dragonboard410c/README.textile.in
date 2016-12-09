@@ -303,6 +303,14 @@ sudo media-ctl -d /dev/media1 -V '"msm_csid0":1[fmt:UYVY2X8/1920x1080],"msm_ispi
 
 Finally, you can use any v4l2 application, such as Gstreamer.
 
+h4. Optimized video pipeline
+
+In order to exercise a fully optimized video pipeline some specific settings need to be applied throughout the pipeline elements. With the fully optimized video use case there is no extra buffer copy, and the various drivers involved are sharing all video buffers using dmabuf.
+
+To exercise the opimized video pipeline, you can use for example the following gstreamer command:
+
+bc. GST_GL_PLATFORM=egl gst-launch-1.0 filesrc location=<path to file> ! qtdemux name=m m.video_0 ! h264parse ! v4l2video0dec capture-io-mode=dmabuf ! glimagesink
+
 h4. Audio configuration settings
 
 The release has support for both analog and digital audio (HDMI). When using the ALIP desktop image, to switch back and forth you can use @PulseAudio volume control@ application, and in the @configuration@ tab, you will be able to chose which profile to use. Note that by default, PulseAudio will use the analog output, and you need to switch to HDMI at first boot if your HDMI monitor supports HDMI audio.
