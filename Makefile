@@ -14,7 +14,7 @@ clean:
 .PRECIOUS: %.textile
 %.html: %.textile
 	@echo "Converting $< to $@"
-	@python -c "import sys,textile; print textile.textile(sys.stdin.read())" < $<  > $@
+	@python -c "import sys,textile; print(textile.textile(sys.stdin.read()))" < $<  > $@
 
 %.textile: %.textile.in %.textile.vars Makefile
 	@echo "Processing $< to $@"
