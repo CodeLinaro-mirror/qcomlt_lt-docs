@@ -164,12 +164,12 @@ While the first stage bootloader is proprietary and released as firmware blob av
 The original LK source code is available on "CodeAurora.org":https://www.codeaurora.org/cgit/quic/la/kernel/lk/, and the source code which is used in this release can be found in the "Linaro Qualcomm Landing Team git repository":https://git.linaro.org/landing-teams/working/qualcomm/lk.git:
 
 bc. git: http://git.linaro.org/landing-teams/working/qualcomm/lk.git
-tag: debian-qcom-dragonboard410c-##LK_RELEASE##
+tag: dragonboard410c-##LK_RELEASE##
 
 To build the LK bootloader, you can use the following instructions:
 
 bc. git clone git://codeaurora.org/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8.git -b ##LK_GCC_REL##
-git clone http://git.linaro.org/landing-teams/working/qualcomm/lk.git -b debian-qcom-dragonboard410c-##LK_RELEASE##
+git clone http://git.linaro.org/landing-teams/working/qualcomm/lk.git -b dragonboard410c-##LK_RELEASE##
 cd lk
 make -j4 msm8916 EMMC_BOOT=1 TOOLCHAIN_PREFIX=<path to arm-eabi-4.8 tree>/bin/arm-eabi-
 
