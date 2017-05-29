@@ -157,12 +157,15 @@ The original LK source code is available on "CodeAurora.org":https://www.codeaur
 bc. git: http://git.linaro.org/landing-teams/working/qualcomm/lk.git
 tag: dragonboard410c-##LK_RELEASE##
 
-To build the LK bootloader, you can use the following instructions:
+Since release 17.04, the first stage bootloader expects the second stage bootloader to include a signature. The signature is typically used for secure boot. On Dragonboard 410c, since no private keys are available, the signature is not checked for integrity however the signature section, even if empty, must exist. To build the LK bootloader and add the signature section, you can use the following instructions:
 
 bc. git clone git://codeaurora.org/platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8.git -b ##LK_GCC_REL##
 git clone http://git.linaro.org/landing-teams/working/qualcomm/lk.git -b dragonboard410c-##LK_RELEASE##
+git clone https://git.linaro.org/landing-teams/working/qualcomm/signlk.git
 cd lk
 make -j4 msm8916 EMMC_BOOT=1 TOOLCHAIN_PREFIX=<path to arm-eabi-4.8 tree>/bin/arm-eabi-
+mv ./build-msm8916/emmc_appsboot.mbn ./build-msm8916/emmc_appsboot_unsigned.mbn
+../signlk/signlk.sh -i=./build-msm8916/emmc_appsboot_unsigned.mbn -o=./build-msm8916/emmc_appsboot.mbn -d
 
 The second stage bootloader is flashed on the @aboot@ partition, you can now flash your board with:
 
