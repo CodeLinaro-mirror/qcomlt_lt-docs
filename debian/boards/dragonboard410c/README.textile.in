@@ -2,16 +2,13 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Upgrade to Debian 9.0
-* Upgrade to Linux kernel 4.9.27
-* Added support for simultaneous dual CSI camera, and color conversion (to NV12)
-* Migration to LXQt desktop
-* Switch to xorg -modesetting video driver
-* Add support for WLAN (RX) and BT (power) LEDs
-* Updated QCOM bootloader and firmware package (v1032.1)
-** Support for external CDT data
-** Support for secure boot (LK signing)
-** Fix audio and GPS coexistence (mDSP firmware)
+This is a patch release with the following changes:
+
+* Upgrade to Linux kernel 4.9.30
+* "After unplug/plug of the HDMI cable, the GUI does not come back":https://bugs.96boards.org/show_bug.cgi?id=506
+* "synchronous external abort when display goes blank":https://bugs.96boards.org/show_bug.cgi?id=505
+* "[wcn36xx] SMD channel are not closed on device removal":https://bugs.96boards.org/show_bug.cgi?id=490
+* Fixed release notes to include instructions about LK signing tool
 
 h4. Important note(s) about this release
 
