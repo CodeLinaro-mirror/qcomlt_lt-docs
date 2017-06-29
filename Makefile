@@ -2,6 +2,7 @@
 TEXTILE:=
 include debian/boards/snapdragon/Makefile
 include debian/boards/dragonboard410c/Makefile
+include openembedded/boards/dragonboard410c/Makefile
 
 HTML=$(subst .textile,.html,$(TEXTILE))
 
