@@ -2,13 +2,9 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-This is a patch release with the following changes:
-
-* Upgrade to Linux kernel 4.9.30
-* "After unplug/plug of the HDMI cable, the GUI does not come back":https://bugs.96boards.org/show_bug.cgi?id=506
-* "synchronous external abort when display goes blank":https://bugs.96boards.org/show_bug.cgi?id=505
-* "[wcn36xx] SMD channel are not closed on device removal":https://bugs.96boards.org/show_bug.cgi?id=490
-* Fixed release notes to include instructions about LK signing tool
+* Upgrade to Linux kernel 4.9.34
+* Camera subsystem: add support for scaling and cropping images
+* Blink WLAN LED on TX, not RX
 
 h4. Important note(s) about this release
 
@@ -50,6 +46,8 @@ The Linaro Linux version ##RELEASE## for the Snapdragon 410 supports the followi
 *** streaming from the camera sensor or CSID test generator
 *** raw dump to memory: 8bit packed UYVY format from OV5645 and resolutions of 2592x1944, 1920x1080 or 1280x960
 *** format conversion from 8bit packed UYVY to NV12
+*** input image downscaling (up to 16x)
+*** input image cropping
 
 h4. Information about the DragonBoard 410c
 
@@ -105,6 +103,12 @@ make -j4 Image dtbs KERNELRELEASE=##KERNEL_VER##-linaro-lt-qcom
 Additionally, you might want or need to compile the kernel modules:
 
 bc. make -j4 modules KERNELRELEASE=##KERNEL_VER##-linaro-lt-qcom
+
+The kernel modules need to be put in the root file system, under @/lib/modules@ folder. To export the built modules, please run:
+
+bc. make modules_install KERNELRELEASE=##KERNEL_VER##-linaro-lt-qcom INSTALL_MOD_STRIP=1 INSTALL_MOD_PATH=<folder>
+
+You will then need to transfer the content of @<folder>@ onto the target root file system.
 
 h5. Building a boot image
 
@@ -211,70 +215,11 @@ From now on, you can use any gpsd client, such as gpsmon or xgps.
 
 h4. Using CSI camera
 
-h5. Introduction
-
-Only basic use cases are supported at the moment. More features will be added, such as support for scaling, cropping.
-
-The release is configured with no camera, and users with camera are expected to configure the DTS file accordingly. Please check commit "dts: Disable camera sensors in dtsi" in the kernel, it should mostly be a matter of reverting this patch. Note that this patch assumes that 2 OV5645 sensors are connected on each CSI port. The setup is validated using an upcoming STM based mezzanine ("STM32F446 sensor board":http://www.96boards.org/products/mezzanine/stm32sensor/).
-
-This release includes drivers for:
-* OV5645 camera sensor;
-* QC MSM camera sub-system (CSIPHY, CSID, ISPIF, VFE);
-* QC Camera control interface.
-
-The OV5645 camera sensor driver is in a final stage of implementation and is currently undergoing review in upstream lists.
-
-The CAMSS (camera sub-system) driver is supports direct dump to memory and format conversion (UYVY to NV12). The version which supports direct dump to memory only was published on linux-media, the format conversion will follow. The CAMSS HW on 8016 consists of two CSIPHY modules, two CSID modules, ISPIF module and VFE module. The driver is implemented to configure each of these HW modules. It is a V4L2 driver which also utilizes the media controller framework to model the internal topology of the system. The driver registers V4L2 subdevice nodes for each of the CSIPHY and CSID modules, then registers two V4L2 subdevice nodes to represent the ISPIF module. Then it registers three V4L2 subdevice nodes to represent each of the RDI channels in the VFE and another V4L2 subdevice node for the processing part of the VFE.
-
-The CCI (camera control interface) driver is a version which originates from QC Android driver and is now separated from the CAMSS driver and compiled on our linux. For this another V4L2 driver and media device are created - this is only a temporary work to enable control on the camera sensor. Proper implementation will follow.
-
-h5. Basic usage
-
-Make sure that you have the following package installed:
-
-bc. sudo apt-get install v4l-utils
-
-To ensure that your sensor is properly connected, you can inspect the output of the following command:
-
-bc. sudo media-ctl -d /dev/media1 -p
-
-If everything is ok, you should see something like this:
-
-bc. entity 13: ov5645 1-0076 (1 pad, 1 link)
-type V4L2 subdev subtype Unknown flags 0
-device node name /dev/v4l-subdev9
-pad0: Source
-[fmt:UYVY8_2X8/1920x1080 field:none
-crop:(0,0)/0x0]
--> "msm_csiphy0":0 [ENABLED,IMMUTABLE]
-
-At this point you need to configure the pipeline: link CSIPHY to CSID, CSID to ISPIF, ISPIF to VFE. Then configure formats on all entities in the pipeline. For direct dump to memory (RDI channels) this looks like this:
-
-bc. sudo media-ctl -d /dev/media1 -l '"msm_csiphy0":1->"msm_csid0":0[1],"msm_csid0":1->"msm_ispif0":0[1],"msm_ispif0":1->"msm_vfe0_rdi0":0[1]'
-sudo media-ctl -d /dev/media1 -V '"ov5645 1-0076":0[fmt:UYVY8_2X8/1920x1080 field:none],"msm_csiphy0":0[fmt:UYVY8_2X8/1920x1080 field:none],"msm_csid0":0[fmt:UYVY8_2X8/1920x1080 field:none],"msm_ispif0":0[fmt:UYVY8_2X8/1920x1080 field:none],"msm_vfe0_rdi0":0[fmt:UYVY8_2X8/1920x1080 field:none]'
-
-At this point, the pipeline should be configured and ready to be used by any application that can use v4l2. For example, you can use Gstreamer to take a JPEG picture:
-
-bc. gst-launch-1.0 v4l2src device=/dev/video0 num-buffers=1 ! 'video/x-raw,format=UYVY,width=1920,height=1080,framerate=30/1' ! jpegenc ! filesink location=image01.jpg
-
-Or you can use Gstreamer to show a live preview from the camera:
-
-bc. gst-launch-1.0 v4l2src ! glimagesink
-
-Pipeline configuration for the format conversion looks like this:
-
-bc. sudo media-ctl -d /dev/media1 -l '"msm_csiphy0":1->"msm_csid0":0[1],"msm_csid0":1->"msm_ispif0":0[1],"msm_ispif0":1->"msm_vfe0_pix":0[1]'
-sudo media-ctl -d /dev/media1 -V '"ov5645 1-0076":0[fmt:UYVY8_2X8/1920x1080 field:none],"msm_csiphy0":0[fmt:UYVY8_2X8/1920x1080 field:none],"msm_csid0":0[fmt:UYVY8_2X8/1920x1080 field:none],"msm_ispif0":0[fmt:UYVY8_2X8/1920x1080 field:none],"msm_vfe0_pix":0[fmt:UYVY8_2X8/1920x1080 field:none]'
-
-And similar Gstreamer pipeline for a JPEG picture:
-
-bc. gst-launch-1.0 v4l2src device=/dev/video3 num-buffers=1 ! 'video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1' ! jpegenc ! filesink location=image02.jpg
-
-If you have a second camera sensor and intend to use it concurrently then link and configure another pipeline which includes the second camera and the unused entities. Use a v4l2 application the same way only pointing the correct video device node used in this pipeline.
+For detailed information about using CSI camera, please refer to this "document":https://github.com/96boards/documentation/blob/master/ConsumerEdition/DragonBoard-410c/Guides/CameraModule.md.
 
 h5. Video record pipeline
 
-Starting with this release a basic video recording GStreamer pipeline is supported involving the camera and video encoder. Currently this has the following limitations:
+It is possible to create a basic video recording GStreamer pipeline involving the camera and video encoder. Currently this has the following limitations:
 * The frame data must be vertically aligned to 32 lines. For the OV5645 camera this means that only 1280x960 resolution is supported.
 * A GStreamer video encoder plugin is needed which is not a part of the release. To enable this the user must patch and rebuild @gstreamer1.0-plugins-good@ package - this is recommended for advanced users only.
 
@@ -315,25 +260,6 @@ bc. gst-launch-1.0 -e v4l2src device=/dev/video3 ! video/x-raw,format=NV12,width
 When using the above command make sure that video device node numbers are correct or check and use the correct ones:
 * examine the output of @media-ctl -d /dev/media1 -p@ and check that @/dev/video3@ is connected to @msm_vfe0_pix@ 
 * examine the output of @gst-inspect-1.0 video4linux2@ and check the name of the @V4L2 H.264 Encoder@ plugin - e.g. @v4l2video5h264enc@
-
-h5. Using CSID Test Generator
-
-If you do not have any sensor, it is possible to use the internal CSID Test Generator (TG). To enable it download and compile the @yavta@ tool from "here":http://git.ideasonboard.org/yavta.git:
-
-bc. git clone git://git.ideasonboard.org/yavta.git
-cd yavta
-make
-
-Then, enable the test generator:
-
-bc. sudo ./yavta --no-query -w '0x009f0903 1' /dev/v4l-subdev2
-
-Then, configure the pipeline:
-
-bc. sudo media-ctl -d /dev/media1 -l '"msm_csid0":1->"msm_ispif0":0[1],"msm_ispif0":1->"msm_vfe0_rdi0":0[1]'
-sudo media-ctl -d /dev/media1 -V '"msm_csid0":1[fmt:UYVY2X8/1920x1080],"msm_ispif0":0[fmt:UYVY2X8/1920x1080],"msm_vfe0_rdi0":0[fmt:UYVY2X8/1920x1080]'
-
-Finally, you can use any v4l2 application, such as Gstreamer.
 
 h4. Optimized video pipeline
 
