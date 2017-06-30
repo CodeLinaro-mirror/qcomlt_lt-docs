@@ -6,7 +6,7 @@ This is the first OpenEmbedded based release for Dragonboard 410c and the Qualco
 
 h4. Important note(s) about this release
 
-You need to install the most recent bootloader package before using this release. Unlike the Debian based release, there is no GUI SD card installer for OpenEmbedded releases, and you need to use the SD rescue image using the"latest bootloader release":http://builds.96boards.org/releases/dragonboard410c/linaro/rescue/##RESCUE_RELEASE##/.
+You need to install the most recent bootloader package before using this release. Unlike the Debian based release, there is no GUI SD card installer for OpenEmbedded releases, and you need to use the SD rescue image using the "latest bootloader release":http://builds.96boards.org/releases/dragonboard410c/linaro/rescue/##RESCUE_RELEASE##/.
 
 h4. Known issues
 
