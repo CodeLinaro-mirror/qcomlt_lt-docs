@@ -4,6 +4,7 @@ h4. What's new in this release
 
 * Upgrade to Linux kernel 4.9.39
 * Added support for DMIC
+* Upgraded Gstreamer core and plugins from 1.10 to 1.12
 * Bug fixed:
 ** "After unplug/plug of the HDMI cable, the GUI does not come back":https://bugs.96boards.org/show_bug.cgi?id=506
 ** "synchronous external abort when display goes blank":https://bugs.96boards.org/show_bug.cgi?id=505
