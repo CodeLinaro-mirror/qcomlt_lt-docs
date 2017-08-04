@@ -2,7 +2,11 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-This is the first OpenEmbedded based release for Dragonboard 410c and the Qualcomm Snapdragon 410E processor.
+* Upgrade to Linux kernel 4.9.39
+* Added support for DMIC
+* Bug fixed:
+** "After unplug/plug of the HDMI cable, the GUI does not come back":https://bugs.96boards.org/show_bug.cgi?id=506
+** "synchronous external abort when display goes blank":https://bugs.96boards.org/show_bug.cgi?id=505
 
 h4. Important note(s) about this release
 
