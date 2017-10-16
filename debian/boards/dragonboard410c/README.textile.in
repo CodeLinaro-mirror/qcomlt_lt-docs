@@ -2,16 +2,18 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Upgrade to Linux kernel 4.9.39
-* Added support for DMIC
-* Upgraded Gstreamer core and plugins from 1.10 to 1.12
+* Upgrade to Linux kernel 4.9.56
+* Switch to using compressed kernel Image (Image.gz)
+* Added support for v4l2 M2M video playback in ffmpeg
+* Switch defconfig to CONFIG_MEDIA_SUPPORT=m
 * Bug fixed:
-** "After unplug/plug of the HDMI cable, the GUI does not come back":https://bugs.96boards.org/show_bug.cgi?id=506
-** "synchronous external abort when display goes blank":https://bugs.96boards.org/show_bug.cgi?id=505
+** "Bluetooth address is the same on all Dragonboards":https://bugs.96boards.org/show_bug.cgi?id=343
+** "enable zram":https://bugs.96boards.org/show_bug.cgi?id=558
+** "lk: kernel no longer boots with large kernels":https://bugs.96boards.org/show_bug.cgi?id=565
 
 h4. Important note(s) about this release
 
-A firmware/bootloader upgrade was required for this release. If you install using the SD card method, then the new bootloaders are flashed automatically, if you install with the fastboot images, then you need to install the "latest bootloader package":http://builds.96boards.org/releases/dragonboard410c/linaro/rescue/17.04/.
+A firmware/bootloader upgrade was required for this release. If you install using the SD card method, then the new bootloaders are flashed automatically, if you install with the fastboot images, then you need to install the "latest bootloader package":http://builds.96boards.org/releases/dragonboard410c/linaro/rescue/17.09/.
 
 h4. Known issues
 
@@ -93,7 +95,7 @@ bc. git: http://git.linaro.org/landing-teams/working/qualcomm/kernel.git
 tag: debian-qcom-dragonboard410c-##RELEASE##
 defconfig: arch/arm64/defconfig kernel/configs/distro.config
 
-The kernel image (@Image@) is located in the @boot@ image and partition and the kernel modules are installed in the root file system. It is possible for a user to rebuild the kernel and run a custom kernel image instead of the released kernel. You can build the kernel using any recent GCC release using the git tree, tag and defconfig mentioned above. This release only supports booting with device tree, as such both the device tree blobs need to be built as well.
+The kernel image (@Image.gz@) is located in the @boot@ image and partition and the kernel modules are installed in the root file system. It is possible for a user to rebuild the kernel and run a custom kernel image instead of the released kernel. You can build the kernel using any recent GCC release using the git tree, tag and defconfig mentioned above. This release only supports booting with device tree, as such both the device tree blobs need to be built as well.
 
 The DragonBoard 410c is an ARMv8 platform, and the kernel is compiled for the Aarch64 target. Even though it is possible to build natively, on the target board, It is recommended to build the Linux kernel on a PC development host. In which case you need to install a cross compiler for the ARM architecture. It is recommended to download the "Linaro GCC cross compiler (Aarch64 little-endian)":##LINARO_GCC##.
 
@@ -105,7 +107,7 @@ git checkout -b kernel-##RELEASE## debian-qcom-dragonboard410c-##RELEASE##
 export ARCH=arm64
 export CROSS_COMPILE=<path to your GCC cross compiler>/aarch64-linux-gnu-
 make defconfig distro.config
-make -j4 Image dtbs KERNELRELEASE=##KERNEL_VER##-linaro-lt-qcom
+make -j4 Image.gz dtbs KERNELRELEASE=##KERNEL_VER##-linaro-lt-qcom
 
 Additionally, you might want or need to compile the kernel modules:
 
@@ -126,7 +128,7 @@ On your host PC, we need to install the following tools:
 bc. sudo apt-get install device-tree-compiler
 git clone git://codeaurora.org/quic/kernel/skales
 
-The boot image consists of the table of device tree (@dt.img@), the kernel image (@Image@) and an init ramdisk image.
+The boot image consists of the table of device tree (@dt.img@), the kernel image (@Image.gz@) and an init ramdisk image.
 
 The @dtbTool@ is a standalone application that will process the DTBs generated during the kernel build, to create the table of device tree image. This tool is included in the @skales@ git tree cloned above.
 
@@ -138,7 +140,7 @@ bc. wget http://builds.96boards.org/releases/dragonboard410c/linaro/debian/##REL
 
 The tool @mkbootimg@ (also in the git tree previously cloned) is a standalone application that will process all files and create the boot image that can then be booted on the target board, or flash into the on-board eMMC. The boot image also contains the kernel bootargs, which can be changed as needed in the next command:
 
-bc. ./skales/mkbootimg --kernel arch/arm64/boot/Image \
+bc. ./skales/mkbootimg --kernel arch/arm64/boot/Image.gz \
                    --ramdisk initrd.img-##KERNEL_VER##-linaro-lt-qcom \
                    --output boot-db410c.img \
                    --dt dt.img \
@@ -206,7 +208,7 @@ Notes:
 
 h4. Using the onboard GPS
 
-The GPS software stack mostly runs on the DSP subsystem. The communication between the main CPU and the DSP is done with a specific IPC driver called QRTR (see ./net/qrtr/ in the kernel source tree). The DSP is not started automatically at boot. To start the GPS, the DSP needs to be started first. Once the DSP is started any gpsd client can be started and will be able to retrieve GPS data.
+The GPS software stack mostly runs on the DSP subsystem. The communication between the main CPU and the DSP is done with a specific IPC driver called QRTR (see ./net/qrtr/ in the kernel source tree). The DSP is not installed automatically in the default images. To start the GPS, some additional packages need to be installed first. Once these packages are installed, the DSP is started automatically (at boot)  any gpsd client can be started and will be able to retrieve GPS data.
 
 Please note that the sensitivity of the onboard antenna is quite low, so getting a FIX will take several minutes. Please refer to the dedicated application note to install an external antenna for better GPS performance.
 
@@ -214,9 +216,7 @@ To get started with GPS, first install the following packages:
 
 bc. sudo apt-get install gpsd-clients gnss-gpsd
 
-The package gnss-gpsd will bring all the needed dependencies to use the onboard GPS. Then you need to start the DSP:
-
-bc. sudo systemctl start qdsp-start.service
+The package gnss-gpsd will bring all the needed dependencies to use the onboard GPS.
 
 From now on, you can use any gpsd client, such as gpsmon or xgps.
 
