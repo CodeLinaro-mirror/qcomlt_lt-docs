@@ -6,14 +6,17 @@ h4. What's new in this release
 * Switch to using compressed kernel Image (Image.gz)
 * Added support for v4l2 M2M video playback in ffmpeg
 * Switch defconfig to CONFIG_MEDIA_SUPPORT=m
+* qDSP is automatically started on boot
 * Bug fixed:
 ** "Bluetooth address is the same on all Dragonboards":https://bugs.96boards.org/show_bug.cgi?id=343
 ** "enable zram":https://bugs.96boards.org/show_bug.cgi?id=558
 ** "lk: kernel no longer boots with large kernels":https://bugs.96boards.org/show_bug.cgi?id=565
+** "[wcn36xx] db410c advertises 5GHz support which causes "band steering" to move it to 5GHz bands":https://bugs.96boards.org/show_bug.cgi?id=493
+** "[wcn36xx] bss_info_changed triggers sleep from invalid context":https://bugs.96boards.org/show_bug.cgi?id=537
 
 h4. Important note(s) about this release
 
-A firmware/bootloader upgrade was required for this release. If you install using the SD card method, then the new bootloaders are flashed automatically, if you install with the fastboot images, then you need to install the "latest bootloader package":http://builds.96boards.org/releases/dragonboard410c/linaro/rescue/17.09/.
+A firmware/bootloader upgrade was required for this release. If you install using the SD card method, then the new bootloaders are flashed automatically, if you install with the fastboot images, then you need to install the "latest bootloader package":http://builds.96boards.org/releases/dragonboard410c/linaro/rescue/##RESCUE_RELEASE##/.
 
 h4. Known issues
 
