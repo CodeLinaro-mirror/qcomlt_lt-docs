@@ -74,6 +74,16 @@ h4. Proprietary firmware
 
 This release contains proprietary firmware. You can download the proprietary firmware separately, from "here":##QDN_FIRMWARE_LINK##. All the required firmware files are pre-installed, and our images are bound to the Qualcomm Linux BSP license agreement. A copy of the LICENSE can be found in the image as @/etc/QCOM-LINUX-BOARD-SUPPORT-LICENSE@.
 
+h4. WLAN and BT MAC addresses
+
+There is no dedicated flash memory on the board to store persistent data such as WLAN and BT MAC addresses. A solution is being designed to store them in an eMMC partition, so that reel MAC addresses can be used across reboots. This solution will be implemented in an upcoming release. For the time being, the MAC addresses are computed in the bootloader (in LK), such that:
+* they are different from each other
+* they are pseudo random, but unique for each board
+* they are persistent across reboot (e.g. they are always the same)
+* they are set in LK and dynamically added to the device tree blob (DTB) so that they are available to the kernel
+
+The WLAN and BT drivers will read the MAC addresses set by the bootloader into the DTB, and configure the hardware accordingly.
+
 h4. Running the ALIP Desktop image
 
 The ALIP/LXQt image is expected to provide a _desktop-like_ experience, as such it is recommended to use an HDMI monitor, as well as USB keyboard and mouse. The default image will directly boot to the login screen by default. However a root console login will also be started on the serial console.
