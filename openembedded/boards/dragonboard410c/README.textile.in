@@ -2,11 +2,19 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Upgrade to Linux kernel 4.9.39
-* Added support for DMIC
+* Upgrade to Linux kernel 4.9.56
+* Switch to using compressed kernel Image (Image.gz)
+* Added support for v4l2 M2M video playback in ffmpeg (in meta-backports, using ffmpeg 3.3.3)
+* Upgraded Gstreamer to 1.12.2
+* Switch defconfig to CONFIG_MEDIA_SUPPORT=m
+* Updated mesa to 17.1.7
+* qDSP is automatically started on boot
 * Bug fixed:
-** "After unplug/plug of the HDMI cable, the GUI does not come back":https://bugs.96boards.org/show_bug.cgi?id=506
-** "synchronous external abort when display goes blank":https://bugs.96boards.org/show_bug.cgi?id=505
+** "Bluetooth address is the same on all Dragonboards":https://bugs.96boards.org/show_bug.cgi?id=343
+** "enable zram":https://bugs.96boards.org/show_bug.cgi?id=558
+** "lk: kernel no longer boots with large kernels":https://bugs.96boards.org/show_bug.cgi?id=565
+** "[wcn36xx] db410c advertises 5GHz support which causes "band steering" to move it to 5GHz bands":https://bugs.96boards.org/show_bug.cgi?id=493
+** "[wcn36xx] bss_info_changed triggers sleep from invalid context":https://bugs.96boards.org/show_bug.cgi?id=537
 
 h4. Important note(s) about this release
 
@@ -161,13 +169,9 @@ bc. sudo fastboot flash aboot ./build-msm8916/emmc_appsboot.mbn
 
 h4. Using the onboard GPS
 
-The GPS software stack mostly runs on the DSP subsystem. The communication between the main CPU and the DSP is done with a specific IPC driver called QRTR (see ./net/qrtr/ in the kernel source tree). The DSP is not started automatically at boot. To start the GPS, the DSP needs to be started first. Once the DSP is started any gpsd client can be started and will be able to retrieve GPS data.
+The GPS software stack mostly runs on the DSP subsystem. The communication between the main CPU and the DSP is done with a specific IPC driver called QRTR (see ./net/qrtr/ in the kernel source tree). The DSP is started automatically at boot, any gpsd client can be started and will be able to retrieve GPS data.
 
 Please note that the sensitivity of the onboard antenna is quite low, so getting a FIX will take several minutes. Please refer to the dedicated application note to install an external antenna for better GPS performance.
-
-To get started with GPS, you need to start the DSP:
-
-bc. sudo systemctl start qdsp-start.service
 
 From now on, you can use any gpsd client, such as gpsmon or xgps.
 
