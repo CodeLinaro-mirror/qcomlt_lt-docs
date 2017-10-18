@@ -11,7 +11,7 @@ h4. What's new in this release
 ** "Bluetooth address is the same on all Dragonboards":https://bugs.96boards.org/show_bug.cgi?id=343
 ** "enable zram":https://bugs.96boards.org/show_bug.cgi?id=558
 ** "lk: kernel no longer boots with large kernels":https://bugs.96boards.org/show_bug.cgi?id=565
-** "[wcn36xx] db410c advertises 5GHz support which causes "band steering" to move it to 5GHz bands":https://bugs.96boards.org/show_bug.cgi?id=493
+** "[wcn36xx] db410c advertises 5GHz support which causes band steering to move it to 5GHz bands":https://bugs.96boards.org/show_bug.cgi?id=493
 ** "[wcn36xx] bss_info_changed triggers sleep from invalid context":https://bugs.96boards.org/show_bug.cgi?id=537
 
 h4. Important note(s) about this release
