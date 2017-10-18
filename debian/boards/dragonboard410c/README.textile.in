@@ -221,7 +221,7 @@ Notes:
 
 h4. Using the onboard GPS
 
-The GPS software stack mostly runs on the DSP subsystem. The communication between the main CPU and the DSP is done with a specific IPC driver called QRTR (see ./net/qrtr/ in the kernel source tree). The DSP is not installed automatically in the default images. To start the GPS, some additional packages need to be installed first. Once these packages are installed, the DSP is started automatically (at boot)  any gpsd client can be started and will be able to retrieve GPS data.
+The GPS software stack mostly runs on the DSP subsystem. The communication between the main CPU and the DSP is done with a specific IPC driver called QRTR (see ./net/qrtr/ in the kernel source tree). The GPS packages are not installed automatically in the default images. To start the GPS, some additional packages need to be installed first. Once these packages are installed, the DSP is started automatically (at boot) any gpsd client can be started and will be able to retrieve GPS data.
 
 Please note that the sensitivity of the onboard antenna is quite low, so getting a FIX will take several minutes. Please refer to the dedicated application note to install an external antenna for better GPS performance.
 
