@@ -2,21 +2,23 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Upgrade to Linux kernel 4.9.56
-* Switch to using compressed kernel Image (Image.gz)
-* Added support for v4l2 M2M video playback in ffmpeg
-* Switch defconfig to CONFIG_MEDIA_SUPPORT=m
-* qDSP is automatically started on boot
+* Major kernel upgrade to Linux kernel 4.14.15 LTS
+* Major system upgrade from Debian Stretch to Buster
+* Many improvements to the WLAN driver, which drastically improve the stability of WLAN and BT.
+* Support for powersave mode in WLAN driver
+* The infrastructure to build the Debian images has been entirely redesigned and is now using Debain FAI tools. It should be much simpler now for anyone to create their own images.
+* qDSP support (and GPS) is currently disabled, and will be renabled soon
 * Bug fixed:
-** "Bluetooth address is the same on all Dragonboards":https://bugs.96boards.org/show_bug.cgi?id=343
-** "enable zram":https://bugs.96boards.org/show_bug.cgi?id=558
-** "lk: kernel no longer boots with large kernels":https://bugs.96boards.org/show_bug.cgi?id=565
-** "[wcn36xx] db410c advertises 5GHz support which causes band steering to move it to 5GHz bands":https://bugs.96boards.org/show_bug.cgi?id=493
-** "[wcn36xx] bss_info_changed triggers sleep from invalid context":https://bugs.96boards.org/show_bug.cgi?id=537
+** "[wcn36xx] Error handling in wcn36xx_dxe_init() needs to be implemented":https://bugs.96boards.org/show_bug.cgi?id=631
+** "periodic 10-15sec wifi connectivity loss":https://bugs.96boards.org/show_bug.cgi?id=272
+** "Dragonboard Debian 16_04: System Fault while provisioning static ip":https://bugs.96boards.org/show_bug.cgi?id=428
+** "The dm_mod and dm_crypt are not found in the list by lsmod.":https://bugs.96boards.org/show_bug.cgi?id=647
+** "upgrade mesa to 17.1.x":https://bugs.96boards.org/show_bug.cgi?id=559
+** "Must be root to use ping and arping commands":https://bugs.96boards.org/show_bug.cgi?id=206
 
 h4. Important note(s) about this release
 
-A firmware/bootloader upgrade was required for this release. If you install using the SD card method, then the new bootloaders are flashed automatically, if you install with the fastboot images, then you need to install the "latest bootloader package":http://builds.96boards.org/releases/dragonboard410c/linaro/rescue/##RESCUE_RELEASE##/.
+A firmware/bootloader upgrade is not required for this release, however you must ensure you are using the most recent firmware version. If you install using the SD card method, then the bootloaders are flashed automatically, if you install with the fastboot images, then you need to install the "latest bootloader package":http://builds.96boards.org/releases/dragonboard410c/linaro/rescue/##RESCUE_RELEASE##/.
 
 h4. Known issues
 
@@ -48,7 +50,7 @@ The Linaro Linux version ##RELEASE## for the Snapdragon 410 supports the followi
 ** USB2.0 (Mouse, Keyboard, Storage, Ethernet)
 ** Wifi and Bluetooth using integrated WCN3620, using proprietary firmware and "wcn36xx driver":http://wireless.kernel.org/en/users/Drivers/wcn36xx
 ** Hardware accelerated video codecs using dedicated Snapdragon coprocessor
-** Onboard GPS using Qualcomm GNSS subsystem
+** Onboard GPS using Qualcomm GNSS subsystem (disabled in this release)
 ** CSI interface with external ISP only, sample driver included for OV5645, with support for the following features:
 *** CSI0 and/or CSI1 on the high speed expansion connector
 *** streaming from the camera sensor or CSID test generator
@@ -120,15 +122,15 @@ git checkout -b kernel-##RELEASE## debian-qcom-dragonboard410c-##RELEASE##
 export ARCH=arm64
 export CROSS_COMPILE=<path to your GCC cross compiler>/aarch64-linux-gnu-
 make defconfig distro.config
-make -j4 Image.gz dtbs KERNELRELEASE=##KERNEL_VER##-linaro-lt-qcom
+make -j4 Image.gz dtbs KERNELRELEASE=##KERNEL_VER2##-qcomlt-arm64
 
 Additionally, you might want or need to compile the kernel modules:
 
-bc. make -j4 modules KERNELRELEASE=##KERNEL_VER##-linaro-lt-qcom
+bc. make -j4 modules KERNELRELEASE=##KERNEL_VER2##-qcomlt-arm64
 
 The kernel modules need to be put in the root file system, under @/lib/modules@ folder. To export the built modules, please run:
 
-bc. make modules_install KERNELRELEASE=##KERNEL_VER##-linaro-lt-qcom INSTALL_MOD_STRIP=1 INSTALL_MOD_PATH=<folder>
+bc. make modules_install KERNELRELEASE=##KERNEL_VER2##-qcomlt-arm64 INSTALL_MOD_STRIP=1 INSTALL_MOD_PATH=<folder>
 
 You will then need to transfer the content of @<folder>@ onto the target root file system.
 
@@ -136,27 +138,23 @@ h5. Building a boot image
 
 You now need to create a valid boot image with your own kernel build.
 
-On your host PC, we need to install the following tools:
+The boot image consists of the kernel image, appended with the proper device tree blob (@Image.gz@) and an init ramdisk image. We used to include a device tree table generated with a custom tool (@dtbTool) but it is no longer needed, assuming you are running the most recent bootloader package. A new feature was implemented in the bootloader to allow using an unmodified device tree blob to be appended to the compressed kernel image.
 
-bc. sudo apt-get install device-tree-compiler
-git clone git://codeaurora.org/quic/kernel/skales
-
-The boot image consists of the table of device tree (@dt.img@), the kernel image (@Image.gz@) and an init ramdisk image.
-
-The @dtbTool@ is a standalone application that will process the DTBs generated during the kernel build, to create the table of device tree image. This tool is included in the @skales@ git tree cloned above.
-
-bc. ./skales/dtbTool -o dt.img -s 2048 arch/arm64/boot/dts/qcom/
+bc. cat arch/arm64/boot/Image.gz arch/arm64/boot/dts/qcom/apq8016-sbc.dtb > Image.gz+dtb
 
 To create the boot image, you also need a ramdisk image, and you can use the one from the release:
 
-bc. wget http://builds.96boards.org/releases/dragonboard410c/linaro/debian/##RELEASE##/initrd.img-##KERNEL_VER##-linaro-lt-qcom
+bc. wget http://releases.linaro.org/96boards/dragonboard410c/linaro/debian/##RELEASE##/initrd.img-##KERNEL_VER2##-qcomlt-arm64 -O initrd.img
 
-The tool @mkbootimg@ (also in the git tree previously cloned) is a standalone application that will process all files and create the boot image that can then be booted on the target board, or flash into the on-board eMMC. The boot image also contains the kernel bootargs, which can be changed as needed in the next command:
+The tool @mkbootimg@ is a standalone application that will process all files and create the boot image that can then be booted on the target board, or flash into the on-board eMMC. On Debian/Ubuntu systems, @mkbootimg@ can be installed with:
 
-bc. ./skales/mkbootimg --kernel arch/arm64/boot/Image.gz \
-                   --ramdisk initrd.img-##KERNEL_VER##-linaro-lt-qcom \
+bc. sudo apt install android-tools-mkbootimg
+
+The boot image also contains the kernel bootargs, which can be changed as needed in the next command:
+
+bc. ./skales/mkbootimg --kernel Image.gz+dtb \
+                   --ramdisk initrd.img \
                    --output boot-db410c.img \
-                   --dt dt.img \
                    --pagesize 2048 \
                    --base 0x80000000 \
                    --cmdline "root=/dev/disk/by-partlabel/rootfs rw rootwait console=ttyMSM0,115200n8"
@@ -219,20 +217,6 @@ Notes:
 * all associated .deb files will be located in the root folder, and can be installed in the system with dpkg -i <pkg>.deb.
 * all these commands should be executed on the target directly, not on the development host. It is generally enough to build packages natively, on the target platform. For some packages, it is possible to cross compile Ubuntu/Debian packages however this goes beyond the scope of this wiki page. 
 
-h4. Using the onboard GPS
-
-The GPS software stack mostly runs on the DSP subsystem. The communication between the main CPU and the DSP is done with a specific IPC driver called QRTR (see ./net/qrtr/ in the kernel source tree). The GPS packages are not installed automatically in the default images. To start the GPS, some additional packages need to be installed first. Once these packages are installed, the DSP is started automatically (at boot) any gpsd client can be started and will be able to retrieve GPS data.
-
-Please note that the sensitivity of the onboard antenna is quite low, so getting a FIX will take several minutes. Please refer to the dedicated application note to install an external antenna for better GPS performance.
-
-To get started with GPS, first install the following packages:
-
-bc. sudo apt-get install gpsd-clients gnss-gpsd
-
-The package gnss-gpsd will bring all the needed dependencies to use the onboard GPS.
-
-From now on, you can use any gpsd client, such as gpsmon or xgps.
-
 h4. Using CSI camera
 
 For detailed information about using CSI camera, please refer to this "document":https://github.com/96boards/documentation/blob/master/ConsumerEdition/DragonBoard-410c/Guides/CameraModule.md.
@@ -289,6 +273,16 @@ In order to exercise a fully optimized video pipeline some specific settings nee
 To exercise the opimized video pipeline, you can use for example the following gstreamer command:
 
 bc. GST_GL_PLATFORM=egl gst-launch-1.0 filesrc location=<path to file> ! qtdemux name=m m.video_0 ! h264parse ! v4l2video0dec capture-io-mode=dmabuf ! glimagesink
+
+h4. FFmpeg support
+
+As of FFmpeg 3.4, support for v4l2 hardware assisted codecs was added. As a consequence, FFmpeg can now use the Venus codecs, using the v4l2 APIs. FFmpeg is not included by default in the Linaro images, however FFmpeg 3.4.1 (at least) is available from Debian archives:
+
+bc. sudo apt install ffmpeg
+
+Here is a sample command line that would decode a video file using hardware acceleration on Dragonboard 410c:
+
+bc. ffplay -sync video -an -autoexit -vcodec h264_v4l2m2m -i <an h264 video clip>
 
 h4. Audio configuration settings
 
