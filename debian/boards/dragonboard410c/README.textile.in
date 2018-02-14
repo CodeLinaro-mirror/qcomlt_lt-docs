@@ -98,7 +98,7 @@ If you have flashed the developer image, when booting the board you will end up 
 
 h4. Running the Developer image from SD card
 
-It is possible boot the system completely from SD card. There are instructions to create an _bootable_ SD Card available "here":https://github.com/96boards/documentation/blob/master/ConsumerEdition/DragonBoard-410c/Guides/GPT.md. A sample image for SD card is also included in the release. The sample image includes the same @developer@ image (described above), but unlike the default image which is meant to be flashed into on board eMMC, the SD card image must be flashed onto an empty SD card on your PC. Then it will boot entirely from SD card on the Dragonboard 410c. The image file is @dragonboard410c_sdcard_developer_debian-<BUILD-NUMBER>.zip@. To setup the SD card using the sample image, please follow the instructions available "here":https://github.com/96boards/documentation/blob/master/ConsumerEdition/DragonBoard-410c/Installation/LinuxSDBoot.md.
+It is possible boot the system completely from SD card. There are instructions to create an _bootable_ SD Card available "here":https://www.96boards.org/documentation/consumer/dragonboard410c/guides/gpt.md.html. A sample image for SD card is also included in the release. The sample image includes the same @developer@ image (described above), but unlike the default image which is meant to be flashed into on board eMMC, the SD card image must be flashed onto an empty SD card on your PC. Then it will boot entirely from SD card on the Dragonboard 410c. The image file is @dragonboard410c_sdcard_developer_debian-<BUILD-NUMBER>.zip@. To setup the SD card using the sample image, please follow the instructions available "here":https://www.96boards.org/documentation/consumer/dragonboard410c/guides/uboot-linux-sd.md.html.
 
 h4. How to get and customize the kernel source code
 
@@ -219,7 +219,7 @@ Notes:
 
 h4. Using CSI camera
 
-For detailed information about using CSI camera, please refer to this "document":https://github.com/96boards/documentation/blob/master/ConsumerEdition/DragonBoard-410c/Guides/CameraModule.md.
+For detailed information about using CSI camera, please refer to this "page":https://www.96boards.org/documentation/consumer/dragonboard410c/guides/camera-module.md.html.
 
 h5. Important changes in release 18.01:
 * An incorrect handling of the I2C address in the CCI driver is fixed. For any new camera sensor driver the I2C address in DT must be the 7bit I2C address (without read/write bit). For any present camera sensor this equals a right shift by one of the I2C address in DT (e.g. for OV5645 I2C address is changed from 0x76 to 0x3b).
@@ -290,7 +290,7 @@ The release has support for both analog and digital audio (HDMI). When using the
 
 h4. Feedback and Support
 
-For general question or support request, please go to "96boards.org Community forum":https://www.96boards.org/forums/forum/products/dragonboard410c/.
+For general question or support request, please go to "96boards.org Community forum":https://discuss.96boards.org/c/products/dragonboard410c.
 
 For any bug related to this release, please submit issues to the "96Board.org Bug tracking system":https://bugs.96boards.org/. To submit a bug, follow this "link":https://bugs.96boards.org/enter_bug.cgi?product=Dragonboard%20410c.
 
@@ -298,7 +298,7 @@ Bugs will be reviewed and prioritized by the team. For any bug report it is reco
 
 h4. How to contribute
 
-We very much encourage developers to use and contribute to our releases, using the "following instructions":https://github.com/96boards/documentation/blob/master/ConsumerEdition/DragonBoard-410c/Downloads/Contribute.md.
+We very much encourage developers to use and contribute to our releases, using the "following instructions":https://www.96boards.org/documentation/consumer/dragonboard410c/downloads/contribute.md.html.
 
 <hr>
 
