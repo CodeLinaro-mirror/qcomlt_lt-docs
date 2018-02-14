@@ -2,19 +2,19 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Upgrade to Linux kernel 4.9.56
-* Switch to using compressed kernel Image (Image.gz)
-* Added support for v4l2 M2M video playback in ffmpeg (in meta-backports, using ffmpeg 3.3.3)
-* Upgraded Gstreamer to 1.12.2
-* Switch defconfig to CONFIG_MEDIA_SUPPORT=m
-* Updated mesa to 17.1.7
-* qDSP is automatically started on boot
+* Major kernel upgrade to Linux kernel 4.14.15 LTS
+* Major system upgrade from Debian Stretch to Buster
+* Many improvements to the WLAN driver, which drastically improve the stability of WLAN and BT.
+* Support for powersave mode in WLAN driver
+* The infrastructure to build the Debian images has been entirely redesigned and is now using Debain FAI tools. It should be much simpler now for anyone to create their own images.
+* qDSP support (and GPS) is currently disabled, and will be renabled soon
 * Bug fixed:
-** "Bluetooth address is the same on all Dragonboards":https://bugs.96boards.org/show_bug.cgi?id=343
-** "enable zram":https://bugs.96boards.org/show_bug.cgi?id=558
-** "lk: kernel no longer boots with large kernels":https://bugs.96boards.org/show_bug.cgi?id=565
-** "[wcn36xx] db410c advertises 5GHz support which causes band steering to move it to 5GHz bands":https://bugs.96boards.org/show_bug.cgi?id=493
-** "[wcn36xx] bss_info_changed triggers sleep from invalid context":https://bugs.96boards.org/show_bug.cgi?id=537
+** "[wcn36xx] Error handling in wcn36xx_dxe_init() needs to be implemented":https://bugs.96boards.org/show_bug.cgi?id=631
+** "periodic 10-15sec wifi connectivity loss":https://bugs.96boards.org/show_bug.cgi?id=272
+** "Dragonboard Debian 16_04: System Fault while provisioning static ip":https://bugs.96boards.org/show_bug.cgi?id=428
+** "The dm_mod and dm_crypt are not found in the list by lsmod.":https://bugs.96boards.org/show_bug.cgi?id=647
+** "upgrade mesa to 17.1.x":https://bugs.96boards.org/show_bug.cgi?id=559
+** "Must be root to use ping and arping commands":https://bugs.96boards.org/show_bug.cgi?id=206
 
 h4. Important note(s) about this release
 
@@ -53,7 +53,7 @@ The Linaro OpenEmbedde RPB version ##RELEASE## for the Snapdragon 410E supports 
 ** USB2.0 (Mouse, Keyboard, Storage, Ethernet)
 ** Wifi and Bluetooth using integrated WCN3620, using proprietary firmware and "wcn36xx driver":http://wireless.kernel.org/en/users/Drivers/wcn36xx
 ** Hardware accelerated video codecs using dedicated Snapdragon coprocessor
-** Onboard GPS using Qualcomm GNSS subsystem
+** Onboard GPS using Qualcomm GNSS subsystem (disabled in this release)
 ** CSI interface with external ISP only, sample driver included for OV5645, with support for the following features:
 *** CSI0 and/or CSI1 on the high speed expansion connector
 *** streaming from the camera sensor or CSID test generator
@@ -167,14 +167,6 @@ The second stage bootloader is flashed on the @aboot@ partition, you can now fla
 
 bc. sudo fastboot flash aboot ./build-msm8916/emmc_appsboot.mbn
 
-h4. Using the onboard GPS
-
-The GPS software stack mostly runs on the DSP subsystem. The communication between the main CPU and the DSP is done with a specific IPC driver called QRTR (see ./net/qrtr/ in the kernel source tree). The DSP is started automatically at boot, any gpsd client can be started and will be able to retrieve GPS data.
-
-Please note that the sensitivity of the onboard antenna is quite low, so getting a FIX will take several minutes. Please refer to the dedicated application note to install an external antenna for better GPS performance.
-
-From now on, you can use any gpsd client, such as gpsmon or xgps.
-
 h4. Using CSI camera
 
 For detailed information about using CSI camera, please refer to this "document":https://github.com/96boards/documentation/blob/master/ConsumerEdition/DragonBoard-410c/Guides/CameraModule.md.
@@ -186,6 +178,12 @@ In order to exercise a fully optimized video pipeline some specific settings nee
 To exercise the opimized video pipeline, you can use for example the following gstreamer command:
 
 bc. GST_GL_PLATFORM=egl gst-launch-1.0 filesrc location=<path to file> ! qtdemux name=m m.video_0 ! h264parse ! v4l2video0dec capture-io-mode=dmabuf ! glimagesink
+
+h4. FFmpeg support
+
+As of FFmpeg 3.4, support for v4l2 hardware assisted codecs was added. As a consequence, FFmpeg can now use the Venus codecs, using the v4l2 APIs. The relevant patches have been backported and are included in this release. FFmpeg is included by default in the images. Here is a sample command line that would decode a video file using hardware acceleration on Dragonboard 410c:
+
+bc. ffplay -sync video -an -autoexit -vcodec h264_v4l2m2m -i <an h264 video clip>
 
 h4. Feedback and Support
 
