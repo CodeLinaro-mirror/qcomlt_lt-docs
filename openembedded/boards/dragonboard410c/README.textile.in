@@ -3,7 +3,7 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 h4. What's new in this release
 
 * Major kernel upgrade to Linux kernel 4.14.15 LTS
-* Major system upgrade from Debian Stretch to Buster
+* Major system upgrade from morty to rocko relases
 * Many improvements to the WLAN driver, which drastically improve the stability of WLAN and BT.
 * Support for powersave mode in WLAN driver
 * The infrastructure to build the Debian images has been entirely redesigned and is now using Debain FAI tools. It should be much simpler now for anyone to create their own images.
