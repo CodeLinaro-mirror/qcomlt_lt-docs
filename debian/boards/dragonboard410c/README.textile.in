@@ -152,12 +152,12 @@ bc. sudo apt install android-tools-mkbootimg
 
 The boot image also contains the kernel bootargs, which can be changed as needed in the next command:
 
-bc. ./skales/mkbootimg --kernel Image.gz+dtb \
-                   --ramdisk initrd.img \
-                   --output boot-db410c.img \
-                   --pagesize 2048 \
-                   --base 0x80000000 \
-                   --cmdline "root=/dev/disk/by-partlabel/rootfs rw rootwait console=ttyMSM0,115200n8"
+bc. mkbootimg --kernel Image.gz+dtb \
+              --ramdisk initrd.img \
+              --output boot-db410c.img \
+              --pagesize 2048 \
+              --base 0x80000000 \
+              --cmdline "root=/dev/disk/by-partlabel/rootfs rw rootwait console=ttyMSM0,115200n8"
 
 h5. Booting a custom boot image
 
