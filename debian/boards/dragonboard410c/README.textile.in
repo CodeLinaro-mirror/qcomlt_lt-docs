@@ -65,12 +65,12 @@ For more information about the DragonBoard 410c, please check the following webs
 * "http://www.96boards.org/dragonboard410c":http://www.96boards.org/dragonboard410c
 * "http://www.96boards.org/dragonboard410c/documentation":http://www.96boards.org/dragonboard410c/documentation
 * "http://www.96boards.org/dragonboard410c/gettingstarted":http://www.96boards.org/dragonboard410c/gettingstarted
-* "https://github.com/96boards/documentation/wiki":https://github.com/96boards/documentation/wiki
+* "https://www.96boards.org/documentation/consumer":https://www.96boards.org/documentation/consumer
 * "https://developer.qualcomm.com/hardware/dragonboard-410c":https://developer.qualcomm.com/hardware/dragonboard-410c
 
 h4. How to install and use this release
 
-To install this release please follow the instructions from the "DragonBoard 410c Linux user guide":https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android.
+To install this release please follow the instructions from the "DragonBoard 410c installation guide":https://www.96boards.org/documentation/consumer/dragonboard410c/installation/.
 
 h4. Proprietary firmware
 
