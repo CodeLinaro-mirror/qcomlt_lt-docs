@@ -14,6 +14,7 @@ h4. What's new in this release
 ** "BT LE scan blocks wifi completely": https://bugs.96boards.org/show_bug.cgi?id=439
 ** "I2S over LS Expansion Connector": https://bugs.96boards.org/show_bug.cgi?id=733
 ** "WCN36xx: NULL pointer dereference during connection (WEP) ": https://bugs.96boards.org/show_bug.cgi?id=649
+** "Switch to unified SBL firmware": https://bugs.96boards.org/show_bug.cgi?id=776
 ** "apt-get source does not fetch Linaro custom packages": https://bugs.96boards.org/show_bug.cgi?id=716
 ** "Python Library Contains Bad Character '\xc3'": https://bugs.96boards.org/show_bug.cgi?id=457
 
