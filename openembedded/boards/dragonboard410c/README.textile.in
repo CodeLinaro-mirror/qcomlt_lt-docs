@@ -2,19 +2,18 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Major kernel upgrade to Linux kernel 4.14.15 LTS
-* Major system upgrade from morty to rocko relases
-* Many improvements to the WLAN driver, which drastically improve the stability of WLAN and BT.
-* Support for powersave mode in WLAN driver
-* The infrastructure to build the Debian images has been entirely redesigned and is now using Debain FAI tools. It should be much simpler now for anyone to create their own images.
-* qDSP support (and GPS) is currently disabled, and will be renabled soon
+* Major kernel upgrade to Linux kernel 4.14.90 LTS
+* Major system upgrade from rocko to sumo relases
+* qDSP support (and GPS) was renabled
+* MESA upgrade to ##MESA_VERSION##.
+* USB OTG mode enabled by default, if the USB OTG cable is connected the USB Host is disabled.
+* SDCARD stability fixes in write operations for UHS/SDR104 and eMMC5 cards.
+* Enabled watchdog PM8916 by default.
 * Bug fixed:
-** "[wcn36xx] Error handling in wcn36xx_dxe_init() needs to be implemented":https://bugs.96boards.org/show_bug.cgi?id=631
-** "periodic 10-15sec wifi connectivity loss":https://bugs.96boards.org/show_bug.cgi?id=272
-** "Dragonboard Debian 16_04: System Fault while provisioning static ip":https://bugs.96boards.org/show_bug.cgi?id=428
-** "The dm_mod and dm_crypt are not found in the list by lsmod.":https://bugs.96boards.org/show_bug.cgi?id=647
-** "upgrade mesa to 17.1.x":https://bugs.96boards.org/show_bug.cgi?id=559
-** "Must be root to use ping and arping commands":https://bugs.96boards.org/show_bug.cgi?id=206
+** "WLAN driver crashes on boot when Network manager enables MAC randomisation during scanning": https://bugs.96boards.org/show_bug.cgi?id=465
+** "BT LE scan blocks wifi completely": https://bugs.96boards.org/show_bug.cgi?id=439
+** "I2S over LS Expansion Connector": https://bugs.96boards.org/show_bug.cgi?id=733
+** "WCN36xx: NULL pointer dereference during connection (WEP) ": https://bugs.96boards.org/show_bug.cgi?id=649
 
 h4. Important note(s) about this release
 
@@ -38,7 +37,7 @@ The Linaro OpenEmbedde RPB version ##RELEASE## for the Snapdragon 410E supports 
 ** @rpb-weston-image@ image that includes a minimal desktop environment with Wayland and @weston@
 * All images have a pre-configured user called @linaro@, and the password for this user is set to @linaro@
 * All images are configured with a password less root account.
-* All images exist in two variants. The regular image, and a @-lava@ image , which includes additional packages typically useful for test and validation.
+* All images exist in two variants. The regular image, and a @-test@ image , which includes additional packages typically useful for test and validation.
 * The root file system should be flashed in the onboard eMMC.
 * The following features are supported on the DragonBoard 410c:
 ** Quad Core ARMv8 A53 CPU (==@==1.2GHz)
