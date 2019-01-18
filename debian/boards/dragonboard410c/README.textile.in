@@ -236,30 +236,9 @@ h5. Important changes in release 17.09:
 
 h5. Video record pipeline
 
-It is possible to create a video recording GStreamer pipeline involving the camera and video encoder. Currently this has the following limitations:
-* The @gstreamer1.0-plugins-good@ package needs to be rebuilt (with different default compile options)
+It is possible to create a video recording GStreamer pipeline involving the camera and video encoder.
 
-To enable the video encoder plugin follow these steps. Install needed packages and dependencies:
-
-bc. sudo apt-get install build-essential fakeroot devscripts
-sudo apt-get build-dep gstreamer1.0-plugins-good
-
-Get @gstreamer1.0-plugins-good@ source:
-
-bc. apt-get source gstreamer1.0-plugins-good
-cd gst-plugins-good1.0-1.12.2/
-
-Edit @debian/rules@ and add @--enable-v4l2-probe@ and @--without-libv4l2@ options to @DEB_CONFIGURE_EXTRA_FLAGS@.
-
-Build @gstreamer1.0-plugins-good@ package:
-
-bc. debuild -b -uc -us
-
-Install the newly built @gstreamer1.0-plugins-good@ package:
-
-bc. dpkg -i ../gstreamer1.0-plugins-good_1.12.2*_arm64.deb
-
-Now you are ready to do video recording! Configure the pipeline:
+Configure the pipeline:
 
 bc. sudo media-ctl -d /dev/media0 -l '"msm_csiphy0":1->"msm_csid0":0[1],"msm_csid0":1->"msm_ispif0":0[1],"msm_ispif0":1->"msm_vfe0_pix":0[1]'
 sudo media-ctl -d /dev/media0 -V '"ov5645 4-003b":0[fmt:UYVY8_2X8/1280x960 field:none],"msm_csiphy0":0[fmt:UYVY8_2X8/1280x960 field:none],"msm_csid0":0[fmt:UYVY8_2X8/1280x960 field:none],"msm_ispif0":0[fmt:UYVY8_2X8/1280x960 field:none],"msm_vfe0_pix":0[fmt:UYVY8_2X8/1280x960 field:none],"msm_vfe0_pix":1[fmt:UYVY8_1_5X8/1280x960 field:none]'
@@ -277,7 +256,7 @@ In order to exercise a fully optimized video pipeline some specific settings nee
 
 To exercise the opimized video pipeline, you can use for example the following gstreamer command:
 
-bc. GST_GL_PLATFORM=egl gst-launch-1.0 filesrc location=<path to file> ! qtdemux name=m m.video_0 ! h264parse ! v4l2video0dec capture-io-mode=dmabuf ! glimagesink
+bc. GST_GL_PLATFORM=egl gst-launch-1.0 filesrc location=<path to file> ! qtdemux name=m m.video_0 ! h264parse ! v4l2h264dec capture-io-mode=dmabuf ! glimagesink
 
 h4. FFmpeg support
 
