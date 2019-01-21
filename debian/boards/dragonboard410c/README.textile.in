@@ -53,7 +53,7 @@ The Linaro Linux version ##RELEASE## for the Snapdragon 410 supports the followi
 ** USB2.0 (Mouse, Keyboard, Storage, Ethernet)
 ** Wifi and Bluetooth using integrated WCN3620, using proprietary firmware and "wcn36xx driver":http://wireless.kernel.org/en/users/Drivers/wcn36xx
 ** Hardware accelerated video codecs using dedicated Snapdragon coprocessor
-** Onboard GPS using Qualcomm GNSS subsystem (disabled in this release)
+** Onboard GPS using Qualcomm GNSS subsystem
 ** CSI interface with external ISP only, sample driver included for OV5645, with support for the following features:
 *** CSI0 and/or CSI1 on the high speed expansion connector
 *** streaming from the camera sensor or CSID test generator
@@ -219,6 +219,25 @@ Notes:
 * you can drop patches in debian/patches/ and update debian/patches/series before building with dpkg-buildpackage to customize the source code.
 * all associated .deb files will be located in the root folder, and can be installed in the system with dpkg -i <pkg>.deb.
 * all these commands should be executed on the target directly, not on the development host. It is generally enough to build packages natively, on the target platform. For some packages, it is possible to cross compile Ubuntu/Debian packages however this goes beyond the scope of this wiki page. 
+
+h4. Using the onboard GPS
+
+The GPS software stack mostly runs on the DSP subsystem. The communication between the main CPU and the DSP is done with a specific IPC driver called QRTR (see ./net/qrtr/ in the kernel source tree). The DSP is started automatically at boot, any gpsd client can be started and will be able to retrieve GPS data.
+
+Please note that the sensitivity of the onboard antenna is quite low, so getting a FIX will take several minutes. Please refer to the dedicated application note to install an external antenna for better GPS performance.
+
+You first need to initialize gpsd and register the custom protocol used by Qualcomm GNSS:
+
+bc. sudo systemctl start gpsd
+sudo /usr/sbin/gpsdctl add pds://any
+
+From now on, you can use any gpsd client, such as gpsmon, cgps or xgps.
+
+bc. cgps
+
+or
+
+bc. gpsmon
 
 h4. Using CSI camera
 
