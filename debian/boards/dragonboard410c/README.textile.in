@@ -2,8 +2,8 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Major kernel upgrade to Linux kernel 4.14.90 LTS
-* qDSP support (and GPS) was renabled
+* Major kernel upgrade to Linux kernel ##KERNEL_VER## LTS.
+* qDSP support (and GPS) was renabled.
 * MESA upgrade to ##MESA_VERSION##.
 * USB OTG mode enabled by default, if the USB OTG cable is connected the USB Host is disabled.
 * SDCARD stability fixes in write operations for UHS/SDR104 and eMMC5 cards.
