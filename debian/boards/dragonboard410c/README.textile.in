@@ -15,8 +15,10 @@ h4. What's new in this release
 ** "I2S over LS Expansion Connector":https://bugs.96boards.org/show_bug.cgi?id=733
 ** "WCN36xx: NULL pointer dereference during connection (WEP) ":https://bugs.96boards.org/show_bug.cgi?id=649
 ** "Switch to unified SBL firmware":https://bugs.96boards.org/show_bug.cgi?id=776
+** "Lack of entropy causing boot delays":https://bugs.96boards.org/show_bug.cgi?id=815
 ** "apt-get source does not fetch Linaro custom packages":https://bugs.96boards.org/show_bug.cgi?id=716
 ** "Python Library Contains Bad Character '\xc3'":https://bugs.96boards.org/show_bug.cgi?id=457
+** "X11 server side (font) rendering is broken (corrupt display)":https://bugs.96boards.org/show_bug.cgi?id=814
 
 
 h4. Important note(s) about this release

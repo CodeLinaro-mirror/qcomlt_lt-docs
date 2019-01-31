@@ -15,6 +15,7 @@ h4. What's new in this release
 ** "I2S over LS Expansion Connector":https://bugs.96boards.org/show_bug.cgi?id=733
 ** "WCN36xx: NULL pointer dereference during connection (WEP)":https://bugs.96boards.org/show_bug.cgi?id=649
 ** "Switch to unified SBL firmware":https://bugs.96boards.org/show_bug.cgi?id=776
+** "Lack of entropy causing boot delays":https://bugs.96boards.org/show_bug.cgi?id=815
 
 h4. Important note(s) about this release
 
