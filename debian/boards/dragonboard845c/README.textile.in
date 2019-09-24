@@ -113,7 +113,7 @@ The boot image also contains the kernel bootargs, which can be changed as needed
 bc. mkbootimg --kernel Image.gz+dtb \
               --ramdisk initrd.img \
               --output boot-db845c.img \
-              --pagesize 2048 \
+              --pagesize 4096 \
               --base 0x80000000 \
               --cmdline "root=/dev/disk/by-partlabel/rootfs rw rootwait console=tty0 console=ttyMSM0,115200n8 clk_ignore_unused pd_ignore_unused"
 
