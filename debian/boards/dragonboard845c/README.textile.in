@@ -115,7 +115,7 @@ bc. mkbootimg --kernel Image.gz+dtb \
               --output boot-db845c.img \
               --pagesize 4096 \
               --base 0x80000000 \
-              --cmdline "root=/dev/disk/by-partlabel/rootfs rw console=tty0 console=ttyMSM0,115200n8 clk_ignore_unused pd_ignore_unused"
+              --cmdline "root=/dev/disk/by-partlabel/rootfs console=tty0 console=ttyMSM0,115200n8 clk_ignore_unused pd_ignore_unused"
 
 h5. Booting a custom boot image
 
