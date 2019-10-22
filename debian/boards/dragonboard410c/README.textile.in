@@ -162,7 +162,7 @@ bc. mkbootimg --kernel Image.gz+dtb \
               --output boot-db410c.img \
               --pagesize 2048 \
               --base 0x80000000 \
-              --cmdline "root=/dev/disk/by-partlabel/rootfs rw rootwait console=ttyMSM0,115200n8"
+              --cmdline "root=/dev/disk/by-partlabel/rootfs rw console=ttyMSM0,115200n8"
 
 h5. Booting a custom boot image
 
