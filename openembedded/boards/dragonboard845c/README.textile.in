@@ -1,5 +1,11 @@
 The Linaro Qualcomm Landing Team is pleased to announce the new release of the _Linaro OpenEmbedded RPB release for Qualcomm(tm) Snapdragon(R) 845 processor_. The Linaro OpenEmbedded RPB release ##RELEASE## is based on OpenEmbedded and provides developers with a reference set of images including Xorg, Wayland/Weston as well as console only configurations.
 
+h4. What's new in this release
+
+* Minor system upgrade in warrior relase (2.7.0 -> 2.7.2).
+* Enabled bluetooth using integrated WCN3990 chip.
+* Enabled analog audio using WCD934x chip.
+
 h4. Important note(s) about this release
 
 A firmware/bootloader upgrade is required for this release, install with the fastboot images, "latest bootloader package":http://builds.96boards.org/releases/dragonboard845c/linaro/rescue/##RESCUE_RELEASE##/.
@@ -27,13 +33,15 @@ The Linaro OpenEmbedde RPB version ##RELEASE## for the Snapdragon 845C supports 
 ** SDA845 8x Kryo 385 CPU, up to 2.8 GHz
 ** PSCI with support for cpuidle, SMP, hotplug and restart.
 ** Adreno 630 GPU, powered by @freedreno@ Mesa/Gallium GPU driver, version ##MESA_VERSION##
-*** Open GL ES 3.2 and Open CL 2.0
+*** Open GL ES 3.1 and Open GL 2.0
 *** X11 -modesetting video driver
 ** HDMI display
 ** UART, SD, UFS
 ** USB 3.0 (Mouse, Keyboard, Storage, Ethernet)
 ** Hardware accelerated video codecs using dedicated Snapdragon coprocessor
-** The Audio, Bluetooth and WiFi are not working in this release.
+** Bluetooth using integrated WCN3990 chip.
+** Analog audio using WCD934x.
+** The Audio over HDMI and WiFi are not working in this release.
 
 h4. Information about the DragonBoard 845c
 
