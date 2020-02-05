@@ -2,28 +2,12 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Major kernel upgrade to Linux kernel ##KERNEL_VER## LTS.
-* qDSP support (and GPS) was renabled.
+* Major kernel upgrade to Linux kernel ##KERNEL_VER##.
 * MESA upgrade to ##MESA_VERSION##.
-* USB OTG mode enabled by default, if the USB OTG cable is connected the USB Host is disabled.
-* SDCARD stability fixes in write operations for UHS/SDR104 and eMMC5 cards.
-* Enabled watchdog PM8916 by default.
-
-* Bug fixed:
-** "WLAN driver crashes on boot when Network manager enables MAC randomisation during scanning":https://bugs.96boards.org/show_bug.cgi?id=465
-** "BT LE scan blocks wifi completely":https://bugs.96boards.org/show_bug.cgi?id=439
-** "I2S over LS Expansion Connector":https://bugs.96boards.org/show_bug.cgi?id=733
-** "WCN36xx: NULL pointer dereference during connection (WEP) ":https://bugs.96boards.org/show_bug.cgi?id=649
-** "Switch to unified SBL firmware":https://bugs.96boards.org/show_bug.cgi?id=776
-** "Lack of entropy causing boot delays":https://bugs.96boards.org/show_bug.cgi?id=815
-** "apt-get source does not fetch Linaro custom packages":https://bugs.96boards.org/show_bug.cgi?id=716
-** "Python Library Contains Bad Character '\xc3'":https://bugs.96boards.org/show_bug.cgi?id=457
-** "X11 server side (font) rendering is broken (corrupt display)":https://bugs.96boards.org/show_bug.cgi?id=814
-
 
 h4. Important note(s) about this release
 
-A firmware/bootloader upgrade is not required for this release, however you must ensure you are using the most recent firmware version. If you install using the SD card method, then the bootloaders are flashed automatically, if you install with the fastboot images, then you need to install the "latest bootloader package":http://builds.96boards.org/releases/dragonboard410c/linaro/rescue/##RESCUE_RELEASE##/.
+A firmware/bootloader upgrade is required for this release, you must ensure you are using the most recent firmware version. If you install using the SD card method, then the bootloaders are flashed automatically, if you install with the fastboot images, then you need to install the "latest bootloader package":http://builds.96boards.org/releases/dragonboard410c/linaro/rescue/##RESCUE_RELEASE##/.
 
 h4. Known issues
 
@@ -43,7 +27,7 @@ The Linaro Linux version ##RELEASE## for the Snapdragon 410 supports the followi
 * All images have a pre-configured user called @linaro@, and the password for this user is set to @linaro@
 * The root file system should be flashed in the onboard eMMC.
 * The following features are supported on the DragonBoard 410c:
-** Quad Core ARMv8 A53 CPU (==@==1.2GHz)
+** Quad Core ARMv8 A53 CPU (==@==1.0GHz)
 ** PSCI with support for cpuidle, SMP, hotplug and restart.
 ** Adreno 306 GPU, powered by @freedreno@ Mesa/Gallium GPU driver, version ##MESA_VERSION##
 *** OpenGL 3.1, OpenGLES 3.0, GLX, EGL
@@ -56,10 +40,10 @@ The Linaro Linux version ##RELEASE## for the Snapdragon 410 supports the followi
 ** Wifi and Bluetooth using integrated WCN3620, using proprietary firmware and "wcn36xx driver":http://wireless.kernel.org/en/users/Drivers/wcn36xx
 ** Hardware accelerated video codecs using dedicated Snapdragon coprocessor
 ** Onboard GPS using Qualcomm GNSS subsystem
-** CSI interface with external ISP only, sample driver included for OV5645, with support for the following features:
+** CSI interface with external ISP only, sample driver included for OV5640, with support for the following features:
 *** CSI0 and/or CSI1 on the high speed expansion connector
 *** streaming from the camera sensor or CSID test generator
-*** raw dump to memory: 8bit packed UYVY format from OV5645 and resolutions of 2592x1944, 1920x1080 or 1280x960
+*** raw dump to memory: 8bit packed UYVY format from OV5640 and resolutions of 2592x1944, 1920x1080 or 1280x960
 *** format conversion from 8bit packed UYVY to NV12
 *** input image downscaling (up to 16x)
 *** input image cropping
@@ -244,6 +228,11 @@ bc. gpsmon
 h4. Using CSI camera
 
 For detailed information about using CSI camera, please refer to this "page":https://www.96boards.org/documentation/consumer/dragonboard410c/guides/camera-module.md.html.
+
+h5. Important changes in release 20.02:
+
+* The CPU is working at (==@==1.0GHz) because of the lack of support for QCOM CPR in ##KERNEL_VER##.
+
 
 h5. Important changes in release 18.01:
 
