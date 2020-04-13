@@ -205,7 +205,7 @@ bc. sudo apt install ffmpeg
 
 Here is a sample command line that would decode a video file using hardware acceleration on Dragonboard 845c:
 
-bc. ffplay -sync video -an -autoexit -vcodec h264_v4l2m2m -i <an h264 video clip>
+bc. ffplay -sync video -autoexit -vcodec h264_v4l2m2m -i <an h264 video clip>
 
 h4. Feedback and Support
 

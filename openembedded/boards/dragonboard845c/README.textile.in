@@ -157,7 +157,7 @@ h4. FFmpeg support
 
 As of FFmpeg 3.4, support for v4l2 hardware assisted codecs was added. As a consequence, FFmpeg can now use the Venus codecs, using the v4l2 APIs. The relevant patches have been backported and are included in this release. FFmpeg is included by default in the images. Here is a sample command line that would decode a video file using hardware acceleration on Dragonboard 845c:
 
-bc. ffplay -sync video -an -autoexit -vcodec h264_v4l2m2m -i <an h264 video clip>
+bc. ffplay -sync video -autoexit -vcodec h264_v4l2m2m -i <an h264 video clip>
 
 h4. Feedback and Support
 
