@@ -2,6 +2,7 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
+* Major system upgrade to Debian ##OS_REL_NICK##.
 * Major kernel upgrade to Linux kernel ##KERNEL_VER##.
 * MESA upgrade to ##MESA_VERSION##.
 
@@ -17,7 +18,7 @@ h4. Features
 
 The Linaro Linux version ##RELEASE## for the Snapdragon 410 supports the following features:
 
-* Provides a working Debian environment with access to Debian repositories (apt-get) and updates. It is based on Debian ##OS_REL## (aka ##OS_REL_NICK##).
+* Provides a working Debian environment with access to Debian repositories (apt-get) and updates. It is based on Debian ##OS_REL_NICK##.
 * It is based on Linux kernel ##KERNEL_VER##.
 * It is based on proprietary firmware available on "Qualcomm Developer Network or 96boards.org":##QDN_FIRMWARE_LINK##.
 * The following images are released:
@@ -183,7 +184,7 @@ bc. sudo fastboot flash aboot ./build-msm8916/emmc_appsboot.mbn
 
 h4. How to get and customize Debian/Ubuntu packages source code
 
-This release is based on Debian ##OS_REL## (aka ##OS_REL_NICK##), and it is not possible to use a different Debian release (e.g. it is not possible to downgrade to an older Debian release, nor is it possible to use a newer release, such as the one being currently developed).
+This release is based on Debian ##OS_REL_NICK##, and it is not possible to use a different Debian release (e.g. it is not possible to downgrade to an older Debian release, nor is it possible to use a newer release, such as the one being currently developed).
 
 Since all packages installed in Linaro Debian-based images are maintained either in Debian archives or in Linaro repositories, it is possible for users to update their environment with commands such as:
 

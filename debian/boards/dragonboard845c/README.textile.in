@@ -2,8 +2,11 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
+* Major system upgrade to Debian ##OS_REL_NICK##.
 * Major kernel upgrade to Linux kernel ##KERNEL_VER##.
 * MESA upgrade to ##MESA_VERSION##.
+* Wireless 802.11 enablement using ATH10k.
+* HDMI Audio enablement.
 
 h4. Important note(s) about this release
 
@@ -17,13 +20,13 @@ h4. Features
 
 The Linaro Linux version ##RELEASE## for the Snapdragon 845 supports the following features:
 
-* Provides a working Debian environment with access to Debian repositories (apt-get) and updates. It is based on Debian ##OS_REL## (aka ##OS_REL_NICK##).
+* Provides a working Debian environment with access to Debian repositories (apt-get) and updates. It is based on Debian ##OS_REL_NICK##.
 * It is based on Linux kernel ##KERNEL_VER##.
 * It is based on proprietary firmware released by the board manufacturer, Thundercomm. A copy of the firmware is available "here":##FIRMWARE_LINK##.
 * The following images are released:
 ** @boot@ image that includes prebuilt kernel and initrd
 ** @developer@ image that includes core packages as well as typical development packages (headless)
-** @alip@ image that includes a minimal desktop environment GUI using LXQt
+** @gnome@ image that includes a desktop environment GUI using GNOME3
 * All images have a pre-configured user called @linaro@, and the password for this user is set to @linaro@
 * The root file system should be flashed in the onboard UFS.
 * The following features are supported on the DragonBoard 845c:
@@ -37,8 +40,9 @@ The Linaro Linux version ##RELEASE## for the Snapdragon 845 supports the followi
 ** USB 3.0 (Mouse, Keyboard, Storage, Ethernet)
 ** Hardware accelerated video codecs using dedicated Snapdragon coprocessor
 ** Bluetooth using integrated WCN3990 chip.
+** WiFi 802.11 using ATH10k.
 ** Analog audio using WCD934x.
-** The Audio over HDMI and WiFi are not working in this release.
+** HDMI audio using Lontium Lt9611.
 
 h4. Information about the DragonBoard 845c
 
@@ -57,9 +61,9 @@ h4. Proprietary firmware
 
 This release contains proprietary firmware. You can download the proprietary firmware separately, from "here":##FIRMWARE_LINK##. All the required firmware files are pre-installed, and our images are bound to the Qualcomm Linux BSP license agreement. A copy of the LICENSE can be found in the image as @/etc/QCOM-LINUX-BOARD-SUPPORT-LICENSE@.
 
-h4. Running the ALIP Desktop image
+h4. Running the GNOME Desktop image
 
-The ALIP/LXQt image is expected to provide a _desktop-like_ experience, as such it is recommended to use an HDMI monitor, as well as USB keyboard and mouse. The default image will directly boot to the login screen by default. However a root console login will also be started on the serial console.
+The GNOME image is expected to provide a _desktop-like_ experience, as such it is recommended to use an HDMI monitor, as well as USB keyboard and mouse. The default image will directly boot to the login screen by default. However a root console login will also be started on the serial console.
 
 Note: The default bootargs enable the kernel messages to be displayed on the serial console.
 
@@ -166,7 +170,7 @@ make all \
 
 h4. How to get and customize Debian/Ubuntu packages source code
 
-This release is based on Debian ##OS_REL## (aka ##OS_REL_NICK##), and it is not possible to use a different Debian release (e.g. it is not possible to downgrade to an older Debian release, nor is it possible to use a newer release, such as the one being currently developed).
+This release is based on Debian ##OS_REL_NICK##, and it is not possible to use a different Debian release (e.g. it is not possible to downgrade to an older Debian release, nor is it possible to use a newer release, such as the one being currently developed).
 
 Since all packages installed in Linaro Debian-based images are maintained either in Debian archives or in Linaro repositories, it is possible for users to update their environment with commands such as:
 

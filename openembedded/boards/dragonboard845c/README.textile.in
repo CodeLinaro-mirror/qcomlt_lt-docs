@@ -5,6 +5,8 @@ h4. What's new in this release
 * Major system upgrade to ##OS_REL_NICK##.
 * Major kernel upgrade to Linux kernel ##KERNEL_VER##.
 * MESA upgrade to ##MESA_VERSION##.
+* Wireless 802.11 enablement using ATH10k.
+* HDMI Audio enablement.
 
 h4. Important note(s) about this release
 
@@ -40,8 +42,9 @@ The Linaro OpenEmbedde RPB version ##RELEASE## for the Snapdragon 845C supports 
 ** USB 3.0 (Mouse, Keyboard, Storage, Ethernet)
 ** Hardware accelerated video codecs using dedicated Snapdragon coprocessor
 ** Bluetooth using integrated WCN3990 chip.
+** WiFi 802.11 using ATH10k.
 ** Analog audio using WCD934x.
-** The Audio over HDMI and WiFi are not working in this release.
+** HDMI audio using Lontium Lt9611.
 
 h4. Information about the DragonBoard 845c
 
