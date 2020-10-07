@@ -5,6 +5,7 @@ include debian/boards/dragonboard410c/Makefile
 include debian/boards/dragonboard845c/Makefile
 include openembedded/boards/dragonboard410c/Makefile
 include openembedded/boards/dragonboard845c/Makefile
+include openembedded/boards/rb5/Makefile
 
 HTML=$(subst .textile,.html,$(TEXTILE))
 
