@@ -1,0 +1,867 @@
+
+h1{color:blue;}. Test Report for Linaro OpenEmbedded RPB release for Qualcomm(tm) Robotics RB5 platform
+
+!{width: 20%; padding: 5px; }https://www.linaro.org/assets/images/Linaro-Logo.svg(Linaro Logo)!
+
+*Date:* October 09, 2020
+
+<hr>
+
+h1. Build information
+
+This test report is generated from the test data available on the following build location:
+
+"https://qa-reports.linaro.org/qcomlt/openembedded-rpb-dunfell/build/169/":https://qa-reports.linaro.org/qcomlt/openembedded-rpb-dunfell/build/169/
+
+For this release, since the RB5 platform is not available in the Linaro main LAVA lab, the tests are executed locally, using LAVA test-runner utility.
+
+h1. Test Summary
+
+
+
+
+table{width: 25%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Pass |_. Fail |_. Skip |_. Benchmarks|_. Total |
+| 198 | 10 | 8 | 184 | 400 |
+
+
+h1. Test Results
+
+
+
+h3. 1. smoke-tests-basic
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 5 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 5 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | pwd | pass |
+        | uname | pass |
+        | ip | pass |
+        | vmstat | pass |
+        | lsblk | pass |
+
+h3. 2. usb-test-basic
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 4 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 4 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | lsusb | pass |
+        | examine-all-usb-devices | pass |
+        | print-supported-usb-protocols | pass |
+        | print-supported-usb-speeds | pass |
+
+h3. 3. toolchain-smoke
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 2 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 2 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | gcc | pass |
+        | execute_binary | pass |
+
+h3. 4. device-tree
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 4 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 4 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | device-tree-Kconfig | pass |
+        | device-tree | pass |
+        | device-tree-model | pass |
+        | device-tree-compatible | pass |
+
+h3. 5. openssl-speed
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 1 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | openssl-version | pass |
+
+h3. 6. pi-stress
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 1 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | pi-stress | fail |
+
+h3. 7. pm-qa
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 24 |
+ | Fail  | 1 |
+ | Skip  | 1 |
+{background:#ddd}.  | Total | 26 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | cpufreq_01 | pass |
+        | cpufreq_02 | pass |
+        | cpufreq_03 | pass |
+        | cpufreq_04 | pass |
+        | cpufreq_05 | pass |
+        | cpufreq_06 | pass |
+        | cpufreq_07 | fail |
+        | cpufreq_08 | pass |
+        | cpufreq_09 | pass |
+        | cpuidle_01 | pass |
+        | cpuidle_02 | pass |
+        | cpuidle_03 | pass |
+        | cpuhotplug_00 | pass |
+        | cpuhotplug_01 | pass |
+        | cpuhotplug_02 | pass |
+        | cpuhotplug_03 | pass |
+        | cpuhotplug_04 | pass |
+        | cpuhotplug_05 | pass |
+        | cpuhotplug_06 | pass |
+        | cpuhotplug_07 | pass |
+        | cpuhotplug_08 | pass |
+        | cpuhotplug_99 | pass |
+        | cputopology_01 | pass |
+        | cputopology_02 | pass |
+        | cputopology_03 | pass |
+        | cputopology_04 | skip |
+
+h3. 8. docker
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 3 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 3 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | install-docker | pass |
+        | start-docker-service | pass |
+        | run-docker-image | pass |
+
+h3. 9. bootrr
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 41 |
+ | Fail  | 6 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 47 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | cmd-db-driver-present | pass |
+        | rpmh-driver-present | pass |
+        | rpmh-clock-driver-present | pass |
+        | rpmh-regulator-driver-present | pass |
+        | rpmh-pd-driver-present | pass |
+        | cmd-db-device-probed | pass |
+        | rpmh-device-probed | pass |
+        | rpmh-clock-device-probed | pass |
+        | rpmh-pm8009-regulator-device-probed | pass |
+        | rpmh-pm8150-regulator-device-probed | pass |
+        | rpmh-pm8150l-regulator-device-probed | pass |
+        | gcc-driver-present | pass |
+        | gcc-device-probed | pass |
+        | scm-driver-present | pass |
+        | scm-device-probed | pass |
+        | geni-uart-driver-present | pass |
+        | geni-uart-uart9-probed | pass |
+        | smem-driver-present | pass |
+        | smem-device-probed | fail |
+        | smem-socinfo-driver-present | pass |
+        | tcsr-mutex-driver-present | pass |
+        | tcsr-mutex-device-probed | fail |
+        | tlmm-driver-present | pass |
+        | tlmm-device-probed | pass |
+        | smp2p-driver-present | pass |
+        | smp2p-slpi-device-probed | pass |
+        | smp2p-adsp-device-probed | fail |
+        | spmi-pmic-arb-driver-present | pass |
+        | spmi-pmic-arb-device-probed | pass |
+        | ufs-phy-driver-present | pass |
+        | ufs-phy-probed | pass |
+        | ufs-hcd-driver-present | pass |
+        | ufs-hcd-device-probed | pass |
+        | ipcc-driver-present | pass |
+        | ipcc-device-probed | pass |
+        | prng-driver-present | pass |
+        | prng-device-probed | pass |
+        | pcie-driver-present | pass |
+        | pcie-device0-probed | pass |
+        | pcie-device1-probed | fail |
+        | pcie-device2-probed | fail |
+        | pcie-phy-driver-present | pass |
+        | pcie-phy-device0-probed | pass |
+        | pcie-phy-device1-probed | pass |
+        | pcie-phy-device2-probed | pass |
+        | sdhc-driver-present | pass |
+        | sdhc-device2-probed | fail |
+
+h3. 10. ptest
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 1 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | no-result-found | fail |
+
+h3. 11. 24h-stress-test
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 110 |
+ | Fail  | 1 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 111 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | stress-ng-cpu | pass |
+        | stress-ng-io | pass |
+        | stress-ng-fork | pass |
+        | stress-ng-switch | pass |
+        | stress-ng-vm | pass |
+        | stress-ng-pipe | pass |
+        | stress-ng-yield | pass |
+        | stress-ng-hdd | pass |
+        | stress-ng-cache | pass |
+        | stress-ng-sock | pass |
+        | stress-ng-fallocate | pass |
+        | stress-ng-flock | pass |
+        | stress-ng-affinity | pass |
+        | stress-ng-timer | pass |
+        | stress-ng-dentry | pass |
+        | stress-ng-urandom | pass |
+        | stress-ng-sem | pass |
+        | stress-ng-open | pass |
+        | stress-ng-sigq | pass |
+        | stress-ng-poll | pass |
+        | stress-oom-test | fail |
+        | network-disable-0 | pass |
+        | network-enable-0 | pass |
+        | network-ip-check-0 | pass |
+        | file-download-0 | pass |
+        | file-md5-check-0 | pass |
+        | network-disable-1 | pass |
+        | network-enable-1 | pass |
+        | network-ip-check-1 | pass |
+        | file-download-1 | pass |
+        | file-md5-check-1 | pass |
+        | network-disable-2 | pass |
+        | network-enable-2 | pass |
+        | network-ip-check-2 | pass |
+        | file-download-2 | pass |
+        | file-md5-check-2 | pass |
+        | network-disable-3 | pass |
+        | network-enable-3 | pass |
+        | network-ip-check-3 | pass |
+        | file-download-3 | pass |
+        | file-md5-check-3 | pass |
+        | network-disable-4 | pass |
+        | network-enable-4 | pass |
+        | network-ip-check-4 | pass |
+        | file-download-4 | pass |
+        | file-md5-check-4 | pass |
+        | network-disable-5 | pass |
+        | network-enable-5 | pass |
+        | network-ip-check-5 | pass |
+        | file-download-5 | pass |
+        | file-md5-check-5 | pass |
+        | network-disable-6 | pass |
+        | network-enable-6 | pass |
+        | network-ip-check-6 | pass |
+        | file-download-6 | pass |
+        | file-md5-check-6 | pass |
+        | network-disable-7 | pass |
+        | network-enable-7 | pass |
+        | network-ip-check-7 | pass |
+        | file-download-7 | pass |
+        | file-md5-check-7 | pass |
+        | network-disable-8 | pass |
+        | network-enable-8 | pass |
+        | network-ip-check-8 | pass |
+        | file-download-8 | pass |
+        | file-md5-check-8 | pass |
+        | network-disable-9 | pass |
+        | network-enable-9 | pass |
+        | network-ip-check-9 | pass |
+        | file-download-9 | pass |
+        | file-md5-check-9 | pass |
+        | network-disable-10 | pass |
+        | network-enable-10 | pass |
+        | network-ip-check-10 | pass |
+        | file-download-10 | pass |
+        | file-md5-check-10 | pass |
+        | network-disable-11 | pass |
+        | network-enable-11 | pass |
+        | network-ip-check-11 | pass |
+        | file-download-11 | pass |
+        | file-md5-check-11 | pass |
+        | network-disable-12 | pass |
+        | network-enable-12 | pass |
+        | network-ip-check-12 | pass |
+        | file-download-12 | pass |
+        | file-md5-check-12 | pass |
+        | network-disable-13 | pass |
+        | network-enable-13 | pass |
+        | network-ip-check-13 | pass |
+        | file-download-13 | pass |
+        | file-md5-check-13 | pass |
+        | network-disable-14 | pass |
+        | network-enable-14 | pass |
+        | network-ip-check-14 | pass |
+        | file-download-14 | pass |
+        | file-md5-check-14 | pass |
+        | network-disable-15 | pass |
+        | network-enable-15 | pass |
+        | network-ip-check-15 | pass |
+        | file-download-15 | pass |
+        | file-md5-check-15 | pass |
+        | network-disable-16 | pass |
+        | network-enable-16 | pass |
+        | network-ip-check-16 | pass |
+        | file-download-16 | pass |
+        | file-md5-check-16 | pass |
+        | network-disable-17 | pass |
+        | network-enable-17 | pass |
+        | network-ip-check-17 | pass |
+        | file-download-17 | pass |
+        | file-md5-check-17 | pass |
+
+h3. 12. serial-console
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 1 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | serial-console | pass |
+
+h3. 13. primary-video-out-hdmi
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 0 |
+ | Skip  | 1 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | primary-video-out-hdmi | skip |
+
+h3. 14. hdmi-input-switching
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 0 |
+ | Skip  | 1 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | hdmi-input-switching | skip |
+
+h3. 15. hdmi-resolution-switching-cmd
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 0 |
+ | Skip  | 1 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | hdmi-resolution-switching-cmd | skip |
+
+h3. 16. hdmi-resolution-switching
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 0 |
+ | Skip  | 1 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | hdmi-resolution-switching | skip |
+
+h3. 17. usb-keyboard
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 1 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | usb-keyboard | pass |
+
+h3. 18. usb-storage
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 1 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | usb-storage | pass |
+
+h3. 19. usb-camera
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 0 |
+ | Skip  | 1 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | usb-camera | skip |
+
+h3. 20. linux-wifi-ui
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 0 |
+ | Skip  | 1 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | linux-wifi-ui | skip |
+
+h3. 21. linux-bluetooth-scan
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 1 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | linux-bluetooth-scan | pass |
+
+h3. 22. linux-bluetooth-audio
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 0 |
+ | Skip  | 1 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | linux-bluetooth-audio | skip |
+
+
+
+h1. Benchmarks Results
+
+
+
+h3. 1. meminfo
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | MemTotal | 7801084.0 |
+        | MemFree | 6937576.0 |
+        | MemAvailable | 7326440.0 |
+        | Buffers | 20388.0 |
+        | Cached | 628932.0 |
+        | SwapCached | 0.0 |
+        | Active | 104580.0 |
+        | Inactive | 629908.0 |
+        | Active(anon) | 1008.0 |
+        | Inactive(anon) | 126236.0 |
+        | Active(file) | 103572.0 |
+        | Inactive(file) | 503672.0 |
+        | Unevictable | 16432.0 |
+        | Mlocked | 0.0 |
+        | SwapTotal | 0.0 |
+        | SwapFree | 0.0 |
+        | Dirty | 314280.0 |
+        | Writeback | 0.0 |
+        | AnonPages | 101640.0 |
+        | Mapped | 78816.0 |
+        | Shmem | 42412.0 |
+        | KReclaimable | 38880.0 |
+        | Slab | 75140.0 |
+        | SReclaimable | 38880.0 |
+        | SUnreclaim | 36260.0 |
+        | KernelStack | 3600.0 |
+        | PageTables | 1384.0 |
+        | NFS_Unstable | 0.0 |
+        | Bounce | 0.0 |
+        | WritebackTmp | 0.0 |
+        | CommitLimit | 3900540.0 |
+        | Committed_AS | 653896.0 |
+        | VmallocTotal | 135290159040.0 |
+        | VmallocUsed | 10080.0 |
+        | VmallocChunk | 0.0 |
+        | Percpu | 2880.0 |
+        | HardwareCorrupted | 0.0 |
+        | AnonHugePages | 28672.0 |
+        | ShmemHugePages | 0.0 |
+        | ShmemPmdMapped | 0.0 |
+        | FileHugePages | 0.0 |
+        | FilePmdMapped | 0.0 |
+        | CmaTotal | 32768.0 |
+        | CmaFree | 30708.0 |
+        | Hugepagesize | 2048.0 |
+        | Hugetlb | 0.0 |
+        | HugePages_Total | 0.0 |
+        | HugePages_Free | 0.0 |
+        | HugePages_Rsvd | 0.0 |
+        | HugePages_Surp | 0.0 |
+
+
+h3. 2. openssl-speed
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | md5-16 | 81922565.0 |
+        | md5-64 | 183513194.0 |
+        | md5-256 | 315579136.0 |
+        | md5-1024 | 376173226.0 |
+        | md5-8192 | 398502570.0 |
+        | md5-16384 | 400206506.0 |
+        | sha1-16 | 210719530.0 |
+        | sha1-64 | 577786069.0 |
+        | sha1-256 | 1071387050.0 |
+        | sha1-1024 | 1356641280.0 |
+        | sha1-8192 | 1469969749.0 |
+        | sha1-16384 | 1478830762.0 |
+        | sha256-16 | 212022506.0 |
+        | sha256-64 | 556535061.0 |
+        | sha256-256 | 1070926933.0 |
+        | sha256-1024 | 1392914090.0 |
+        | sha256-8192 | 1526489088.0 |
+        | sha256-16384 | 1536988501.0 |
+        | sha512-16 | 18210960.0 |
+        | sha512-64 | 72574357.0 |
+        | sha512-256 | 114356650.0 |
+        | sha512-1024 | 163247445.0 |
+        | sha512-8192 | 186682026.0 |
+        | sha512-16384 | 188612608.0 |
+        | des-16 | 25968469.0 |
+        | des-64 | 26021610.0 |
+        | des-256 | 26099882.0 |
+        | des-1024 | 26076842.0 |
+        | des-8192 | 26129749.0 |
+        | des-16384 | 26121557.0 |
+        | des-ede3-16 | 25873706.0 |
+        | des-ede3-64 | 26108714.0 |
+        | des-ede3-256 | 26020437.0 |
+        | des-ede3-1024 | 25963861.0 |
+        | des-ede3-8192 | 26121557.0 |
+        | des-ede3-16384 | 26121557.0 |
+        | aes-128-cbc-16 | 205507445.0 |
+        | aes-128-cbc-64 | 217610282.0 |
+        | aes-128-cbc-256 | 218401706.0 |
+        | aes-128-cbc-1024 | 220047701.0 |
+        | aes-128-cbc-8192 | 221178538.0 |
+        | aes-128-cbc-16384 | 221020160.0 |
+        | aes-192-cbc-16 | 180901328.0 |
+        | aes-192-cbc-64 | 191155413.0 |
+        | aes-192-cbc-256 | 192757589.0 |
+        | aes-192-cbc-1024 | 194429610.0 |
+        | aes-192-cbc-8192 | 193691648.0 |
+        | aes-192-cbc-16384 | 194259626.0 |
+        | aes-256-cbc-16 | 159217621.0 |
+        | aes-256-cbc-64 | 167513664.0 |
+        | aes-256-cbc-256 | 169318144.0 |
+        | aes-256-cbc-1024 | 170134869.0 |
+        | aes-256-cbc-8192 | 170685781.0 |
+        | aes-256-cbc-16384 | 170721280.0 |
+        | rsa2048-sign | 752.6 |
+        | rsa2048-verify | 29293.8 |
+        | dsa2048-sign | 2101.0 |
+        | dsa2048-verify | 2216.5 |
+
+
+h3. 3. dd-speed-test
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | dd-write-itr1 | 155.0 |
+        | dd-write-itr2 | 142.0 |
+        | dd-write-itr3 | 140.0 |
+        | dd-write-itr4 | 141.0 |
+        | dd-write-itr5 | 141.0 |
+        | dd-write-mean | 143.8 |
+        | dd-write-min | 140.0 |
+        | dd-write-max | 155.0 |
+        | dd-read-itr1 | 484.0 |
+        | dd-read-itr2 | 605.0 |
+        | dd-read-itr3 | 541.0 |
+        | dd-read-itr4 | 606.0 |
+        | dd-read-itr5 | 605.0 |
+        | dd-read-mean | 568.2 |
+        | dd-read-min | 484.0 |
+        | dd-read-max | 606.0 |
+
+
+h3. 4. sysbench
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | cpu-total-time | 1.3884 |
+        | cpu-total-number-of-events | 10000.0 |
+        | cpu-total-time-taken-by-event-execution | 5.5479 |
+        | cpu-response-time-min | 0.29 |
+        | cpu-response-time-avg | 0.55 |
+        | cpu-response-time-max | 1.96 |
+        | cpu-response-time-approx | 0.8 |
+        | cpu-events-avg | 2500.0 |
+        | cpu-events-stddev | 1330.79 |
+        | cpu-execution-time-avg | 1.387 |
+        | cpu-execution-time-stddev | 0.0 |
+        | memory-total-time | 74.0909 |
+        | memory-total-number-of-events | 104857600.0 |
+        | memory-total-time-taken-by-event-execution | 132.2631 |
+        | memory-response-time-min | 0.0 |
+        | memory-response-time-avg | 0.0 |
+        | memory-response-time-max | 1.37 |
+        | memory-response-time-approx | 0.0 |
+        | memory-events-avg | 26214400.0 |
+        | memory-events-stddev | 4234234.16 |
+        | memory-execution-time-avg | 33.0658 |
+        | memory-execution-time-stddev | 0.69 |
+        | memory-ops | 1415256.68 |
+        | memory-transfer | 1382.09 |
+        | threads-total-time | 1.7982 |
+        | threads-total-number-of-events | 10000.0 |
+        | threads-total-time-taken-by-event-execution | 7.1877 |
+        | threads-response-time-min | 0.33 |
+        | threads-response-time-avg | 0.72 |
+        | threads-response-time-max | 1.95 |
+        | threads-response-time-approx | 1.13 |
+        | threads-events-avg | 2500.0 |
+        | threads-events-stddev | 1497.07 |
+        | threads-execution-time-avg | 1.7969 |
+        | threads-execution-time-stddev | 0.0 |
+        | mutex-total-time | 0.0763 |
+        | mutex-total-number-of-events | 4.0 |
+        | mutex-total-time-taken-by-event-execution | 0.263 |
+        | mutex-response-time-min | 52.33 |
+        | mutex-response-time-avg | 65.75 |
+        | mutex-response-time-max | 76.23 |
+        | mutex-response-time-approx | 76.23 |
+        | mutex-events-avg | 1.0 |
+        | mutex-events-stddev | 0.0 |
+        | mutex-execution-time-avg | 0.0657 |
+        | mutex-execution-time-stddev | 0.01 |
+
+
+h3. 5. device-read-perf
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | sda-read-perf | 532.857 |
+        | sdb-read-perf | 223.29 |
+        | sdc-read-perf | 209.423 |
+        | sdd-read-perf | 348.46 |
+        | sde-read-perf | 522.967 |
+        | sdf-read-perf | 348.787 |
+
+
+h3. 6. hackbench
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | hackbench-mean | 0.365931 |
+        | hackbench-min | 0.29 |
+        | hackbench-max | 0.44 |
+
+
+h3. 7. linpack
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | linpack-200 | 3262053.381 |
+
+
+h3. 8. stream-uniprocessor
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | stream-uniprocessor-Copy | 6732.6 |
+        | stream-uniprocessor-Scale | 5780.2 |
+        | stream-uniprocessor-Add | 5978.0 |
+        | stream-uniprocessor-Triad | 5988.6 |
+
+
