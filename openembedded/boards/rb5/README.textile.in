@@ -24,11 +24,14 @@ The Linaro OpenEmbedde RPB version ##RELEASE## for the Robotics RB5 platform sup
 * All images exist in two variants. The regular image, and a @-test@ image , which includes additional packages typically useful for test and validation.
 * The root file system should be flashed in the onboard UFS.
 * The following features are supported on the Robotics RB5 platform:
-** QRB5165 8x Kryo 585 CPU, up to 2.84 GHz
+** QRB5165 8x Kryo 585 CPU, up to 2.84 GHz (with cpufreq support)
 ** PSCI with support for cpuidle, SMP, hotplug and restart.
+** TSENS and thermal management
 ** HDMI display
-** UART, SD, UFS
+** Storage: Onboard UFS and SD card
 ** USB 3.0 (Mouse, Keyboard, Storage, Ethernet)
+** I2C, SPI, UART and GPIO from the LS1, LS1 and LS2 expansion connectors
+** PRNG
 
 h4. Information about the Robotics RB5
 
@@ -124,6 +127,10 @@ bc. $ fastboot boot boot-qrb5165-rb5.img
 If you want to permanently use a custom kernel image, you can update the boot image and reflash it into the @boot@ partition:
 
 bc. $ fastboot flash boot boot-qrb5165-rb5.img
+
+h4. Feedback and Support
+
+For general question or support request, please go to "96boards.org Community forum":https://discuss.96boards.org/c/products/qualcomm-rb5/.
 
 h4. How to contribute
 
