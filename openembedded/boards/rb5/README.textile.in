@@ -132,6 +132,10 @@ h4. Feedback and Support
 
 For general question or support request, please go to "96boards.org Community forum":https://discuss.96boards.org/c/products/qualcomm-rb5/.
 
+For any bug related to this release, please submit issues to the "96Board.org Bug tracking system":https://bugs.96boards.org/. To submit a bug, follow this "link":https://bugs.96boards.org/enter_bug.cgi?product=RB5.
+
+Bugs will be reviewed and prioritized by the team. For any bug report it is recommended to provide as much information as possible, and at the very list please include the name of the release you are using as well as the boot log (output of @dmesg@).
+
 h4. How to contribute
 
 We very much encourage developers to use and contribute to our releases, using the "following instructions":https://www.96boards.org/documentation/consumer/dragonboard/guides/contribute/.
