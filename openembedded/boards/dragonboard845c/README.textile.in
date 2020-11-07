@@ -2,11 +2,8 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Major system upgrade to ##OS_REL_NICK##.
+* Major system upgrade to ##OS_REL_NICK## ##OS_REL##.
 * Major kernel upgrade to Linux kernel ##KERNEL_VER##.
-* MESA upgrade to ##MESA_VERSION##.
-* Wireless 802.11 enablement using ATH10k.
-* HDMI Audio enablement.
 
 h4. Important note(s) about this release
 
