@@ -2,13 +2,14 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-This is the first release for RB5 platform.
-
-###. * MESA upgrade to ##MESA_VERSION##.
+* Major kernel upgrade to Linux kernel ##KERNEL_VER##.
+* MESA upgrade to ##MESA_VERSION##.
+* HDMI display and HDMI audio support.
+* OpenGL 2.0 and OpenGL ES 3.1 support using built-in Adreno 650 GPU.
 
 h4. Important note(s) about this release
 
-None
+Firmware files are not provided by this release. To use GPU and sound one should flash the board with the Thundercomm's SDK Manager before flashing this release.
 
 h4. Features
 
@@ -20,6 +21,7 @@ The Linaro OpenEmbedde RPB version ##RELEASE## for the Robotics RB5 platform sup
 * The following reference images are released:
 ** @boot@ image that includes prebuilt kernel and initrd
 ** @rpb-console-image@ image that includes core packages as well as typical development packages (headless)
+** @rpb-desktop-image@ image that includes a minimal desktop environment with Xorg and @openbox@
 * All images are configured with a password less root account.
 * All images exist in two variants. The regular image, and a @-test@ image , which includes additional packages typically useful for test and validation.
 * The root file system should be flashed in the onboard UFS.
@@ -27,7 +29,11 @@ The Linaro OpenEmbedde RPB version ##RELEASE## for the Robotics RB5 platform sup
 ** QRB5165 8x Kryo 585 CPU, up to 2.84 GHz (with cpufreq support)
 ** PSCI with support for cpuidle, SMP, hotplug and restart.
 ** TSENS and thermal management
+** Adreno 650 GPU, powered by @freedreno@ Mesa/Gallium GPU driver, version ##MESA_VERSION##
+*** Open GL ES 3.1 and Open GL 2.0
+*** X11 -modesetting video driver
 ** HDMI display
+** HDMI audio using Lontium LT9611UXC.
 ** Storage: Onboard UFS and SD card
 ** USB 3.0 (Mouse, Keyboard, Storage, Ethernet)
 ** I2C, SPI, UART and GPIO from the LS1, LS1 and LS2 expansion connectors
@@ -50,6 +56,8 @@ Before starting download necessary files. This should include:
 * One of rootfs images:
 ** rpb-console-image-qrb5165-rb5.rootfs.ext4.gz
 ** rpb-console-image-test-qrb5165-rb5.rootfs.ext4.gz
+** rpb-desktop-image-qrb5165-rb5.rootfs.ext4.gz
+** rpb-desktop-image-test-qrb5165-rb5.rootfs.ext4.gz
 
 Gunzip downloaded files.
 
