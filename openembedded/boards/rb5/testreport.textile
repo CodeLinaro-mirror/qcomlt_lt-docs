@@ -22,7 +22,7 @@ h1. Test Summary
 
 table{width: 25%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
 {background:#ddd}. |_. Pass |_. Fail |_. Skip |_. Benchmarks|_. Total |
-| 8606 | 544 | 24668 | 218 | 34036 |
+| 8612 | 544 | 24673 | 218 | 34047 |
 
 
 h1. Test Results
@@ -374,7 +374,205 @@ table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 1
         | stress-oom-test | fail |
         | no-result-found | fail |
 
-h3. 11. wlan-smoke
+h3. 11. serial-console
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 1 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | serial-console | pass |
+
+h3. 12. primary-video-out-hdmi
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 1 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | primary-video-out-hdmi | pass |
+
+h3. 13. hdmi-input-switching
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 1 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | hdmi-input-switching | pass |
+
+h3. 14. hdmi-resolution-switching-cmd
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 1 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | hdmi-resolution-switching-cmd | pass |
+
+h3. 15. hdmi-resolution-switching
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 0 |
+ | Skip  | 1 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | hdmi-resolution-switching | skip |
+
+h3. 16. usb-keyboard
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 1 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | usb-keyboard | pass |
+
+h3. 17. usb-storage
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 1 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | usb-storage | pass |
+
+h3. 18. usb-camera
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 0 |
+ | Skip  | 1 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | usb-camera | skip |
+
+h3. 19. linux-wifi-ui
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 0 |
+ | Skip  | 1 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | linux-wifi-ui | skip |
+
+h3. 20. linux-bluetooth-scan
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 0 |
+ | Skip  | 1 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | linux-bluetooth-scan | skip |
+
+h3. 21. linux-bluetooth-audio
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 0 |
+ | Skip  | 1 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | linux-bluetooth-audio | skip |
+
+h3. 22. wlan-smoke
 
 _Summary_
 
@@ -392,7 +590,7 @@ table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 1
 {background:#ddd}. |_. Test Case |_. Result |
         | ip-link | fail |
 
-h3. 12. hci-smoke
+h3. 23. hci-smoke
 
 _Summary_
 
@@ -417,7 +615,7 @@ table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 1
         | hciconfig-inq | pass |
         | hciconfig-inq-verify-available-devices | fail |
 
-h3. 13. gst-validate
+h3. 24. gst-validate
 
 _Summary_
 
@@ -435,7 +633,7 @@ table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 1
 {background:#ddd}. |_. Test Case |_. Result |
         | no-result-found | fail |
 
-h3. 14. v4l2-compliance
+h3. 25. v4l2-compliance
 
 _Summary_
 
@@ -453,7 +651,7 @@ table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 1
 {background:#ddd}. |_. Test Case |_. Result |
         | v4l2-existence-check | pass |
 
-h3. 15. deqp-runner
+h3. 26. deqp-runner
 
 _Summary_
 
@@ -471,7 +669,7 @@ table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 1
 {background:#ddd}. |_. Test Case |_. Result |
         | no-result-found | fail |
 
-h3. 16. piglit
+h3. 27. piglit
 
 _Summary_
 
@@ -34118,7 +34316,7 @@ table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 1
         | wgl-multi-window-single-context | skip |
         | wgl-sanity | skip |
 
-h3. 17. piglit/minmax_check_for_samples
+h3. 28. piglit/minmax_check_for_samples
 
 _Summary_
 
