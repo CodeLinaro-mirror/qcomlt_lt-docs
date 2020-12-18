@@ -1,4 +1,4 @@
-The Linaro Qualcomm Landing Team is pleased to announce the new release of the _Linaro Linux release for Qualcomm(tm) Snapdragon(R) 845 processor_. The Linaro Linux release ##RELEASE## is a Debian-based Linaro Build that provides developers with a _desktop like_ environment using Debian and the LXQt desktop, as well as a console-only image.
+The Linaro Qualcomm Landing Team is pleased to announce the new release of the _Linaro Linux release for Qualcomm(tm) Snapdragon(R) 845 processor_. The Linaro Linux release ##RELEASE## is a Debian-based Linaro Build that provides developers with a _desktop like_ environment using Debian and the GNOME desktop, as well as a console-only image.
 
 h4. What's new in this release
 
