@@ -9,6 +9,8 @@ include openembedded/boards/rb5/Makefile
 
 HTML=$(subst .textile,.html,$(TEXTILE))
 
+PYTHON ?= python
+
 textile: $(TEXTILE)
 html: $(HTML)
 
@@ -18,7 +20,8 @@ clean:
 .PRECIOUS: %.textile
 %.html: %.textile
 	@echo "Converting $< to $@"
-	@python -c "import sys,textile; print(textile.textile(sys.stdin.read()))" < $<  > $@
+	@$(PYTHON) -c "import sys,textile; print(textile.textile(sys.stdin.read()))" < $<  > $@-temp
+	@mv $@-temp $@
 
 %.textile: %.textile.in %.textile.vars Makefile
 	@echo "Processing $< to $@"
