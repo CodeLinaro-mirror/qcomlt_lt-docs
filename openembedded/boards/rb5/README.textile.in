@@ -4,12 +4,11 @@ h4. What's new in this release
 
 * Major kernel upgrade to Linux kernel ##KERNEL_VER##.
 * MESA upgrade to ##MESA_VERSION##.
-* HDMI display and HDMI audio support.
-* OpenGL 2.0 and OpenGL ES 3.1 support using built-in Adreno 650 GPU.
+* This release uses the firmware package released by Thundercomm.
 
 h4. Important note(s) about this release
 
-Firmware files are not provided by this release. To use GPU and sound one should flash the board with the Thundercomm's SDK Manager before flashing this release.
+Firmware files are provided by this release. Lontium LT9611UXC HDMI bridge firmware will be attempted to be automatically upgraded during the first boot.
 
 h4. Features
 
@@ -22,6 +21,7 @@ The Linaro OpenEmbedde RPB version ##RELEASE## for the Robotics RB5 platform sup
 ** @boot@ image that includes prebuilt kernel and initrd
 ** @rpb-console-image@ image that includes core packages as well as typical development packages (headless)
 ** @rpb-desktop-image@ image that includes a minimal desktop environment with Xorg and @openbox@
+** @rpb-weston-image@ image that includes a minimal desktop environment with Wayland and @weston@
 * All images are configured with a password less root account.
 * All images exist in two variants. The regular image, and a @-test@ image , which includes additional packages typically useful for test and validation.
 * The root file system should be flashed in the onboard UFS.
@@ -38,10 +38,14 @@ The Linaro OpenEmbedde RPB version ##RELEASE## for the Robotics RB5 platform sup
 ** USB 3.0 (Mouse, Keyboard, Storage, Ethernet)
 ** I2C, SPI, UART and GPIO from the LS1, LS1 and LS2 expansion connectors
 ** PRNG
+** Hardware accelerated video codecs using dedicated Snapdragon coprocessor
+** Bluetooth using integrated QCA6390 chip.
+** WiFi 802.11 using ATH11k.
+** Analog audio using WSA881x codec.
 
 h4. Information about the Robotics RB5
 
-For more information about the DragonBoard 845c, please check the following website and wiki:
+For more information about the Robotics RB5 platform, please check the following website and wiki:
 * "https://www.qualcomm.com/products/qualcomm-robotics-rb5-platform":https://www.qualcomm.com/products/qualcomm-robotics-rb5-platform
 * "https://www.96boards.org/documentation/consumer":https://www.96boards.org/documentation/consumer
 * "https://developer.qualcomm.com/qualcomm-robotics-rb5-kit":https://developer.qualcomm.com/qualcomm-robotics-rb5-kit
@@ -58,6 +62,8 @@ Before starting download necessary files. This should include:
 ** rpb-console-image-test-qrb5165-rb5.rootfs.ext4.gz
 ** rpb-desktop-image-qrb5165-rb5.rootfs.ext4.gz
 ** rpb-desktop-image-test-qrb5165-rb5.rootfs.ext4.gz
+** rpb-weston-image-qrb5165-rb5.rootfs.ext4.gz
+** rpb-weston-image-test-qrb5165-rb5.rootfs.ext4.gz
 
 Gunzip downloaded files.
 
@@ -85,7 +91,7 @@ bc. de82318	fastboot
 
 h4. Proprietary firmware
 
-This release does not contain proprietary firmware. It uses firmware provided by the board manufacturer. Updating firmare is not yet supported. Please be sure to use latest firmware provided by Thundercomm.
+This release contains proprietary firmware. You can download the proprietary firmware separately, from "here":##FIRMWARE_LINK##. All the required firmware files are pre-installed, and our images are bound to the Qualcomm Linux BSP license agreement. A copy of the LICENSE can be found in the image as @/etc/QCOM-LINUX-BOARD-SUPPORT-LICENSE-firmware-qcom-rb5@.
 
 h4. Linaro OpenEmbedded RPB
 
@@ -93,6 +99,7 @@ Linaro OpenEmbedded Reference Platform Build (RPB) is a reference implementation
 
 The following reference distributions are provided by the Linaro OpenEmbedded RPB project:
 * @rpb@ is a reference OE distro that is based on Xorg graphics stack
+* @rpb-wayland@ is a reference OE distro that is based on Wayland graphics stack
 
 For more information about Linaro OpenEmbedded RPB, please check this "document":https://github.com/96boards/oe-rpb-manifest/blob/qcom/##OS_REL_NICK##/README.md.
 
@@ -109,9 +116,17 @@ $ fastboot flash userdata rpb-XXX-image.rootfs.img
 
 substituting XXX with the type of the image you have selected.
 
+h5. Running @rpb-desktop-image@
+
+The desktop image is a minimal graphical image based on the Xorg server. When booting it will automatically start an instance of Xorg server, and launch the @openbox@ window manager. It is recommended to use an HDMI monitor, as well as USB keyboard and mouse. A console login will also be started on the serial console.
+
 h5. Running the @rpb-console-image@
 
 If you have flashed the console image, when booting the board you will end up in a login prompt on the serial console. If you have an HDMI monitor connected, you will also have login terminals on the display.
+
+h5. Running the @rpb-weston-image@
+
+The Weston image is a sample image that will start the Weston compositor using Wayland automatically on boot. It is recommended to use an HDMI monitor, as well as USB keyboard and mouse. A console login will also be started on the serial console.
 
 h4. Building from sources
 
@@ -135,6 +150,20 @@ bc. $ fastboot boot boot-qrb5165-rb5.img
 If you want to permanently use a custom kernel image, you can update the boot image and reflash it into the @boot@ partition:
 
 bc. $ fastboot flash boot boot-qrb5165-rb5.img
+
+h4. Optimized video pipeline
+
+In order to exercise a fully optimized video pipeline some specific settings need to be applied throughout the pipeline elements. With the fully optimized video use case there is no extra buffer copy, and the various drivers involved are sharing all video buffers using dmabuf.
+
+To exercise the opimized video pipeline, you can use for example the following gstreamer command:
+
+bc. GST_GL_PLATFORM=egl gst-launch-1.0 filesrc location=<path to file> ! qtdemux name=m m.video_0 ! h264parse ! v4l2video0dec capture-io-mode=dmabuf ! glimagesink
+
+h4. FFmpeg support
+
+As of FFmpeg 3.4, support for v4l2 hardware assisted codecs was added. As a consequence, FFmpeg can now use the Venus codecs, using the v4l2 APIs. The relevant patches have been backported and are included in this release. FFmpeg is included by default in the images. Here is a sample command line that would decode a video file using hardware acceleration on Dragonboard 845c:
+
+bc. ffplay -sync video -autoexit -vcodec h264_v4l2m2m -i <an h264 video clip>
 
 h4. Feedback and Support
 
