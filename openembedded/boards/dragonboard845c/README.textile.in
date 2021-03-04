@@ -125,7 +125,7 @@ bc. git: http://git.linaro.org/landing-teams/working/qualcomm/abl.git
 tag: ##ABL_RELEASE##
 
 bc. wget -qO- ##ARM_GCC## | tar -xf -
-export PATH=$(pwd)/../gcc-arm-8.3-2019.03-x86_64-aarch64-linux-gnu/bin/:$PATH
+export PATH=$(pwd)/../gcc-arm-*-aarch64-linux-gnu/bin/:$PATH
 git clone https://source.codeaurora.org/quic/la/platform/prebuilts/clang/host/linux-x86 -b ##ABL_CLANG_REL## clang
 git clone http://git.linaro.org/landing-teams/working/qualcomm/abl.git -b ##ABL_RELEASE##
 cd abl
