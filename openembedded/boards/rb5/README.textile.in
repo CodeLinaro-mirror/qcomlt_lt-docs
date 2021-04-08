@@ -3,12 +3,11 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 h4. What's new in this release
 
 * Major kernel upgrade to Linux kernel ##KERNEL_VER##.
-* MESA upgrade to ##MESA_VERSION##.
-* This release uses the firmware package released by Thundercomm.
+* This release requires updating partition table using the rescue package (see below).
 
 h4. Important note(s) about this release
 
-Firmware files are provided by this release. Lontium LT9611UXC HDMI bridge firmware will be attempted to be automatically upgraded during the first boot.
+A firmware/bootloader upgrade is required for this release, install with the fastboot images, "latest bootloader package":http://releases.linaro.org/96boards/rb5/linaro/rescue/##RESCUE_RELEASE##/.
 
 h4. Features
 
@@ -16,7 +15,6 @@ The Linaro OpenEmbedde RPB version ##RELEASE## for the Robotics RB5 platform sup
 
 * It is based on the OpenEmbedded / Yocto Project release ##OS_REL## (aka ##OS_REL_NICK##).
 * It is based on Linux kernel ##KERNEL_VER##.
-* It is based on proprietary firmware pre-flashed by the board manufacturer, Thundercomm. Updated firmware is not yet released.
 * The following reference images are released:
 ** @boot@ image that includes prebuilt kernel and initrd
 ** @rpb-console-image@ image that includes core packages as well as typical development packages (headless)
@@ -105,6 +103,10 @@ For more information about Linaro OpenEmbedded RPB, please check this "document"
 
 h4. Flashing the prebuilt images
 
+The default partition scheme, flashed by the Linaro bootloader release, has created the following partitions:
+* @boot@ for the boot image (which includes the kernel Image)
+* @rootfs@ for the main root file system image
+
 To flash the boot image, from the host PC, run the following command:
 
 bc. fastboot flash boot <boot image file>
@@ -150,6 +152,36 @@ bc. $ fastboot boot boot-qrb5165-rb5.img
 If you want to permanently use a custom kernel image, you can update the boot image and reflash it into the @boot@ partition:
 
 bc. $ fastboot flash boot boot-qrb5165-rb5.img
+
+h4. How to get and customize the bootloader
+
+While the first stage bootloader is proprietary and released by the board manufacturer, Thundercom "here":##FIRMWARE_LINK##, the second stage bootloader is @ABL@ and is open source.
+
+The source code which is used in this release can be found in the "Linaro Qualcomm Landing Team git repository":https://git.linaro.org/landing-teams/working/qualcomm/abl.git:
+
+bc. git: http://git.linaro.org/landing-teams/working/qualcomm/abl.git
+tag: ##ABL_RELEASE##
+
+bc. wget -qO- ##ARM_GCC## | tar -xf -
+export PATH=$(pwd)/../gcc-arm-8.3-2019.03-x86_64-aarch64-linux-gnu/bin/:$PATH
+git clone https://source.codeaurora.org/quic/la/platform/prebuilts/clang/host/linux-x86 -b ##ABL_CLANG_REL## clang
+git clone http://git.linaro.org/landing-teams/working/qualcomm/abl.git -b ##ABL_RELEASE##
+cd abl
+mkdir -p out/edk2
+make all \
+     BOOTLOADER_OUT=out/edk2 \
+     BUILD_SYSTEM_ROOT_IMAGE=0 \
+     VERIFIED_BOOT=0 \
+     VERIFIED_BOOT_2=0 \
+     VERIFIED_BOOT_LE=0 \
+     USER_BUILD_VARIANT=0 \
+     DISABLE_PARALLEL_DOWNLOAD_FLASH=1 \
+     ABL_USE_SDLLVM=false \
+     ABL_SAFESTACK=false \
+     CLANG_BIN=$(pwd)/../clang/clang-4691093/bin/ \
+     CLANG_PREFIX="aarch64-linux-gnu-" \
+     TARGET_ARCHITECTURE=AARCH64 \
+     BOARD_BOOTLOADER_PRODUCT_NAME="SuperEDK2k"
 
 h4. Optimized video pipeline
 
