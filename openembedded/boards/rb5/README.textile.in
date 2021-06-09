@@ -114,7 +114,7 @@ bc. fastboot flash boot <boot image file>
 To flash the root file system image, download the image file with the extension @.img.gz@ and run:
 
 bc. $ gunzip rpb-XXX-image.rootfs.img.gz
-$ fastboot flash userdata rpb-XXX-image.rootfs.img
+$ fastboot flash rootfs rpb-XXX-image.rootfs.img
 
 substituting XXX with the type of the image you have selected.
 
