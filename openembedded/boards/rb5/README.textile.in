@@ -9,6 +9,8 @@ h4. Important note(s) about this release
 
 A firmware/bootloader upgrade is required for this release, install with the fastboot images, "latest bootloader package":http://releases.linaro.org/96boards/rb5/linaro/rescue/##RESCUE_RELEASE##/.
 
+LT9611UXC firmware upgrade is needed to be executed once for the HDMI display to work (see below).
+
 h4. Features
 
 The Linaro OpenEmbedde RPB version ##RELEASE## for the Robotics RB5 platform supports the following features:
@@ -182,6 +184,19 @@ make all \
      CLANG_PREFIX="aarch64-linux-gnu-" \
      TARGET_ARCHITECTURE=AARCH64 \
      BOARD_BOOTLOADER_PRODUCT_NAME="SuperEDK2k"
+
+h4. Updating LT9611UXC firmware
+
+LT9611UXC is a DSI-to-HDMI bridge that sits between QRB5165 and the HDMI connecter on the board. At the factory it is flashed with the firmware that works with the Qualcomm kernel, but does not work with the upstream kernel, used by Linaro release. Thus the LT9611UXC firmware needs to be updated after Linaro image has been flashed for the first time. In order to upgrade the firmware flash and boot the board, connect to it using the serial console and execute the following commands:
+
+bc. cat /sys/bus/i2c/devices/5-002b/lt9611uxc_firmware
+
+If the reported version is greater or equal to 43, you don't have to uprade.
+Otherwise execute:
+
+bc. echo 1 > /sys/bus/i2c/devices/5-002b/lt9611uxc_firmware
+
+The firmware will be updated (this process takes several minutes). After the process completes, reboot the board to get display up and running.
 
 h4. Optimized video pipeline
 
