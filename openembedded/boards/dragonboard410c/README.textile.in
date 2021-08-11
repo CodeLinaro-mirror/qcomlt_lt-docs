@@ -4,6 +4,7 @@ h4. What's new in this release
 
 * Minor system upgrade to ##OS_REL_NICK## ##OS_REL##.
 * Major kernel upgrade to Linux kernel ##KERNEL_VER##.
+* SDK release based on ##OS_REL_NICK## ##OS_REL##.
 
 h4. Important note(s) about this release
 
@@ -192,6 +193,22 @@ h4. FFmpeg support
 As of FFmpeg 3.4, support for v4l2 hardware assisted codecs was added. As a consequence, FFmpeg can now use the Venus codecs, using the v4l2 APIs. The relevant patches have been backported and are included in this release. FFmpeg is included by default in the images. Here is a sample command line that would decode a video file using hardware acceleration on Dragonboard 410c:
 
 bc. ffplay -sync video -autoexit -vcodec h264_v4l2m2m -i <an h264 video clip>
+
+h4. How to install and use the SDK release
+
+Download rpb-x86_64-aarch64-toolchain-3.1+linaro.sh and follow the next steps,
+
+bc. $ chmod +x rpb-x86_64-aarch64-toolchain-3.1+linaro.sh
+bc. $ ./rpb-x86_64-aarch64-toolchain-3.1+linaro.sh
+
+Select the location to install the SDK.
+
+bc. $ cd INSTALLED_LOCATION
+bc. $ source environment-setup-aarch64-linaro-linux
+
+Then you can have access to the cross-compilers and libraries that comes with the SDK.
+
+bc. $ aarch64-linaro-linux-gcc -v
 
 h4. Feedback and Support
 

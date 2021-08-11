@@ -3,6 +3,8 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 h4. What's new in this release
 
 * Major kernel upgrade to Linux kernel ##KERNEL_VER##.
+* MESA upgrade to ##MESA_VERSION##.
+* SDK release based on ##OS_REL_NICK## ##OS_REL##.
 * This release requires updating partition table using the rescue package (see below).
 
 h4. Important note(s) about this release
@@ -52,6 +54,8 @@ For more information about the Robotics RB5 platform, please check the following
 * "https://www.thundercomm.com/app_en/product/1590131656070623":https://www.thundercomm.com/app_en/product/1590131656070623
 
 h4. How to install and use this release
+
+To install this release please follow the instructions from the "RB5 installation guide":https://www.96boards.org/documentation/consumer/dragonboard/qualcomm-robotics-rb5/installation/.
 
 h5. Download and preparation
 
@@ -211,6 +215,22 @@ h4. FFmpeg support
 As of FFmpeg 3.4, support for v4l2 hardware assisted codecs was added. As a consequence, FFmpeg can now use the Venus codecs, using the v4l2 APIs. The relevant patches have been backported and are included in this release. FFmpeg is included by default in the images. Here is a sample command line that would decode a video file using hardware acceleration on Dragonboard 845c:
 
 bc. ffplay -sync video -autoexit -vcodec h264_v4l2m2m -i <an h264 video clip>
+
+h4. How to install and use the SDK release
+
+Download rpb-x86_64-aarch64-toolchain-3.1+linaro.sh and follow the next steps,
+
+bc. $ chmod +x rpb-x86_64-aarch64-toolchain-3.1+linaro.sh
+bc. $ ./rpb-x86_64-aarch64-toolchain-3.1+linaro.sh
+
+Select the location to install the SDK.
+
+bc. $ cd INSTALLED_LOCATION
+bc. $ source environment-setup-aarch64-linaro-linux
+
+Then you can have access to the cross-compilers and libraries that comes with the SDK.
+
+bc. $ aarch64-linaro-linux-gcc -v
 
 h4. Feedback and Support
 
