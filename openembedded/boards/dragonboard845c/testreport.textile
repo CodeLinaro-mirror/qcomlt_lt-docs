@@ -1,0 +1,791 @@
+
+h1{color:blue;}. Test Report for Linaro OpenEmbedded RPB release for Qualcomm(tm) Dragonboard(tm) 845c platform
+
+!{width: 20%; padding: 5px; }https://www.linaro.org/assets/images/Linaro-Logo.svg(Linaro Logo)!
+
+*Date:* August 16, 2021
+
+<hr>
+
+h1. Build information
+
+This test report is generated from the test data available on the following build location:
+
+"https://qa-reports.linaro.org/qcomlt/openembedded-rpb-dunfell/build/411/":https://qa-reports.linaro.org/qcomlt/openembedded-rpb-dunfell/build/411/
+
+h1. Test Summary
+
+
+The following LAVA jobs were executed:
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 20| 60| 20|
+{background:#ddd}. |_. Job ID |_. Job URL |_. Job Status |
+| 2615984 | "https://validation.linaro.org/scheduler/job/2615984":https://validation.linaro.org/scheduler/job/2615984 | Complete |
+| 2615985 | "https://validation.linaro.org/scheduler/job/2615985":https://validation.linaro.org/scheduler/job/2615985 | Complete |
+| 2615983 | "https://validation.linaro.org/scheduler/job/2615983":https://validation.linaro.org/scheduler/job/2615983 | Incomplete |
+| 2616192 | "https://validation.linaro.org/scheduler/job/2616192":https://validation.linaro.org/scheduler/job/2616192 | Complete |
+
+
+
+table{width: 25%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Pass |_. Fail |_. Skip |_. Benchmarks|_. Total |
+| 102 | 8 | 7 | 362 | 479 |
+
+
+h1. Test Results
+
+
+
+h3. 1. install-android-platform-tools-r2905
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 8 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 8 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | install-adb | pass |
+        | install-fastboot | pass |
+        | install-adb | pass |
+        | install-fastboot | pass |
+        | install-adb | pass |
+        | install-fastboot | pass |
+        | install-adb | pass |
+        | install-fastboot | pass |
+
+h3. 2. linux-wlan-smoke
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 4 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 4 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | wlan-up | pass |
+        | wlan-down | pass |
+        | wlan-boot | pass |
+        | ip-link | pass |
+
+h3. 3. linux-hci-smoke
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 6 |
+ | Fail  | 2 |
+ | Skip  | 1 |
+{background:#ddd}.  | Total | 9 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | hciconfig-inq-verify-available-devices | fail |
+        | hciconfig-inq | pass |
+        | hciconfig-lescan-verify-available-devices | skip |
+        | hciconfig-scan-verify-available-devices | fail |
+        | hciconfig-scan | pass |
+        | hciconfig-up | pass |
+        | hciconfig-down | pass |
+        | hciconfig-boot-disabled | pass |
+        | hciconfig | pass |
+
+h3. 4. linux-pm-qa
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 23 |
+ | Fail  | 1 |
+ | Skip  | 2 |
+{background:#ddd}.  | Total | 26 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | cputopology_04 | skip |
+        | cputopology_03 | skip |
+        | cputopology_02 | pass |
+        | cputopology_01 | pass |
+        | cpuhotplug_99 | pass |
+        | cpuhotplug_08 | pass |
+        | cpuhotplug_07 | pass |
+        | cpuhotplug_06 | pass |
+        | cpuhotplug_05 | pass |
+        | cpuhotplug_04 | pass |
+        | cpuhotplug_03 | pass |
+        | cpuhotplug_02 | pass |
+        | cpuhotplug_01 | pass |
+        | cpuhotplug_00 | pass |
+        | cpuidle_03 | pass |
+        | cpuidle_02 | pass |
+        | cpuidle_01 | pass |
+        | cpufreq_09 | pass |
+        | cpufreq_08 | pass |
+        | cpufreq_07 | fail |
+        | cpufreq_06 | pass |
+        | cpufreq_05 | pass |
+        | cpufreq_04 | pass |
+        | cpufreq_03 | pass |
+        | cpufreq_02 | pass |
+        | cpufreq_01 | pass |
+
+h3. 5. linux-smoke
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 10 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 10 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | lsblk | pass |
+        | vmstat | pass |
+        | ip | pass |
+        | uname | pass |
+        | pwd | pass |
+        | lsblk | pass |
+        | vmstat | pass |
+        | ip | pass |
+        | uname | pass |
+        | pwd | pass |
+
+h3. 6. linux-device-tree
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 7 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 7 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | device-tree-compatible | pass |
+        | device-tree-model | pass |
+        | device-tree | pass |
+        | device-tree-Kconfig | pass |
+        | device-tree-compatible | pass |
+        | device-tree-model | pass |
+        | device-tree | pass |
+
+h3. 7. linux-containers
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 3 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 3 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | run-docker-image | pass |
+        | start-docker-service | pass |
+        | install-docker | pass |
+
+h3. 8. linux-usb-smoke
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 8 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 8 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | print-supported-usb-speeds | pass |
+        | print-supported-usb-protocols | pass |
+        | examine-all-usb-devices | pass |
+        | lsusb | pass |
+        | print-supported-usb-speeds | pass |
+        | print-supported-usb-protocols | pass |
+        | examine-all-usb-devices | pass |
+        | lsusb | pass |
+
+h3. 9. linux-pi-stress
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 2 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 2 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | pi-stress | pass |
+        | pi-stress | pass |
+
+h3. 10. linux-toolchain-smoke
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 4 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 4 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | execute_binary | pass |
+        | gcc | pass |
+        | execute_binary | pass |
+        | gcc | pass |
+
+h3. 11. resize-rootfs
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 0 |
+ | Skip  | 4 |
+{background:#ddd}.  | Total | 4 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | resize_rootfs | skip |
+        | resize_rootfs | skip |
+        | resize_rootfs | skip |
+        | resize_rootfs | skip |
+
+h3. 12. linux-log-parser
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 27 |
+ | Fail  | 5 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 32 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | check-kernel-panic-2616192 | pass |
+        | check-kernel-invalid-opcode-2616192 | pass |
+        | check-kernel-bug-2616192 | pass |
+        | check-kernel-warning-2616192 | fail |
+        | check-kernel-fault-2616192 | pass |
+        | check-kernel-oops-2616192 | pass |
+        | check-kernel-trace-2616192 | pass |
+        | check-kernel-exception-2616192 | fail |
+        | check-kernel-panic-2615983 | pass |
+        | check-kernel-invalid-opcode-2615983 | pass |
+        | check-kernel-bug-2615983 | pass |
+        | check-kernel-warning-2615983 | fail |
+        | check-kernel-fault-2615983 | pass |
+        | check-kernel-oops-2615983 | pass |
+        | check-kernel-trace-2615983 | pass |
+        | check-kernel-exception-2615983 | pass |
+        | check-kernel-panic-2615985 | pass |
+        | check-kernel-invalid-opcode-2615985 | pass |
+        | check-kernel-bug-2615985 | pass |
+        | check-kernel-warning-2615985 | fail |
+        | check-kernel-fault-2615985 | pass |
+        | check-kernel-oops-2615985 | pass |
+        | check-kernel-trace-2615985 | pass |
+        | check-kernel-exception-2615985 | pass |
+        | check-kernel-panic-2615984 | pass |
+        | check-kernel-invalid-opcode-2615984 | pass |
+        | check-kernel-bug-2615984 | pass |
+        | check-kernel-warning-2615984 | fail |
+        | check-kernel-fault-2615984 | pass |
+        | check-kernel-oops-2615984 | pass |
+        | check-kernel-trace-2615984 | pass |
+        | check-kernel-exception-2615984 | pass |
+
+
+
+h1. Benchmarks Results
+
+
+
+h3. 1. linux-device-tree
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | MemTotal | 3714640.0 |
+        | MemFree | 3185128.0 |
+        | MemAvailable | 3342748.0 |
+        | Buffers | 13408.0 |
+        | Cached | 297428.0 |
+        | SwapCached | 0.0 |
+        | Inactive | 367652.0 |
+        | Active(anon) | 968.0 |
+        | Inactive(anon) | 121096.0 |
+        | Active(file) | 30396.0 |
+        | Inactive(file) | 246556.0 |
+        | Unevictable | 8216.0 |
+        | Mlocked | 0.0 |
+        | SwapTotal | 0.0 |
+        | SwapFree | 0.0 |
+        | Dirty | 144.0 |
+        | Writeback | 0.0 |
+        | AnonPages | 96636.0 |
+        | Mapped | 80632.0 |
+        | Shmem | 34340.0 |
+        | KReclaimable | 24592.0 |
+        | Slab | 69800.0 |
+        | SReclaimable | 24592.0 |
+        | SUnreclaim | 45208.0 |
+        | KernelStack | 5212.0 |
+        | PageTables | 2084.0 |
+        | NFS_Unstable | 0.0 |
+        | Bounce | 0.0 |
+        | WritebackTmp | 0.0 |
+        | CommitLimit | 1857320.0 |
+        | Committed_AS | 707088.0 |
+        | VmallocTotal | 133143461888.0 |
+        | VmallocUsed | 14556.0 |
+        | VmallocChunk | 0.0 |
+        | Percpu | 4160.0 |
+        | HardwareCorrupted | 0.0 |
+        | AnonHugePages | 22528.0 |
+        | ShmemHugePages | 0.0 |
+        | ShmemPmdMapped | 0.0 |
+        | FileHugePages | 0.0 |
+        | FilePmdMapped | 0.0 |
+        | CmaTotal | 32768.0 |
+        | CmaFree | 31224.0 |
+        | Hugepagesize | 2048.0 |
+        | Hugetlb | 0.0 |
+        | HugePages_Total | 0.0 |
+        | HugePages_Free | 0.0 |
+        | HugePages_Rsvd | 0.0 |
+        | HugePages_Surp | 0.0 |
+
+
+h3. 2. linux-sysbench
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | cpu-total-time | 0.9051 |
+        | cpu-total-number-of-events | 10000.0 |
+        | cpu-total-time-taken-by-event-execution | 3.6143 |
+        | cpu-response-time-min | 0.35 |
+        | cpu-response-time-avg | 0.36 |
+        | cpu-response-time-max | 2.9 |
+        | cpu-response-time-approx | 0.36 |
+        | cpu-events-avg | 2500.0 |
+        | cpu-events-stddev | 15.84 |
+        | cpu-execution-time-avg | 0.9036 |
+        | cpu-execution-time-stddev | 0.0 |
+        | memory-total-time | 63.2108 |
+        | memory-total-number-of-events | 104857600.0 |
+        | memory-total-time-taken-by-event-execution | 118.4904 |
+        | memory-response-time-min | 0.0 |
+        | memory-response-time-avg | 0.0 |
+        | memory-response-time-max | 6.52 |
+        | memory-response-time-approx | 0.0 |
+        | memory-events-avg | 26214400.0 |
+        | memory-events-stddev | 160235.34 |
+        | memory-execution-time-avg | 29.6226 |
+        | memory-execution-time-stddev | 0.13 |
+        | memory-ops | 1658854.69 |
+        | memory-transfer | 1619.98 |
+        | threads-total-time | 1.7659 |
+        | threads-total-number-of-events | 10000.0 |
+        | threads-total-time-taken-by-event-execution | 7.0568 |
+        | threads-response-time-min | 0.58 |
+        | threads-response-time-avg | 0.71 |
+        | threads-response-time-max | 3.52 |
+        | threads-response-time-approx | 0.74 |
+        | threads-events-avg | 2500.0 |
+        | threads-events-stddev | 5.43 |
+        | threads-execution-time-avg | 1.7642 |
+        | threads-execution-time-stddev | 0.0 |
+        | mutex-total-time | 0.0813 |
+        | mutex-total-number-of-events | 4.0 |
+        | mutex-total-time-taken-by-event-execution | 0.263 |
+        | mutex-response-time-min | 43.79 |
+        | mutex-response-time-avg | 65.75 |
+        | mutex-response-time-approx | 79.09 |
+        | mutex-events-avg | 1.0 |
+        | mutex-events-stddev | 0.0 |
+        | mutex-execution-time-avg | 0.0658 |
+        | mutex-execution-time-stddev | 0.01 |
+        | cpu-total-time | 0.8999 |
+        | cpu-total-number-of-events | 10000.0 |
+        | cpu-total-time-taken-by-event-execution | 3.5937 |
+        | cpu-response-time-min | 0.35 |
+        | cpu-response-time-avg | 0.36 |
+        | cpu-response-time-max | 1.2 |
+        | cpu-response-time-approx | 0.36 |
+        | cpu-events-avg | 2500.0 |
+        | cpu-events-stddev | 13.32 |
+        | cpu-execution-time-avg | 0.8984 |
+        | cpu-execution-time-stddev | 0.0 |
+        | memory-total-time | 62.8244 |
+        | memory-total-number-of-events | 104857600.0 |
+        | memory-total-time-taken-by-event-execution | 118.1121 |
+        | memory-response-time-min | 0.0 |
+        | memory-response-time-avg | 0.0 |
+        | memory-response-time-max | 0.99 |
+        | memory-response-time-approx | 0.0 |
+        | memory-events-avg | 26214400.0 |
+        | memory-events-stddev | 202693.43 |
+        | memory-execution-time-avg | 29.528 |
+        | memory-execution-time-stddev | 0.11 |
+        | memory-ops | 1669059.26 |
+        | memory-transfer | 1629.94 |
+        | threads-total-time | 1.7888 |
+        | threads-total-number-of-events | 10000.0 |
+        | threads-total-time-taken-by-event-execution | 7.151 |
+        | threads-response-time-min | 0.58 |
+        | threads-response-time-avg | 0.72 |
+        | threads-response-time-max | 2.01 |
+        | threads-response-time-approx | 0.75 |
+        | threads-events-avg | 2500.0 |
+        | threads-events-stddev | 4.3 |
+        | threads-execution-time-avg | 1.7878 |
+        | threads-execution-time-stddev | 0.0 |
+        | mutex-total-time | 0.0778 |
+        | mutex-total-number-of-events | 4.0 |
+        | mutex-total-time-taken-by-event-execution | 0.2974 |
+        | mutex-response-time-min | 71.65 |
+        | mutex-response-time-avg | 74.34 |
+        | mutex-response-time-max | 77.03 |
+        | mutex-response-time-approx | 77.03 |
+        | mutex-events-avg | 1.0 |
+        | mutex-events-stddev | 0.0 |
+        | mutex-execution-time-avg | 0.0743 |
+        | mutex-execution-time-stddev | 0.0 |
+
+
+h3. 3. meminfo
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | MemTotal | 3714640.0 |
+        | MemFree | 3165472.0 |
+        | MemAvailable | 3325228.0 |
+        | Buffers | 13428.0 |
+        | Cached | 307312.0 |
+        | SwapCached | 0.0 |
+        | Active | 32208.0 |
+        | Inactive | 378632.0 |
+        | Active(anon) | 988.0 |
+        | Inactive(anon) | 131264.0 |
+        | Active(file) | 31220.0 |
+        | Inactive(file) | 247368.0 |
+        | Unevictable | 8216.0 |
+        | Mlocked | 0.0 |
+        | SwapTotal | 0.0 |
+        | SwapFree | 0.0 |
+        | Dirty | 116.0 |
+        | Writeback | 0.0 |
+        | AnonPages | 98432.0 |
+        | Mapped | 79192.0 |
+        | Shmem | 42604.0 |
+        | KReclaimable | 25588.0 |
+        | Slab | 74040.0 |
+        | SReclaimable | 25588.0 |
+        | SUnreclaim | 48452.0 |
+        | KernelStack | 5456.0 |
+        | PageTables | 2436.0 |
+        | NFS_Unstable | 0.0 |
+        | Bounce | 0.0 |
+        | WritebackTmp | 0.0 |
+        | CommitLimit | 1857320.0 |
+        | Committed_AS | 707856.0 |
+        | VmallocTotal | 133143461888.0 |
+        | VmallocUsed | 15748.0 |
+        | VmallocChunk | 0.0 |
+        | Percpu | 4192.0 |
+        | HardwareCorrupted | 0.0 |
+        | AnonHugePages | 24576.0 |
+        | ShmemHugePages | 0.0 |
+        | ShmemPmdMapped | 0.0 |
+        | FileHugePages | 0.0 |
+        | FilePmdMapped | 0.0 |
+        | CmaTotal | 32768.0 |
+        | CmaFree | 31224.0 |
+        | Hugepagesize | 2048.0 |
+        | Hugetlb | 0.0 |
+        | HugePages_Total | 0.0 |
+        | HugePages_Free | 0.0 |
+        | HugePages_Rsvd | 0.0 |
+        | HugePages_Surp | 0.0 |
+
+
+h3. 4. linux-openssl-speed
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | md5-16 | 89094357.0 |
+        | md5-64 | 199911573.0 |
+        | md5-256 | 340302592.0 |
+        | md5-1024 | 412689749.0 |
+        | md5-8192 | 438875477.0 |
+        | md5-16384 | 441002666.0 |
+        | sha1-64 | 492528917.0 |
+        | sha1-256 | 1007341312.0 |
+        | sha1-1024 | 1381698901.0 |
+        | sha1-8192 | 1566736384.0 |
+        | sha1-16384 | 1578035882.0 |
+        | sha256-16 | 155758741.0 |
+        | sha256-64 | 415608128.0 |
+        | sha256-256 | 845385728.0 |
+        | sha256-1024 | 1147895808.0 |
+        | sha256-8192 | 1278812160.0 |
+        | sha256-16384 | 1287891626.0 |
+        | sha512-16 | 26489877.0 |
+        | sha512-64 | 106174592.0 |
+        | sha512-256 | 157387434.0 |
+        | sha512-1024 | 215374848.0 |
+        | sha512-8192 | 242218325.0 |
+        | des-16 | 23434378.0 |
+        | des-64 | 23738645.0 |
+        | des-256 | 23850666.0 |
+        | des-1024 | 23870464.0 |
+        | des-8192 | 23874218.0 |
+        | des-16384 | 23893333.0 |
+        | des-ede3-64 | 23942976.0 |
+        | des-ede3-256 | 23913216.0 |
+        | des-ede3-1024 | 23824042.0 |
+        | des-ede3-8192 | 23770453.0 |
+        | des-ede3-16384 | 23844181.0 |
+        | aes-128-cbc-16 | 156750416.0 |
+        | aes-128-cbc-64 | 168821568.0 |
+        | aes-128-cbc-256 | 172767402.0 |
+        | aes-128-cbc-1024 | 173504170.0 |
+        | aes-128-cbc-8192 | 174047232.0 |
+        | aes-128-cbc-16384 | 173850624.0 |
+        | aes-192-cbc-16 | 136361994.0 |
+        | aes-192-cbc-64 | 145859477.0 |
+        | aes-192-cbc-256 | 147732821.0 |
+        | aes-192-cbc-1024 | 148627456.0 |
+        | aes-192-cbc-8192 | 148930560.0 |
+        | aes-192-cbc-16384 | 149433002.0 |
+        | aes-256-cbc-16 | 118401125.0 |
+        | aes-256-cbc-64 | 125750336.0 |
+        | aes-256-cbc-256 | 127485013.0 |
+        | aes-256-cbc-1024 | 128339968.0 |
+        | aes-256-cbc-8192 | 128543402.0 |
+        | aes-256-cbc-16384 | 128477866.0 |
+        | rsa2048-sign | 304.3 |
+        | dsa2048-sign | 825.6 |
+        | dsa2048-verify | 878.5 |
+        | md5-16 | 89163232.0 |
+        | md5-64 | 199672085.0 |
+        | md5-256 | 339818496.0 |
+        | md5-1024 | 412054186.0 |
+        | md5-8192 | 438083584.0 |
+        | md5-16384 | 440838826.0 |
+        | sha1-16 | 175305045.0 |
+        | sha1-64 | 501052202.0 |
+        | sha1-256 | 1013908394.0 |
+        | sha1-1024 | 1412995754.0 |
+        | sha1-8192 | 1565750613.0 |
+        | sha1-16384 | 1577156608.0 |
+        | sha256-16 | 153639061.0 |
+        | sha256-64 | 414895552.0 |
+        | sha256-256 | 839421525.0 |
+        | sha256-1024 | 1129519104.0 |
+        | sha256-8192 | 1261499733.0 |
+        | sha256-16384 | 1274724352.0 |
+        | sha512-16 | 26566954.0 |
+        | sha512-64 | 106141269.0 |
+        | sha512-256 | 157431637.0 |
+        | sha512-1024 | 215803221.0 |
+        | sha512-8192 | 241967104.0 |
+        | sha512-16384 | 243029333.0 |
+        | des-16 | 23623093.0 |
+        | des-64 | 23816277.0 |
+        | des-256 | 24016810.0 |
+        | des-1024 | 24013482.0 |
+        | des-8192 | 23885141.0 |
+        | des-16384 | 23876949.0 |
+        | des-ede3-16 | 23675472.0 |
+        | des-ede3-64 | 23957568.0 |
+        | des-ede3-256 | 24011690.0 |
+        | des-ede3-1024 | 24037717.0 |
+        | des-ede3-8192 | 24046250.0 |
+        | des-ede3-16384 | 24018944.0 |
+        | aes-128-cbc-16 | 159160810.0 |
+        | aes-128-cbc-64 | 172478741.0 |
+        | aes-128-cbc-256 | 175123200.0 |
+        | aes-128-cbc-1024 | 176492885.0 |
+        | aes-128-cbc-8192 | 176908970.0 |
+        | aes-128-cbc-16384 | 176750592.0 |
+        | aes-192-cbc-16 | 134641104.0 |
+        | aes-192-cbc-64 | 143870101.0 |
+        | aes-192-cbc-256 | 145952768.0 |
+        | aes-192-cbc-1024 | 147273728.0 |
+        | aes-192-cbc-8192 | 147589802.0 |
+        | aes-192-cbc-16384 | 147576149.0 |
+        | aes-256-cbc-16 | 120323541.0 |
+        | aes-256-cbc-64 | 128577493.0 |
+        | aes-256-cbc-256 | 129954474.0 |
+        | aes-256-cbc-1024 | 131180202.0 |
+        | aes-256-cbc-8192 | 131093845.0 |
+        | aes-256-cbc-16384 | 131437909.0 |
+        | rsa2048-sign | 305.0 |
+        | rsa2048-verify | 11252.8 |
+        | dsa2048-sign | 825.3 |
+        | dsa2048-verify | 861.3 |
+
+
+h3. 5. linux-dd-wr-speed
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | dd-write-itr1 | 172.0 |
+        | dd-write-itr2 | 177.0 |
+        | dd-write-itr3 | 180.0 |
+        | dd-write-itr4 | 181.0 |
+        | dd-write-itr5 | 178.0 |
+        | dd-write-mean | 177.6 |
+        | dd-write-min | 172.0 |
+        | dd-write-max | 181.0 |
+        | dd-read-itr1 | 398.0 |
+        | dd-read-itr2 | 437.0 |
+        | dd-read-itr3 | 436.0 |
+        | dd-read-itr4 | 451.0 |
+        | dd-read-itr5 | 392.0 |
+        | dd-read-mean | 422.8 |
+        | dd-read-min | 392.0 |
+        | dd-read-max | 451.0 |
+        | dd-write-itr1 | 182.0 |
+        | dd-write-itr2 | 186.0 |
+        | dd-write-itr3 | 193.0 |
+        | dd-write-itr4 | 192.0 |
+        | dd-write-itr5 | 188.0 |
+        | dd-write-mean | 188.2 |
+        | dd-write-min | 182.0 |
+        | dd-write-max | 193.0 |
+        | dd-read-itr1 | 623.0 |
+        | dd-read-itr2 | 717.0 |
+        | dd-read-itr3 | 788.0 |
+        | dd-read-itr4 | 802.0 |
+        | dd-read-itr5 | 783.0 |
+        | dd-read-mean | 742.6 |
+        | dd-read-min | 623.0 |
+        | dd-read-max | 802.0 |
+
+
+h3. 6. linux-linpack
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | linpack-200 | 1742658.162 |
+        | linpack-200 | 1789209.991 |
+
+
+h3. 7. linux-stream-uniprocessor
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | stream-uniprocessor-Copy | 18746.5 |
+        | stream-uniprocessor-Scale | 16242.0 |
+        | stream-uniprocessor-Add | 7376.2 |
+        | stream-uniprocessor-Triad | 7594.0 |
+        | stream-uniprocessor-Copy | 17636.6 |
+        | stream-uniprocessor-Scale | 16549.3 |
+        | stream-uniprocessor-Add | 15621.0 |
+        | stream-uniprocessor-Triad | 14374.7 |
+
+
+h3. 8. linux-device-read-perf
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | sda-read-perf | 453.683 |
+        | sdb-read-perf | 91.1733 |
+        | sdc-read-perf | 109.63 |
+        | sdd-read-perf | 227.99 |
+        | sde-read-perf | 238.99 |
+        | sdf-read-perf | 248.917 |
+        | sda-read-perf | 857.807 |
+        | sdb-read-perf | 180.463 |
+        | sdc-read-perf | 172.887 |
+        | sdd-read-perf | 336.057 |
+        | sde-read-perf | 440.447 |
+        | sdf-read-perf | 456.3 |
+
+
+h3. 9. linux-hackbench
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | hackbench-mean | 0.678089 |
+        | hackbench-min | 0.535 |
+        | hackbench-max | 0.798 |
+        | hackbench-mean | 0.373536 |
+        | hackbench-min | 0.279 |
+        | hackbench-max | 0.551 |
+
+

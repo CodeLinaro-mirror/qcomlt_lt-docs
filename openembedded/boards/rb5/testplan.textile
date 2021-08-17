@@ -3,7 +3,7 @@ h1{color:blue;}. Test Plan for Linaro OpenEmbedded RPB release for Qualcomm(tm) 
 
 !{width: 20%; padding: 5px; }https://www.linaro.org/assets/images/Linaro-Logo.svg(Linaro Logo)!
 
-*Date:* April 10, 2021
+*Date:* August 16, 2021
 
 h1. Executive Summary
 
@@ -36,7 +36,7 @@ h2. 1. smoke-tests-basic
 
 Run basic smoke tests.
 
-_Test definition:_ "automated/linux/smoke/smoke.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/smoke/smoke.yaml
+_Test definition:_ "automated/linux/smoke/smoke.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/smoke/smoke.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -51,7 +51,7 @@ h2. 2. usb-test-basic
 
 Basic USB test for Linaro Ubuntu images. The test examines all available USB devices and prints supported USB protocols and speed.
 
-_Test definition:_ "automated/linux/usb-smoke/usb-smoke-test.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/usb-smoke/usb-smoke-test.yaml
+_Test definition:_ "automated/linux/usb-smoke/usb-smoke-test.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/usb-smoke/usb-smoke-test.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -65,7 +65,7 @@ h2. 3. toolchain-smoke
 
 Simple test that checks whether gcc compilation works
 
-_Test definition:_ "automated/linux/toolchain-smoke/toolchain-smoke.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/toolchain-smoke/toolchain-smoke.yaml
+_Test definition:_ "automated/linux/toolchain-smoke/toolchain-smoke.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/toolchain-smoke/toolchain-smoke.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -80,7 +80,7 @@ h2. 4. device-tree
 
 Device tree test to check the folder structure. The test verifies that device-tree is available and contains model name of the board.
 
-_Test definition:_ "automated/linux/device-tree/device-tree.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/device-tree/device-tree.yaml
+_Test definition:_ "automated/linux/device-tree/device-tree.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/device-tree/device-tree.yaml
 _Test scope:_ functional
     
 
@@ -90,7 +90,7 @@ h2. 5. meminfo
 
 Collect the information in /proc/meminfo after boot.
 
-_Test definition:_ "automated/linux/meminfo/meminfo.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/meminfo/meminfo.yaml
+_Test definition:_ "automated/linux/meminfo/meminfo.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/meminfo/meminfo.yaml
 _Test scope:_ functional
     
 
@@ -100,7 +100,7 @@ h2. 6. dd-speed-test
 
 dd write/read speed test.
 
-_Test definition:_ "automated/linux/dd-wr-speed/dd-wr-speed.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/dd-wr-speed/dd-wr-speed.yaml
+_Test definition:_ "automated/linux/dd-wr-speed/dd-wr-speed.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/dd-wr-speed/dd-wr-speed.yaml
 _Test scope:_ performance
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -117,7 +117,7 @@ h2. 7. sysbench
 
 SysBench is a modular, cross-platform and multi-threaded benchmark tool for evaluating OS parameters that are important for a system running a database under intensive load. Current features allow to test fileio, cpu, memory, threads, mutex and oltp.
 
-_Test definition:_ "automated/linux/sysbench/sysbench.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/sysbench/sysbench.yaml
+_Test definition:_ "automated/linux/sysbench/sysbench.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/sysbench/sysbench.yaml
 _Test scope:_ performance
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -133,7 +133,7 @@ h2. 8. device-read-perf
 
 Use 'hdparm -t' to perform timings of block device reads for benchmark and comparison purposes.
 
-_Test definition:_ "automated/linux/device-read-perf/device-read-perf.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/device-read-perf/device-read-perf.yaml
+_Test definition:_ "automated/linux/device-read-perf/device-read-perf.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/device-read-perf/device-read-perf.yaml
 _Test scope:_ performance
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -148,7 +148,7 @@ h2. 9. hackbench
 
 Hackbench is both a benchmark and a stress test for the Linux kernel scheduler. It's main job is to create a specified number of pairs of schedulable entities (either threads or traditional processes) which communicate via either sockets or pipes and time how long it takes for each pair to send data back and forth.
 
-_Test definition:_ "automated/linux/hackbench/hackbench.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/hackbench/hackbench.yaml
+_Test definition:_ "automated/linux/hackbench/hackbench.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/hackbench/hackbench.yaml
 _Test scope:_ performance
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -169,7 +169,7 @@ h2. 10. linpack
 
 Linpack benchmark calculates fLoating point operations per second(FLOPS).
 
-_Test definition:_ "automated/linux/linpack/linpack.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/linpack/linpack.yaml
+_Test definition:_ "automated/linux/linpack/linpack.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/linpack/linpack.yaml
 _Test scope:_ performance
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -183,7 +183,7 @@ h2. 11. openssl-speed
 
 Use openssl speed command to test the performance of cryptographic algorithms
 
-_Test definition:_ "automated/linux/openssl/openssl-speed.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/openssl/openssl-speed.yaml
+_Test definition:_ "automated/linux/openssl/openssl-speed.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/openssl/openssl-speed.yaml
 _Test scope:_ performance
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -197,7 +197,7 @@ h2. 12. stream-uniprocessor
 
 STREAM benchmark is a simple synthetic benchmark program that measures sustainable memory bandwidth (in MB/s). This test case run STREAM on a single processor.
 
-_Test definition:_ "automated/linux/stream/stream-uniprocessor.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/stream/stream-uniprocessor.yaml
+_Test definition:_ "automated/linux/stream/stream-uniprocessor.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/stream/stream-uniprocessor.yaml
 _Test scope:_ performance
     
 
@@ -207,7 +207,7 @@ h2. 13. pi-stress
 
 pi_stress checks Priority Inheritence Mutexes and their ability to avoid Priority Inversion from occuring by running groups of threads that cause Priority Inversions.
 
-_Test definition:_ "automated/linux/pi-stress/pi-stress.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/pi-stress/pi-stress.yaml
+_Test definition:_ "automated/linux/pi-stress/pi-stress.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/pi-stress/pi-stress.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -224,7 +224,7 @@ h2. 14. pm-qa
 
 Test power management (PM-QA). Currently, the test runs cpufreq, cpuidle, cpuhotplug, thermal and cputopology by default and individual test can be run by setting TESTS parameter in test job definition too. Test case documentation available in wiki: https://wiki.linaro.org/WorkingGroups/PowerManagement/Resources/TestSuite/PmQaSpecification
 
-_Test definition:_ "automated/linux/pm-qa/pm-qa.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/pm-qa/pm-qa.yaml
+_Test definition:_ "automated/linux/pm-qa/pm-qa.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/pm-qa/pm-qa.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -240,7 +240,7 @@ h2. 15. docker
 
 Docker smoke test. When docker not pre-installed, docker-ce will be installed from upstream on supported distributions.
 
-_Test definition:_ "automated/linux/docker/docker.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/docker/docker.yaml
+_Test definition:_ "automated/linux/docker/docker.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/docker/docker.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -254,7 +254,7 @@ h2. 16. wlan-smoke
 
 Basic WLAN smoke tests
 
-_Test definition:_ "automated/linux/wlan-smoke/wlan-smoke.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/wlan-smoke/wlan-smoke.yaml
+_Test definition:_ "automated/linux/wlan-smoke/wlan-smoke.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/wlan-smoke/wlan-smoke.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -265,26 +265,48 @@ table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left
 
 
 
-h2. 17. hci-smoke
+h2. 17. wlan-download
 
-Basic HCI smoke tests
+Basic WLAN download test, requires ip, iw, wpa_supplicant and dhclient
 
-_Test definition:_ "automated/linux/hci-smoke/hci-smoke.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/hci-smoke/hci-smoke.yaml
+_Test definition:_ "automated/linux/wlan-download/wlan-download.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/wlan-download/wlan-download.yaml
+_Test scope:_ functional
+    
+table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Parameter |_. Value |
+| DEVICE | wlan0 |
+| ETHERNET_DEVICE | eth0 |
+| SSID_NAME | LAVATESTX |
+| SSID_PASSWORD | NepjqGbq |
+| FILE_URL | http://testdata.validation.linaro.org/stress/stress-network.img |
+| FILE_CHECKSUM | e5c834fbdaa6bfd8eac5eb9404eefdd4 |
+| TIME_DELAY | 0s |
+| NAMESERVER |  |
+    
+
+
+
+h2. 18. hci-smoke
+
+Basic HCI smoke tests The test will run the following commands: - hciconfig up/down - hcitool scan - hcitool lescan (when le mode is enabled) - hcitool inq When testing LE mode some helper BT device must be in DUT's proximity.
+
+_Test definition:_ "automated/linux/hci-smoke/hci-smoke.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/hci-smoke/hci-smoke.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
 {background:#ddd}. |_. Parameter |_. Value |
 | BOOT | auto |
 | DEVICE | hci0 |
+| MODE | scan |
     
 
 
 
-h2. 18. bootrr
+h2. 19. bootrr
 
 Run bootrr https://github.com/andersson/bootrr
 
-_Test definition:_ "automated/linux/bootrr/bootrr.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/bootrr/bootrr.yaml
+_Test definition:_ "automated/linux/bootrr/bootrr.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/bootrr/bootrr.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -295,11 +317,11 @@ table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left
 
 
 
-h2. 19. glmark2
+h2. 20. glmark2
 
 Glmark2 test for Linux is an OpenGL 2.0 and ES 2.0 benchmark. The Glmark2 test suite is used to measure different aspects of OpenGL (ES) 2.0 performance like video, graphics and display.
 
-_Test definition:_ "automated/linux/glmark2/glmark2.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/glmark2/glmark2.yaml
+_Test definition:_ "automated/linux/glmark2/glmark2.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/glmark2/glmark2.yaml
 _Test scope:_ performance
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -310,11 +332,11 @@ table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left
 
 
 
-h2. 20. piglit
+h2. 21. piglit
 
 Piglit is an open-source test suite for OpenGL implementations. For more information: https://piglit.freedesktop.org/
 
-_Test definition:_ "automated/linux/piglit/piglit.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/piglit/piglit.yaml
+_Test definition:_ "automated/linux/piglit/piglit.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/piglit/piglit.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -331,11 +353,11 @@ table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left
 
 
 
-h2. 21. gst-validate
+h2. 22. gst-validate
 
 A suite of tools to run integration tests for Gstreamer, For more information: https://gstreamer.freedesktop.org/data/doc/gstreamer/head/gst-validate/html/
 
-_Test definition:_ "automated/linux/gst-validate/gst-validate.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/gst-validate/gst-validate.yaml
+_Test definition:_ "automated/linux/gst-validate/gst-validate.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/gst-validate/gst-validate.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -350,11 +372,11 @@ table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left
 
 
 
-h2. 22. ptest
+h2. 23. ptest
 
 OpenEmbedded Package tests support (ptest) The pacakge tests from OpenEmbedded enables the support to run package unittests into the target device. For more information: https://wiki.yoctoproject.org/wiki/Ptest
 
-_Test definition:_ "automated/linux/ptest/ptest.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/ptest/ptest.yaml
+_Test definition:_ "automated/linux/ptest/ptest.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/ptest/ptest.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -365,11 +387,11 @@ table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left
 
 
 
-h2. 23. 24h-stress-test-ng
+h2. 24. 24h-stress-test-ng
 
 Run stress_ng, stress_oom and stress_network tests
 
-_Test definition:_ "automated/linux/24h-stress-test/24h-stress-test.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/24h-stress-test/24h-stress-test.yaml
+_Test definition:_ "automated/linux/24h-stress-test/24h-stress-test.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/24h-stress-test/24h-stress-test.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -383,11 +405,11 @@ table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left
 
 
 
-h2. 24. 24h-stress-test-oom
+h2. 25. 24h-stress-test-oom
 
 Run stress_ng, stress_oom and stress_network tests
 
-_Test definition:_ "automated/linux/24h-stress-test/24h-stress-test.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/24h-stress-test/24h-stress-test.yaml
+_Test definition:_ "automated/linux/24h-stress-test/24h-stress-test.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/24h-stress-test/24h-stress-test.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -401,11 +423,11 @@ table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left
 
 
 
-h2. 25. 24h-stress-test-network
+h2. 26. 24h-stress-test-network
 
 Run stress_ng, stress_oom and stress_network tests
 
-_Test definition:_ "automated/linux/24h-stress-test/24h-stress-test.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/24h-stress-test/24h-stress-test.yaml
+_Test definition:_ "automated/linux/24h-stress-test/24h-stress-test.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/24h-stress-test/24h-stress-test.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -419,11 +441,11 @@ table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left
 
 
 
-h2. 26. v4l2-compliance-encoder
+h2. 27. v4l2-compliance-encoder
 
 v4l2 Compliance test suite
 
-_Test definition:_ "automated/linux/v4l2/v4l2-compliance.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/v4l2/v4l2-compliance.yaml
+_Test definition:_ "automated/linux/v4l2/v4l2-compliance.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/v4l2/v4l2-compliance.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -434,11 +456,11 @@ table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left
 
 
 
-h2. 27. v4l2-compliance-decoder
+h2. 28. v4l2-compliance-decoder
 
 v4l2 Compliance test suite
 
-_Test definition:_ "automated/linux/v4l2/v4l2-compliance.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/v4l2/v4l2-compliance.yaml
+_Test definition:_ "automated/linux/v4l2/v4l2-compliance.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/v4l2/v4l2-compliance.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -449,11 +471,11 @@ table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left
 
 
 
-h2. 28. deqp-runner
+h2. 29. deqp-runner
 
 The drawElements Quality Program (deqp) Testing allows to test OpenGL API's, uses OpenGL ES CTS from https://github.com/KhronosGroup/VK-GL-CTS.
 
-_Test definition:_ "automated/linux/deqp-runner/deqp-runner.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/automated/linux/deqp-runner/deqp-runner.yaml
+_Test definition:_ "automated/linux/deqp-runner/deqp-runner.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/deqp-runner/deqp-runner.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -483,7 +505,7 @@ h2. 1. serial-console
 
 Test if the serial connection to the board works
 
-_Test definition:_ "manual/generic/serial-console.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/manual/generic/serial-console.yaml
+_Test definition:_ "manual/generic/serial-console.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/manual/generic/serial-console.yaml
 _Test scope:_ functional
 
 
@@ -491,7 +513,7 @@ h2. 2. primary-video-out-hdmi
 
 Test if HDMI video output works well
 
-_Test definition:_ "manual/generic/primary-video-out-hdmi.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/manual/generic/primary-video-out-hdmi.yaml
+_Test definition:_ "manual/generic/primary-video-out-hdmi.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/manual/generic/primary-video-out-hdmi.yaml
 _Test scope:_ functional
 
 
@@ -499,7 +521,7 @@ h2. 3. hdmi-input-switching
 
 Test input switching from Monitor.
 
-_Test definition:_ "manual/generic/hdmi-input-switch.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/manual/generic/hdmi-input-switch.yaml
+_Test definition:_ "manual/generic/hdmi-input-switch.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/manual/generic/hdmi-input-switch.yaml
 _Test scope:_ functional
 
 
@@ -507,7 +529,7 @@ h2. 4. hdmi-resolution-switching-cmd
 
 Check if switching HDMI resolution on monitor works from Terminal.
 
-_Test definition:_ "manual/generic/linux/hdmi-resolution-switching-cmd.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/manual/generic/linux/hdmi-resolution-switching-cmd.yaml
+_Test definition:_ "manual/generic/linux/hdmi-resolution-switching-cmd.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/manual/generic/linux/hdmi-resolution-switching-cmd.yaml
 _Test scope:_ functional
 
 
@@ -515,7 +537,7 @@ h2. 5. hdmi-resolution-switching
 
 Check if switching HDMI resolution on monitor works.
 
-_Test definition:_ "manual/generic/linux/hdmi-resolution-switching.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/manual/generic/linux/hdmi-resolution-switching.yaml
+_Test definition:_ "manual/generic/linux/hdmi-resolution-switching.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/manual/generic/linux/hdmi-resolution-switching.yaml
 _Test scope:_ functional
 
 
@@ -523,7 +545,7 @@ h2. 6. usb-keyboard
 
 Basic test for USB keyboard functionality
 
-_Test definition:_ "manual/generic/linux/usb-keyboard.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/manual/generic/linux/usb-keyboard.yaml
+_Test definition:_ "manual/generic/linux/usb-keyboard.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/manual/generic/linux/usb-keyboard.yaml
 _Test scope:_ functional
 
 
@@ -531,7 +553,7 @@ h2. 7. usb-storage
 
 Basic test for USB keyboard functionality
 
-_Test definition:_ "manual/generic/linux/usb-storage.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/manual/generic/linux/usb-storage.yaml
+_Test definition:_ "manual/generic/linux/usb-storage.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/manual/generic/linux/usb-storage.yaml
 _Test scope:_ functional
 
 
@@ -539,7 +561,7 @@ h2. 8. usb-camera
 
 Test if USB camera works on Linux
 
-_Test definition:_ "manual/generic/linux/usb-camera.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/manual/generic/linux/usb-camera.yaml
+_Test definition:_ "manual/generic/linux/usb-camera.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/manual/generic/linux/usb-camera.yaml
 _Test scope:_ functional
 
 
@@ -547,7 +569,7 @@ h2. 9. linux-wifi-ui
 
 Test if WiFi works well from UI
 
-_Test definition:_ "manual/generic/linux/wifi.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/manual/generic/linux/wifi.yaml
+_Test definition:_ "manual/generic/linux/wifi.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/manual/generic/linux/wifi.yaml
 _Test scope:_ functional
 
 
@@ -555,7 +577,7 @@ h2. 10. linux-bluetooth-scan
 
 Test if Bluetooth scan, pairing and file transfer works.
 
-_Test definition:_ "manual/generic/linux/bluetooth-scan.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/manual/generic/linux/bluetooth-scan.yaml
+_Test definition:_ "manual/generic/linux/bluetooth-scan.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/manual/generic/linux/bluetooth-scan.yaml
 _Test scope:_ functional
 
 
@@ -563,7 +585,7 @@ h2. 11. linux-bluetooth-scan
 
 Test if Bluetooth scan, pairing and file transfer works.
 
-_Test definition:_ "manual/generic/linux/bluetooth-pair.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/manual/generic/linux/bluetooth-pair.yaml
+_Test definition:_ "manual/generic/linux/bluetooth-pair.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/manual/generic/linux/bluetooth-pair.yaml
 _Test scope:_ functional
 
 
@@ -571,7 +593,7 @@ h2. 12. linux-bluetooth-audio
 
 Test if Bluetooth audio works well
 
-_Test definition:_ "manual/generic/linux/bluetooth-audio.yaml":https://github.com/Linaro/test-definitions/tree/38e51129a1d35a7bccfa2a966ca22e57581b11b0/manual/generic/linux/bluetooth-audio.yaml
+_Test definition:_ "manual/generic/linux/bluetooth-audio.yaml":https://github.com/Linaro/test-definitions/tree/66202972f3dde68614689e43bd7a094e8e314176/manual/generic/linux/bluetooth-audio.yaml
 _Test scope:_ functional
 
 <hr>
