@@ -9,7 +9,9 @@ h4. What's new in this release
 
 h4. Important note(s) about this release
 
-Firmware files are provided by this release. Lontium LT9611UXC HDMI bridge firmware will be attempted to be automatically upgraded during the first boot.
+A firmware/bootloader upgrade is required for this release, install with the fastboot images, "latest bootloader package":http://releases.linaro.org/96boards/rb5/linaro/rescue/##RESCUE_RELEASE##/.
+
+LT9611UXC firmware upgrade is needed to be executed once for the HDMI display to work (see below).
 
 h4. Known issues
 
