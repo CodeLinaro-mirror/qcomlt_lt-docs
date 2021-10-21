@@ -1,24 +1,36 @@
-The Linaro Qualcomm Landing Team is pleased to announce the new release of the _Linaro OpenEmbedded RPB release for Qualcomm(tm) SA8155p-ADP IoT platform_. The Linaro OpenEmbedded RPB release ##RELEASE## is based on OpenEmbedded and provides developers with a reference set of images including a simple initramfs (cpio) based rootfs.
+The Linaro Qualcomm Landing Team is pleased to announce the new release of the _Linaro OpenEmbedded RPB release for Qualcomm(tm) SA8155p-ADP IoT platform_. The Linaro OpenEmbedded RPB release ##RELEASE## is based on OpenEmbedded and provides developers with a reference set of images including a console only image configuration.
 
 h4. What's new in this release
 
-* First release for SA8155p-ADP board.
+* Second release for SA8155p-ADP board (includes major kernel upgrade).
 * Support for Linux kernel ##KERNEL_VER##.
 * SDK release based on ##OS_REL_NICK## ##OS_REL##.
-* This release provides a simple initramfs (cpio) based rootfs.
+* This release provides a rpb console image based rootfs.
 
 h4. Important note(s) about this release
 
-It is expected that the firmware/bootloader files received from Lantronix are used on the board directly.
+It is expected that the firmware/bootloader files received from Lantronix / Intrinsyc are used on the board directly.
 
-h4. Features
+h4. New Features in this release
 
-The Linaro OpenEmbedded RPB version ##RELEASE## for the SA8155p-ADP IoT platform supports the following features:
+The Linaro OpenEmbedded RPB version ##RELEASE## for the SA8155p-ADP IoT platform supports the following new features:
+
+* low speed IO (UART, SPI, I2C, GPIO)
+* Socinfo
+* Crypto (QCE), dm-crypt/QCE, PRNG
+
+h4. Features supported in this release
+
+With this release, the Linaro OpenEmbedded RPB version ##RELEASE## supports the following features
+on the SA8155p-ADP IoT platform :
 
 * It is based on the OpenEmbedded / Yocto Project release ##OS_REL## (aka ##OS_REL_NICK##).
 * It is based on Linux kernel ##KERNEL_VER##.
 * The following reference image(s) are released:
-** @boot@ image that includes prebuilt kernel and initramfs
+** @boot-initramfs-kerneltest-full-image@ image that includes prebuilt kernel and initramfs
+** @boot@ image that includes prebuilt kernel and initrd
+** @rpb-console-image@ image that includes core packages as well as typical development packages (headless)
+
 * All images are configured with a password less root account.
 * The following features are supported on the SA8155p-ADP platform:
 ** Boot to console:
@@ -29,6 +41,9 @@ The Linaro OpenEmbedded RPB version ##RELEASE## for the SA8155p-ADP IoT platform
 *** USB 3.0 Host - (Mouse, Keyboard, Storage, Ethernet)
 *** UFS ICE
 *** SMEM SCM
+** low speed IO (UART, SPI, I2C, GPIO)
+** Socinfo
+** Crypto (QCE), dm-crypt/QCE, PRNG
 
 h4. Information about the SA8155p-ADP IoT platform
 
@@ -38,10 +53,21 @@ For more information about the SA8155p-ADP IoT platform, please check the follow
 h5. Download and preparation
 
 Before starting, download necessary file(s). This should include:
-* boot image: boot-initramfs-kerneltest-full-image-sa8155p-adp--5.14-r0-sa8155p-adp.img
+
+h5. Simple initramfs based images:
+
+* boot image: boot-initramfs-kerneltest-full-image-sa8155p-adp--5.15-r0-sa8155p-adp.img
 (with the rootfs image 'initramfs-test-full.rootfs.cpio.gz' appended to the kernel image).
 
+h5. RPB console initrd based images:
+
+* boot image: boot-sa8155p-adp.img
+* One of rootfs images:
+** rpb-console-image-sa8155p-adp.rootfs.ext4.gz
+** rpb-console-image-test-sa8155p-adp.rootfs.ext4.gz
+
 Non-HLOS images / meta for the SA8155p-ADP IoT platform shipped by Lantronix / Intrinsyc are available here:
+
 * "https://www.lantronix.com/products/sa8155p-automotive-development-platform":https://www.lantronix.com/products/sa8155p-automotive-development-platform
 * "https://tech.intrinsyc.com/projects/8155-adp/files":https://tech.intrinsyc.com/projects/8155-adp/files
 
@@ -80,7 +106,7 @@ Board should boot into fastboot mode.
 
 Check to make sure device is connected and in fastboot mode
 
-bc. $ sudo fastboot devices
+bc. $ fastboot devices
 
 Typically it will show as below
 
@@ -95,27 +121,55 @@ For more information about Linaro OpenEmbedded RPB, please check this "document"
 h4. Flashing the prebuilt images
 
 The default partition scheme, provided by the board manufacturer, has the following partition(s):
+
+h5. Simple initramfs based images:
+
 * @boot@ for the boot image (which includes the kernel Image + initramfs.cpio.gz)
+
+h5. RPB console initrd based images:
+
+* @boot@ for the boot image (which includes the kernel Image)
+* @rootfs@ for the main root file system image
 
 To erase the default/AOSP images on the board, from the host PC, run the following commands.
 Note that these are *mandatory* steps for running the Linaro SA8155p-ADP OpenEmbedded RPB releases:
 
-bc. sudo fastboot erase boot_a
-
-bc. sudo fastboot erase dtbo_a
+bc. $ fastboot erase boot_a
+$ fastboot erase dtbo_a
 
 To flash the boot image, from the host PC, run the following command:
 
-bc. sudo fastboot flash boot <boot image file>
+bc. $ fastboot flash boot <boot image file>
+
+To flash the root file system image, download the image file with the extension @.img.gz@ and run:
+
+bc. $ gunzip rpb-console-image.rootfs.img.gz
+$ fastboot flash rootfs rpb-console-image.rootfs.img
+
+h5. Running the @rpb-console-image@
+
+If you have flashed the console image, when booting the board you will end up in a login prompt on the serial console.
 
 h4. Building from sources
+
+To checkout the ##RELEASE## XML file corresponding to the release use the following 'repo init' command:
+
+bc. $ repo init -u https://github.com/96boards/oe-rpb-manifest.git -b qcom/release -m sa8155p-adp/##RELEASE##.xml
+$ repo sync
 
 The boot image and the root file system are completely built from sources, using OpenEmbedded build system. It is recommended to setup the build environment using the "following instructions":https://github.com/96boards/oe-rpb-manifest/blob/qcom/##OS_REL_NICK##/README.md. For Qualcomm SA8155p-ADP IoT platform, @sa8155p-adp@ is to be used as @MACHINE@. For example you can use following commands:
 
 bc. $ MACHINE=sa8155p-adp DISTRO=rpb . setup-environment
-$ bitbake virtual/kernel
 
-For more information about OpenEmbedded and the Yocto project please refer to the "Yocto Project Documentation":http://docs.yoctoproject.org/##OS_REL##/.
+h5. Simple initramfs based images:
+
+bc. $ bitbake initramfs-kerneltest-full-image
+
+h5. RPB console initrd based images:
+
+bc. $ bitbake rpb-console-image
+
+For more information about OpenEmbedded and the Yocto project please refer to the "Yocto Project Documentation":http://docs.yoctoproject.org/
 
 h4. How to get and customize the kernel source code
 
@@ -123,42 +177,55 @@ To rebuild the kernel you can use the OpenEmbedded workflow and update the kerne
 
 bc. $ bitbake virtual/kernel
 
-Assuming the build went fine, the new boot image will be located in the build folder, as @tmp-rpb-glibc/deploy/images/sa8155p-adp/boot-initramfs-kerneltest-full-image-sa8155p-adp.img@. You can run the following @fastboot@ command to boot it on the board:
+Assuming the build went fine, the new boot image will be located in the build folder, as:
 
-bc. $ sudo fastboot boot boot-initramfs-kerneltest-full-image-sa8155p-adp--5.14-r0-sa8155p-adp.img
+h5. Simple initramfs based images:
+@tmp-rpb-glibc/deploy/images/sa8155p-adp/boot-initramfs-kerneltest-full-image-sa8155p-adp.img@. You can run the following @fastboot@ command to boot it on the board:
+
+bc. $ fastboot boot boot-initramfs-kerneltest-full-image-sa8155p-adp--5.15-r0-sa8155p-adp.img
 
 If you want to permanently use a custom kernel image, you can update the boot image and reflash it into the @boot@ partition:
 
-bc. $ sudo fastboot flash boot boot-initramfs-kerneltest-full-image-sa8155p-adp--5.14-r0-sa8155p-adp.img
-
-Note that the @boot@ img should not be more than 60M in size to ensure it can be successfully flashed onto the boot partition.
+bc. $ fastboot flash boot boot-initramfs-kerneltest-full-image-sa8155p-adp--5.15-r0-sa8155p-adp.img
 
 Along with the @sa8155p-adp/boot-initramfs-kerneltest-full-image-sa8155p-adp.img@, the build should result in the following files as well, which can be used for generating the final combined boot image as output:
 
-* Image.gz--5.14-r0-sa8155p-adp.bin (kernel)
-* sa8155p-adp--5.14-r0-sa8155p-adp.dtb (device tree)
+* Image.gz--5.15-r0-sa8155p-adp.bin (kernel)
+* sa8155p-adp--5.15-r0-sa8155p-adp.dtb (device tree)
 * initramfs-kerneltest-full-image-sa8155p-adp.rootfs.cpio.gz (initramfs.cpio.gz with kernel modules)
 
-bc. $ cat Image.gz--5.14-r0-sa8155p-adp.bin sa8155p-adp--5.14-r0-sa8155p-adp.dtb > Image.gz+dtb
+bc. $ cat Image.gz--5.15-r0-sa8155p-adp.bin sa8155p-adp--5.15-r0-sa8155p-adp.dtb > Image.gz+dtb
 (where Image.gz+dtb is the resulting kernel+dtb file)
 
 bc. $ mkbootimg --kernel $kernel+dtb --ramdisk $initramfs --output $output --pagesize 4096 --base 0x80000000 --cmdline "root=/dev/sda6 rw rootwait console=ttyMSM0,115200n8"
 (where $output is the resulting output boot.img file)
 
+h5. RPB console initrd based images:
+
+@tmp-rpb-glibc/deploy/images/sa8155p-adp/boot-sa8155p-adp.img@. You can run the following @fastboot@ command to boot it on the board:
+
+bc. $ fastboot boot boot-sa8155p-adp.img
+
+If you want to permanently use a custom kernel image, you can update the boot image and reflash it into the @boot@ partition:
+
+bc. $ fastboot flash boot boot-sa8155p-adp.img
+
+Note that the @boot@ img should not be more than *60M* in size to ensure it can be successfully flashed onto the boot partition.
+
 Other files generated from the build which can be of interest are listed below:
-* modules--5.14-r0-sa8155p-adp.tgz (kernel modules)
+* modules--5.15-r0-sa8155p-adp.tgz (kernel modules)
 
 h4. How to install and use the SDK release
 
 Download rpb-x86_64-aarch64-toolchain-3.1+linaro.sh and follow the next steps,
 
 bc. $ chmod +x rpb-x86_64-aarch64-toolchain-3.1+linaro.sh
-bc. $ ./rpb-x86_64-aarch64-toolchain-3.1+linaro.sh
+$ ./rpb-x86_64-aarch64-toolchain-3.1+linaro.sh
 
 Select the location to install the SDK.
 
 bc. $ cd INSTALLED_LOCATION
-bc. $ source environment-setup-aarch64-linaro-linux
+$ source environment-setup-aarch64-linaro-linux
 
 Then you can have access to the cross-compilers and libraries that comes with the SDK.
 
