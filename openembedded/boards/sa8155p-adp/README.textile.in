@@ -144,11 +144,12 @@ bc. $ fastboot flash boot <boot image file>
 To flash the root file system image, download the image file with the extension @.img.gz@ and run:
 
 bc. $ gunzip rpb-console-image.rootfs.img.gz
-$ fastboot flash rootfs rpb-console-image.rootfs.img
+$ fastboot erase system_a
+$ fastboot flash system_a rpb-console-image.rootfs.img
 
 h5. Running the @rpb-console-image@
 
-If you have flashed the console image, when booting the board you will end up in a login prompt on the serial console.
+If you have flashed the console image, when booting the board you will end up in a login prompt on the serial console (login username is *root*).
 
 h4. Building from sources
 
