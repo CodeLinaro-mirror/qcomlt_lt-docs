@@ -27,7 +27,6 @@ on the SA8155p-ADP IoT platform :
 * It is based on the OpenEmbedded / Yocto Project release ##OS_REL## (aka ##OS_REL_NICK##).
 * It is based on Linux kernel ##KERNEL_VER##.
 * The following reference image(s) are released:
-** @boot-initramfs-kerneltest-full-image@ image that includes prebuilt kernel and initramfs
 ** @boot@ image that includes prebuilt kernel and initrd
 ** @rpb-console-image@ image that includes core packages as well as typical development packages (headless)
 
@@ -53,11 +52,6 @@ For more information about the SA8155p-ADP IoT platform, please check the follow
 h5. Download and preparation
 
 Before starting, download necessary file(s). This should include:
-
-h5. Simple initramfs based images:
-
-* boot image: boot-initramfs-kerneltest-full-image-sa8155p-adp--5.15-r0-sa8155p-adp.img
-(with the rootfs image 'initramfs-test-full.rootfs.cpio.gz' appended to the kernel image).
 
 h5. RPB console initrd based images:
 
@@ -122,14 +116,10 @@ h4. Flashing the prebuilt images
 
 The default partition scheme, provided by the board manufacturer, has the following partition(s):
 
-h5. Simple initramfs based images:
-
-* @boot@ for the boot image (which includes the kernel Image + initramfs.cpio.gz)
-
 h5. RPB console initrd based images:
 
 * @boot@ for the boot image (which includes the kernel Image)
-* @rootfs@ for the main root file system image
+* @userdata@ for the main root file system image
 
 To erase the default/AOSP images on the board, from the host PC, run the following commands.
 Note that these are *mandatory* steps for running the Linaro SA8155p-ADP OpenEmbedded RPB releases:
@@ -144,8 +134,8 @@ bc. $ fastboot flash boot <boot image file>
 To flash the root file system image, download the image file with the extension @.img.gz@ and run:
 
 bc. $ gunzip rpb-console-image.rootfs.img.gz
-$ fastboot erase system_a
-$ fastboot flash system_a rpb-console-image.rootfs.img
+$ fastboot erase userdata
+$ fastboot flash userdata rpb-console-image.rootfs.img
 
 h5. Running the @rpb-console-image@
 
@@ -162,10 +152,6 @@ The boot image and the root file system are completely built from sources, using
 
 bc. $ MACHINE=sa8155p-adp DISTRO=rpb . setup-environment
 
-h5. Simple initramfs based images:
-
-bc. $ bitbake initramfs-kerneltest-full-image
-
 h5. RPB console initrd based images:
 
 bc. $ bitbake rpb-console-image
@@ -180,27 +166,6 @@ bc. $ bitbake virtual/kernel
 
 Assuming the build went fine, the new boot image will be located in the build folder, as:
 
-h5. Simple initramfs based images:
-@tmp-rpb-glibc/deploy/images/sa8155p-adp/boot-initramfs-kerneltest-full-image-sa8155p-adp.img@. You can run the following @fastboot@ command to boot it on the board:
-
-bc. $ fastboot boot boot-initramfs-kerneltest-full-image-sa8155p-adp--5.15-r0-sa8155p-adp.img
-
-If you want to permanently use a custom kernel image, you can update the boot image and reflash it into the @boot@ partition:
-
-bc. $ fastboot flash boot boot-initramfs-kerneltest-full-image-sa8155p-adp--5.15-r0-sa8155p-adp.img
-
-Along with the @sa8155p-adp/boot-initramfs-kerneltest-full-image-sa8155p-adp.img@, the build should result in the following files as well, which can be used for generating the final combined boot image as output:
-
-* Image.gz--5.15-r0-sa8155p-adp.bin (kernel)
-* sa8155p-adp--5.15-r0-sa8155p-adp.dtb (device tree)
-* initramfs-kerneltest-full-image-sa8155p-adp.rootfs.cpio.gz (initramfs.cpio.gz with kernel modules)
-
-bc. $ cat Image.gz--5.15-r0-sa8155p-adp.bin sa8155p-adp--5.15-r0-sa8155p-adp.dtb > Image.gz+dtb
-(where Image.gz+dtb is the resulting kernel+dtb file)
-
-bc. $ mkbootimg --kernel $kernel+dtb --ramdisk $initramfs --output $output --pagesize 4096 --base 0x80000000 --cmdline "root=/dev/sda6 rw rootwait console=ttyMSM0,115200n8"
-(where $output is the resulting output boot.img file)
-
 h5. RPB console initrd based images:
 
 @tmp-rpb-glibc/deploy/images/sa8155p-adp/boot-sa8155p-adp.img@. You can run the following @fastboot@ command to boot it on the board:
@@ -211,10 +176,39 @@ If you want to permanently use a custom kernel image, you can update the boot im
 
 bc. $ fastboot flash boot boot-sa8155p-adp.img
 
-Note that the @boot@ img should not be more than *60M* in size to ensure it can be successfully flashed onto the boot partition.
+h5. Simple initramfs based images:
 
-Other files generated from the build which can be of interest are listed below:
+A simple initramfs image with test utilities can be built using: 
+
+bc. $ bitbake initramfs-test-image
+
+The build should result in the following files, which can be used for generating the final combined boot image as output:
+
+* Image.gz--5.15-r0-sa8155p-adp.bin (kernel)
+* sa8155p-adp--5.15-r0-sa8155p-adp.dtb (device tree)
+* initramfs-test-image-sa8155p-adp.rootfs.cpio.gz (initramfs.cpio.gz)
 * modules--5.15-r0-sa8155p-adp.tgz (kernel modules)
+
+Here are the steps for creating the simple initramfs based image:
+
+bc. $ cat Image.gz--5.15-r0-sa8155p-adp.bin sa8155p-adp--5.15-r0-sa8155p-adp.dtb > Image.gz+dtb
+(where Image.gz+dtb is the resulting kernel+dtb file)
+
+bc. $ cat initramfs-test-image-sa8155p-adp.rootfs.cpio.gz modules--5.15-r0-sa8155p-adp.tgz > initramfs-test-image-w-modules-sa8155p-adp.rootfs.cpio.gz
+(where initramfs-test-image-w-modules-sa8155p-adp.rootfs.cpio.gz is the initramfs file)
+
+bc. $ mkbootimg --kernel $kernel+dtb --ramdisk $initramfs --output $output --pagesize 4096 --base 0x80000000 --cmdline "root=/dev/sda9 rw rootwait console=ttyMSM0,115200n8"
+(where $output is the resulting output boot.img file)
+
+You can run the following @fastboot@ command to boot it on the board:
+
+bc. $ fastboot boot boot.img
+
+If you want to permanently use a custom kernel image, you can update the boot image and reflash it into the @boot@ partition:
+
+bc. $ fastboot flash boot boot.img
+
+Note that the @boot@ img should not be more than *60M* in size to ensure it can be successfully flashed onto the boot partition.
 
 h4. How to install and use the SDK release
 
