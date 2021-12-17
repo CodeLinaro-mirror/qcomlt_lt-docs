@@ -4,7 +4,6 @@ h4. What's new in this release
 
 * Minor system upgrade to ##OS_REL_NICK## ##OS_REL##.
 * Major kernel upgrade to Linux kernel ##KERNEL_VER##.
-* SDK release based on ##OS_REL_NICK## ##OS_REL##.
 
 h4. Important note(s) about this release
 
