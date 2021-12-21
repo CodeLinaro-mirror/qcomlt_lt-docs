@@ -1,0 +1,603 @@
+
+h1{color:blue;}. Test Report for Linaro Debian release for Qualcomm(tm) Dragonboard(tm) 410c platform
+
+!{width: 20%; padding: 5px; }https://www.linaro.org/assets/images/Linaro-Logo.svg(Linaro Logo)!
+
+*Date:* December 21, 2021
+
+<hr>
+
+h1. Build information
+
+This test report is generated from the test data available on the following build location:
+
+"https://qa-reports.linaro.org/qcomlt/debian-dragonboard-410c/build/1125/":https://qa-reports.linaro.org/qcomlt/debian-dragonboard-410c/build/1125/
+
+h1. Test Summary
+
+
+The following LAVA jobs were executed:
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 20| 60| 20|
+{background:#ddd}. |_. Job ID |_. Job URL |_. Job Status |
+| 2963321 | "https://validation.linaro.org/scheduler/job/2963321":https://validation.linaro.org/scheduler/job/2963321 | Complete |
+| 2963322 | "https://validation.linaro.org/scheduler/job/2963322":https://validation.linaro.org/scheduler/job/2963322 | Complete |
+| 2963320 | "https://validation.linaro.org/scheduler/job/2963320":https://validation.linaro.org/scheduler/job/2963320 | Complete |
+
+
+
+table{width: 25%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Pass |_. Fail |_. Skip |_. Benchmarks|_. Total |
+| 84 | 7 | 11 | 180 | 282 |
+
+
+h1. Test Results
+
+
+
+h3. 1. linux-wlan-smoke
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 4 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 4 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | wlan-up | pass |
+        | wlan-down | pass |
+        | wlan-boot | pass |
+        | ip-link | pass |
+
+h3. 2. linux-pm-qa
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 23 |
+ | Fail  | 1 |
+ | Skip  | 2 |
+{background:#ddd}.  | Total | 26 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | cputopology_04 | skip |
+        | cputopology_03 | skip |
+        | cputopology_02 | pass |
+        | cputopology_01 | pass |
+        | cpuhotplug_99 | pass |
+        | cpuhotplug_08 | pass |
+        | cpuhotplug_07 | pass |
+        | cpuhotplug_06 | pass |
+        | cpuhotplug_05 | pass |
+        | cpuhotplug_04 | pass |
+        | cpuhotplug_03 | pass |
+        | cpuhotplug_02 | pass |
+        | cpuhotplug_01 | pass |
+        | cpuhotplug_00 | pass |
+        | cpuidle_03 | pass |
+        | cpuidle_02 | pass |
+        | cpuidle_01 | pass |
+        | cpufreq_09 | pass |
+        | cpufreq_08 | pass |
+        | cpufreq_07 | fail |
+        | cpufreq_06 | pass |
+        | cpufreq_05 | pass |
+        | cpufreq_04 | pass |
+        | cpufreq_03 | pass |
+        | cpufreq_02 | pass |
+        | cpufreq_01 | pass |
+
+h3. 3. linux-usb-smoke
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 4 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 4 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | print-supported-usb-speeds | pass |
+        | print-supported-usb-protocols | pass |
+        | examine-all-usb-devices | pass |
+        | lsusb | pass |
+
+h3. 4. linux-smoke
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 7 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 7 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | lsblk | pass |
+        | vmstat | pass |
+        | lscpu | pass |
+        | ip | pass |
+        | uname | pass |
+        | lsb_release | pass |
+        | pwd | pass |
+
+h3. 5. linux-device-tree
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 4 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 4 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | device-tree-compatible | pass |
+        | device-tree-model | pass |
+        | device-tree | pass |
+        | device-tree-Kconfig | pass |
+
+h3. 6. linux-toolchain-smoke
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 2 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 2 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | execute_binary | pass |
+        | gcc | pass |
+
+h3. 7. linux-containers
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 1 |
+ | Skip  | 2 |
+{background:#ddd}.  | Total | 3 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | run-docker-image | skip |
+        | start-docker-service | skip |
+        | install-docker | fail |
+
+h3. 8. linux-pi-stress
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 0 |
+ | Fail  | 0 |
+ | Skip  | 1 |
+{background:#ddd}.  | Total | 1 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | test-attachment | skip |
+
+h3. 9. linux-hci-smoke
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 6 |
+ | Fail  | 2 |
+ | Skip  | 1 |
+{background:#ddd}.  | Total | 9 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | hciconfig-inq-verify-available-devices | fail |
+        | hciconfig-inq | pass |
+        | hciconfig-lescan-verify-available-devices | skip |
+        | hciconfig-scan-verify-available-devices | fail |
+        | hciconfig-scan | pass |
+        | hciconfig-up | pass |
+        | hciconfig-down | pass |
+        | hciconfig-boot-enabled | pass |
+        | hciconfig | pass |
+
+h3. 10. install-android-platform-tools-r2905
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 6 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 6 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | install-adb | pass |
+        | install-fastboot | pass |
+        | install-adb | pass |
+        | install-fastboot | pass |
+        | install-adb | pass |
+        | install-fastboot | pass |
+
+h3. 11. resize-rootfs
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 1 |
+ | Fail  | 0 |
+ | Skip  | 2 |
+{background:#ddd}.  | Total | 3 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | resize_rootfs | pass |
+        | resize_rootfs | skip |
+        | resize_rootfs | skip |
+
+h3. 12. linux-wlan-download
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 3 |
+ | Fail  | 3 |
+ | Skip  | 3 |
+{background:#ddd}.  | Total | 9 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | eth-up | fail |
+        | wlan-disconnect | pass |
+        | wlan-download-checksum | skip |
+        | wlan-download | skip |
+        | wlan-ping | skip |
+        | wlan-ip-address | fail |
+        | wlan-connect | pass |
+        | wlan-scan | pass |
+        | eth-down | fail |
+
+h3. 13. linux-log-parser
+
+_Summary_
+
+table{width: 10%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+{background:#ddd}. |_. Result |_. |
+ | Pass  | 24 |
+ | Fail  | 0 |
+ | Skip  | 0 |
+{background:#ddd}.  | Total | 24 |
+
+_Tests details_
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | check-kernel-panic-2963320 | pass |
+        | check-kernel-invalid-opcode-2963320 | pass |
+        | check-kernel-bug-2963320 | pass |
+        | check-kernel-warning-2963320 | pass |
+        | check-kernel-fault-2963320 | pass |
+        | check-kernel-oops-2963320 | pass |
+        | check-kernel-trace-2963320 | pass |
+        | check-kernel-exception-2963320 | pass |
+        | check-kernel-panic-2963322 | pass |
+        | check-kernel-invalid-opcode-2963322 | pass |
+        | check-kernel-bug-2963322 | pass |
+        | check-kernel-warning-2963322 | pass |
+        | check-kernel-fault-2963322 | pass |
+        | check-kernel-oops-2963322 | pass |
+        | check-kernel-trace-2963322 | pass |
+        | check-kernel-exception-2963322 | pass |
+        | check-kernel-panic-2963321 | pass |
+        | check-kernel-invalid-opcode-2963321 | pass |
+        | check-kernel-bug-2963321 | pass |
+        | check-kernel-warning-2963321 | pass |
+        | check-kernel-fault-2963321 | pass |
+        | check-kernel-oops-2963321 | pass |
+        | check-kernel-trace-2963321 | pass |
+        | check-kernel-exception-2963321 | pass |
+
+
+
+h1. Benchmarks Results
+
+
+
+h3. 1. linux-sysbench
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | cpu-total-time | 3.6719 |
+        | cpu-total-number-of-events | 10000.0 |
+        | cpu-total-time-taken-by-event-execution | 14.6746 |
+        | cpu-response-time-min | 1.46 |
+        | cpu-response-time-avg | 1.47 |
+        | cpu-response-time-max | 8.66 |
+        | cpu-response-time-approx | 1.47 |
+        | cpu-events-avg | 2500.0 |
+        | cpu-events-stddev | 8.69 |
+        | cpu-execution-time-avg | 3.6687 |
+        | cpu-execution-time-stddev | 0.0 |
+        | memory-total-time | 112.2455 |
+        | memory-total-number-of-events | 104857600.0 |
+        | memory-total-time-taken-by-event-execution | 197.8909 |
+        | memory-response-time-min | 0.0 |
+        | memory-response-time-avg | 0.0 |
+        | memory-response-time-max | 8.29 |
+        | memory-response-time-approx | 0.0 |
+        | memory-events-avg | 26214400.0 |
+        | memory-events-stddev | 72813.52 |
+        | memory-execution-time-avg | 49.4727 |
+        | memory-execution-time-stddev | 0.19 |
+        | memory-ops | 934180.96 |
+        | memory-transfer | 912.29 |
+        | threads-total-time | 4.6567 |
+        | threads-total-number-of-events | 10000.0 |
+        | threads-total-time-taken-by-event-execution | 18.6114 |
+        | threads-response-time-min | 1.81 |
+        | threads-response-time-avg | 1.86 |
+        | threads-response-time-max | 9.47 |
+        | threads-response-time-approx | 1.88 |
+        | threads-events-avg | 2500.0 |
+        | threads-events-stddev | 10.37 |
+        | threads-execution-time-avg | 4.6529 |
+        | threads-execution-time-stddev | 0.0 |
+        | mutex-total-time | 0.0705 |
+        | mutex-total-number-of-events | 4.0 |
+        | mutex-total-time-taken-by-event-execution | 0.28 |
+        | mutex-response-time-min | 69.53 |
+        | mutex-response-time-avg | 69.99 |
+        | mutex-response-time-max | 70.41 |
+        | mutex-response-time-approx | 70.41 |
+        | mutex-events-avg | 1.0 |
+        | mutex-events-stddev | 0.0 |
+        | mutex-execution-time-avg | 0.07 |
+        | mutex-execution-time-stddev | 0.0 |
+
+
+h3. 2. linux-openssl-speed
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | md5-16 | 19504090.0 |
+        | md5-64 | 50508053.0 |
+        | md5-256 | 96577536.0 |
+        | md5-1024 | 124925610.0 |
+        | md5-8192 | 136719018.0 |
+        | md5-16384 | 137631061.0 |
+        | sha1-16 | 16876912.0 |
+        | sha1-64 | 42533525.0 |
+        | sha1-256 | 80973397.0 |
+        | sha1-1024 | 104578048.0 |
+        | sha1-8192 | 114376704.0 |
+        | sha1-16384 | 115124906.0 |
+        | sha256-16 | 11251285.0 |
+        | sha256-64 | 26416810.0 |
+        | sha256-256 | 47684437.0 |
+        | sha256-1024 | 60177749.0 |
+        | sha256-8192 | 65153706.0 |
+        | sha256-16384 | 65508693.0 |
+        | sha512-16 | 9330949.0 |
+        | sha512-64 | 37067690.0 |
+        | sha512-256 | 60504661.0 |
+        | sha512-1024 | 87230122.0 |
+        | sha512-8192 | 100212736.0 |
+        | sha512-16384 | 101061973.0 |
+        | des-16 | 6129653.0 |
+        | des-64 | 6308736.0 |
+        | des-256 | 6360149.0 |
+        | des-1024 | 6374741.0 |
+        | des-8192 | 6378837.0 |
+        | des-16384 | 6378837.0 |
+        | des-ede3-16 | 6131136.0 |
+        | des-ede3-64 | 6310485.0 |
+        | des-ede3-256 | 6363648.0 |
+        | des-ede3-1024 | 6375765.0 |
+        | des-ede3-8192 | 6381568.0 |
+        | des-ede3-16384 | 6384298.0 |
+        | aes-128-cbc-16 | 34087429.0 |
+        | aes-128-cbc-64 | 39527317.0 |
+        | aes-128-cbc-256 | 41425834.0 |
+        | aes-128-cbc-1024 | 41928021.0 |
+        | aes-128-cbc-8192 | 42071381.0 |
+        | aes-128-cbc-16384 | 42063189.0 |
+        | aes-192-cbc-16 | 30019696.0 |
+        | aes-192-cbc-64 | 34218090.0 |
+        | aes-192-cbc-256 | 35645525.0 |
+        | aes-192-cbc-1024 | 36024320.0 |
+        | aes-192-cbc-8192 | 36129450.0 |
+        | aes-192-cbc-16384 | 36126720.0 |
+        | aes-256-cbc-16 | 26902570.0 |
+        | aes-256-cbc-64 | 30221994.0 |
+        | aes-256-cbc-256 | 31315370.0 |
+        | aes-256-cbc-1024 | 31602688.0 |
+        | aes-256-cbc-8192 | 31681194.0 |
+        | aes-256-cbc-16384 | 31670272.0 |
+        | rsa2048-sign | 93.0 |
+        | rsa2048-verify | 3401.5 |
+        | dsa2048-sign | 248.4 |
+        | dsa2048-verify | 267.7 |
+
+
+h3. 3. meminfo
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | MemTotal | 931640.0 |
+        | MemFree | 282152.0 |
+        | MemAvailable | 667576.0 |
+        | Buffers | 24612.0 |
+        | Cached | 417388.0 |
+        | SwapCached | 0.0 |
+        | Active | 161032.0 |
+        | Inactive | 383468.0 |
+        | Active(anon) | 1044.0 |
+        | Inactive(anon) | 107836.0 |
+        | Active(file) | 159988.0 |
+        | Inactive(file) | 275632.0 |
+        | Unevictable | 3824.0 |
+        | Mlocked | 0.0 |
+        | SwapTotal | 0.0 |
+        | SwapFree | 0.0 |
+        | Dirty | 41544.0 |
+        | Writeback | 0.0 |
+        | AnonPages | 105832.0 |
+        | Mapped | 128528.0 |
+        | Shmem | 6272.0 |
+        | KReclaimable | 23508.0 |
+        | Slab | 55688.0 |
+        | SReclaimable | 23508.0 |
+        | SUnreclaim | 32180.0 |
+        | KernelStack | 3324.0 |
+        | PageTables | 3260.0 |
+        | NFS_Unstable | 0.0 |
+        | Bounce | 0.0 |
+        | WritebackTmp | 0.0 |
+        | CommitLimit | 465820.0 |
+        | Committed_AS | 476212.0 |
+        | VmallocTotal | 133143461888.0 |
+        | VmallocUsed | 10536.0 |
+        | VmallocChunk | 0.0 |
+        | Percpu | 1424.0 |
+        | HardwareCorrupted | 0.0 |
+        | AnonHugePages | 26624.0 |
+        | ShmemHugePages | 0.0 |
+        | ShmemPmdMapped | 0.0 |
+        | FileHugePages | 0.0 |
+        | FilePmdMapped | 0.0 |
+        | CmaTotal | 32768.0 |
+        | CmaFree | 31856.0 |
+        | Hugepagesize | 2048.0 |
+        | Hugetlb | 0.0 |
+        | HugePages_Total | 0.0 |
+        | HugePages_Free | 0.0 |
+        | HugePages_Rsvd | 0.0 |
+        | HugePages_Surp | 0.0 |
+
+
+h3. 4. linux-device-read-perf
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | mmcblk0-read-perf | 127.61 |
+        | mmcblk1-read-perf | 46.1067 |
+
+
+h3. 5. linux-dd-wr-speed
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | dd-write-itr1 | 12.6 |
+        | dd-write-itr2 | 12.8 |
+        | dd-write-itr3 | 12.9 |
+        | dd-write-itr4 | 12.8 |
+        | dd-write-itr5 | 12.9 |
+        | dd-write-mean | 12.8 |
+        | dd-write-min | 12.6 |
+        | dd-write-max | 12.9 |
+        | dd-read-itr1 | 130.0 |
+        | dd-read-itr2 | 128.0 |
+        | dd-read-itr3 | 129.0 |
+        | dd-read-itr4 | 128.0 |
+        | dd-read-itr5 | 128.0 |
+        | dd-read-mean | 128.6 |
+        | dd-read-min | 128.0 |
+        | dd-read-max | 130.0 |
+
+
+h3. 6. linux-linpack
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | linpack-200 | 268741.597 |
+
+
+h3. 7. linux-stream-uniprocessor
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | stream-uniprocessor-Copy | 1654.1 |
+        | stream-uniprocessor-Scale | 2991.2 |
+        | stream-uniprocessor-Add | 2539.1 |
+        | stream-uniprocessor-Triad | 2355.2 |
+
+
+h3. 8. linux-hackbench
+
+table{table-layout: fixed; width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
+|:. 100| 80| 20|
+{background:#ddd}. |_. Test Case |_. Result |
+        | hackbench-mean | 1.27015 |
+        | hackbench-min | 1.187 |
+        | hackbench-max | 1.678 |
+
+
