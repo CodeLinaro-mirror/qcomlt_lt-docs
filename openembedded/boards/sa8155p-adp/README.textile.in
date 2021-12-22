@@ -2,7 +2,7 @@ The Linaro Qualcomm Landing Team is pleased to announce the new release of the _
 
 h4. What's new in this release
 
-* Second release for SA8155p-ADP board (includes major kernel upgrade).
+* Third release for SA8155p-ADP board (includes major kernel upgrade).
 * Support for Linux kernel ##KERNEL_VER##.
 * SDK release based on ##OS_REL_NICK## ##OS_REL##.
 * This release provides a rpb console image based rootfs.
@@ -15,9 +15,10 @@ h4. New Features in this release
 
 The Linaro OpenEmbedded RPB version ##RELEASE## for the SA8155p-ADP IoT platform supports the following new features:
 
-* low speed IO (UART, SPI, I2C, GPIO)
-* Socinfo
-* Crypto (QCE), dm-crypt/QCE, PRNG
+* Remoteproc
+* qrtr
+* Diag
+* DDR Devfreq and governor (LMh and CPU based bw)
 
 h4. Features supported in this release
 
@@ -43,6 +44,10 @@ on the SA8155p-ADP IoT platform :
 ** low speed IO (UART, SPI, I2C, GPIO)
 ** Socinfo
 ** Crypto (QCE), dm-crypt/QCE, PRNG
+** Remoteproc
+** qrtr
+** Diag
+** DDR Devfreq and governor (LMh and CPU based bw)
 
 h4. Information about the SA8155p-ADP IoT platform
 
@@ -77,6 +82,13 @@ For example, for obtaining the Non-HLOS images / meta from Intrinsyc, follow the
 
 NOTE-1: This release is mainly tested with Qualcomm provided Non-HLOS images / meta version - 'SA8155P.UBUN.1.0-00005-STD.PROD-1'
 NOTE-2: This release is also tested (sanity checks only) with Intrinsyc provided Non-HLOS images / meta version - 'BSP 3.0 - snapdragon-auto-gen3-la-1-0'
+
+Remoteproc related FW files:
+
+* It is assumed that the remoteproc related FW @.mdt@ files (for example the cDSP FW file) are received as a part of either the Non-HLOS images / meta from Intrinsyc or from the Qualcomm provided Non-HLOS images / meta.
+* These @.mdt@ files should be placed inside '/lib/firmware/qcom/sa8155p/' folder of the initrd (for example as: '/lib/firmware/qcom/sa8155p/cdsp.mdt') and then the kernel during boot will try to find, load and boot the FW on the respective DSPs.
+
+h5. Switch settings and flashing
 
 Make sure that you have fastboot tool installed. It can be either a part of "android-tools" package (Fedora, old Debian/Ubuntu) or a separate package ("android-tools-fastboot" or just "fastboot", contemporary Debian/Ubuntu).
 
