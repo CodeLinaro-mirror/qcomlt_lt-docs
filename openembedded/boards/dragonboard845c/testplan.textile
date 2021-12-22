@@ -3,7 +3,7 @@ h1{color:blue;}. Test Plan for Linaro OpenEmbedded RPB release for Qualcomm(tm) 
 
 !{width: 20%; padding: 5px; }https://www.linaro.org/assets/images/Linaro-Logo.svg(Linaro Logo)!
 
-*Date:* August 16, 2021
+*Date:* December 21, 2021
 
 h1. Executive Summary
 
@@ -36,7 +36,7 @@ h2. 1. linux-smoke
 
 Run basic smoke tests.
 
-_Test definition:_ "automated/linux/smoke/smoke.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/smoke/smoke.yaml
+_Test definition:_ "automated/linux/smoke/smoke.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/smoke/smoke.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -51,7 +51,7 @@ h2. 2. linux-usb-smoke
 
 Basic USB test for Linaro Ubuntu images. The test examines all available USB devices and prints supported USB protocols and speed.
 
-_Test definition:_ "automated/linux/usb-smoke/usb-smoke-test.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/usb-smoke/usb-smoke-test.yaml
+_Test definition:_ "automated/linux/usb-smoke/usb-smoke-test.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/usb-smoke/usb-smoke-test.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -65,7 +65,7 @@ h2. 3. linux-toolchain-smoke
 
 Simple test that checks whether gcc compilation works
 
-_Test definition:_ "automated/linux/toolchain-smoke/toolchain-smoke.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/toolchain-smoke/toolchain-smoke.yaml
+_Test definition:_ "automated/linux/toolchain-smoke/toolchain-smoke.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/toolchain-smoke/toolchain-smoke.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -80,7 +80,7 @@ h2. 4. linux-device-tree
 
 Device tree test to check the folder structure. The test verifies that device-tree is available and contains model name of the board.
 
-_Test definition:_ "automated/linux/device-tree/device-tree.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/device-tree/device-tree.yaml
+_Test definition:_ "automated/linux/device-tree/device-tree.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/device-tree/device-tree.yaml
 _Test scope:_ functional
     
 
@@ -90,7 +90,7 @@ h2. 5. meminfo
 
 Collect the information in /proc/meminfo after boot.
 
-_Test definition:_ "automated/linux/meminfo/meminfo.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/meminfo/meminfo.yaml
+_Test definition:_ "automated/linux/meminfo/meminfo.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/meminfo/meminfo.yaml
 _Test scope:_ functional
     
 
@@ -100,7 +100,7 @@ h2. 6. linux-dd-wr-speed
 
 dd write/read speed test.
 
-_Test definition:_ "automated/linux/dd-wr-speed/dd-wr-speed.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/dd-wr-speed/dd-wr-speed.yaml
+_Test definition:_ "automated/linux/dd-wr-speed/dd-wr-speed.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/dd-wr-speed/dd-wr-speed.yaml
 _Test scope:_ performance
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -117,7 +117,7 @@ h2. 7. linux-sysbench
 
 SysBench is a modular, cross-platform and multi-threaded benchmark tool for evaluating OS parameters that are important for a system running a database under intensive load. Current features allow to test fileio, cpu, memory, threads, mutex and oltp.
 
-_Test definition:_ "automated/linux/sysbench/sysbench.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/sysbench/sysbench.yaml
+_Test definition:_ "automated/linux/sysbench/sysbench.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/sysbench/sysbench.yaml
 _Test scope:_ performance
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -133,7 +133,7 @@ h2. 8. linux-device-read-perf
 
 Use 'hdparm -t' to perform timings of block device reads for benchmark and comparison purposes.
 
-_Test definition:_ "automated/linux/device-read-perf/device-read-perf.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/device-read-perf/device-read-perf.yaml
+_Test definition:_ "automated/linux/device-read-perf/device-read-perf.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/device-read-perf/device-read-perf.yaml
 _Test scope:_ performance
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -148,7 +148,7 @@ h2. 9. linux-hackbench
 
 Hackbench is both a benchmark and a stress test for the Linux kernel scheduler. It's main job is to create a specified number of pairs of schedulable entities (either threads or traditional processes) which communicate via either sockets or pipes and time how long it takes for each pair to send data back and forth.
 
-_Test definition:_ "automated/linux/hackbench/hackbench.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/hackbench/hackbench.yaml
+_Test definition:_ "automated/linux/hackbench/hackbench.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/hackbench/hackbench.yaml
 _Test scope:_ performance
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -169,7 +169,7 @@ h2. 10. linux-linpack
 
 Linpack benchmark calculates fLoating point operations per second(FLOPS).
 
-_Test definition:_ "automated/linux/linpack/linpack.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/linpack/linpack.yaml
+_Test definition:_ "automated/linux/linpack/linpack.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/linpack/linpack.yaml
 _Test scope:_ performance
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -183,7 +183,7 @@ h2. 11. linux-openssl-speed
 
 Use openssl speed command to test the performance of cryptographic algorithms
 
-_Test definition:_ "automated/linux/openssl/openssl-speed.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/openssl/openssl-speed.yaml
+_Test definition:_ "automated/linux/openssl/openssl-speed.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/openssl/openssl-speed.yaml
 _Test scope:_ performance
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -197,7 +197,7 @@ h2. 12. linux-stream-uniprocessor
 
 STREAM benchmark is a simple synthetic benchmark program that measures sustainable memory bandwidth (in MB/s). This test case run STREAM on a single processor.
 
-_Test definition:_ "automated/linux/stream/stream-uniprocessor.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/stream/stream-uniprocessor.yaml
+_Test definition:_ "automated/linux/stream/stream-uniprocessor.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/stream/stream-uniprocessor.yaml
 _Test scope:_ performance
     
 
@@ -207,7 +207,7 @@ h2. 13. linux-pi-stress
 
 pi_stress checks Priority Inheritence Mutexes and their ability to avoid Priority Inversion from occuring by running groups of threads that cause Priority Inversions.
 
-_Test definition:_ "automated/linux/pi-stress/pi-stress.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/pi-stress/pi-stress.yaml
+_Test definition:_ "automated/linux/pi-stress/pi-stress.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/pi-stress/pi-stress.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -216,6 +216,8 @@ table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left
 | MLOCKALL | false |
 | RR | false |
 | BACKGROUND_CMD |  |
+| ARTIFACTORIAL_URL | https://archive.validation.linaro.org/artifacts/team/qa/ |
+| ARTIFACTORIAL_TOKEN |  |
     
 
 
@@ -224,7 +226,7 @@ h2. 14. linux-pm-qa
 
 Test power management (PM-QA). Currently, the test runs cpufreq, cpuidle, cpuhotplug, thermal and cputopology by default and individual test can be run by setting TESTS parameter in test job definition too. Test case documentation available in wiki: https://wiki.linaro.org/WorkingGroups/PowerManagement/Resources/TestSuite/PmQaSpecification
 
-_Test definition:_ "automated/linux/pm-qa/pm-qa.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/pm-qa/pm-qa.yaml
+_Test definition:_ "automated/linux/pm-qa/pm-qa.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/pm-qa/pm-qa.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -240,7 +242,7 @@ h2. 15. linux-containers
 
 Docker smoke test. When docker not pre-installed, docker-ce will be installed from upstream on supported distributions.
 
-_Test definition:_ "automated/linux/docker/docker.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/docker/docker.yaml
+_Test definition:_ "automated/linux/docker/docker.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/docker/docker.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -254,7 +256,7 @@ h2. 16. linux-wlan-smoke
 
 Basic WLAN smoke tests
 
-_Test definition:_ "automated/linux/wlan-smoke/wlan-smoke.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/wlan-smoke/wlan-smoke.yaml
+_Test definition:_ "automated/linux/wlan-smoke/wlan-smoke.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/wlan-smoke/wlan-smoke.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -269,7 +271,7 @@ h2. 17. wlan-download
 
 Basic WLAN download test, requires ip, iw, wpa_supplicant and dhclient
 
-_Test definition:_ "automated/linux/wlan-download/wlan-download.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/wlan-download/wlan-download.yaml
+_Test definition:_ "automated/linux/wlan-download/wlan-download.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/wlan-download/wlan-download.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
@@ -290,7 +292,7 @@ h2. 18. linux-hci-smoke
 
 Basic HCI smoke tests The test will run the following commands: - hciconfig up/down - hcitool scan - hcitool lescan (when le mode is enabled) - hcitool inq When testing LE mode some helper BT device must be in DUT's proximity.
 
-_Test definition:_ "automated/linux/hci-smoke/hci-smoke.yaml":https://git.linaro.org/qa/test-definitions.git/tree/66202972f3dde68614689e43bd7a094e8e314176/automated/linux/hci-smoke/hci-smoke.yaml
+_Test definition:_ "automated/linux/hci-smoke/hci-smoke.yaml":https://git.linaro.org/qa/test-definitions.git/tree/ba2beff17981e92cd7efa514fe97ad6873ac25af/automated/linux/hci-smoke/hci-smoke.yaml
 _Test scope:_ functional
     
 table{width: 50%; border:1px solid black; border-spacing: 10px; text-align: left; border-collapse:collapse}.
