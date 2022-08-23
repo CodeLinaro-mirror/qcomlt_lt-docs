@@ -1,0 +1,8 @@
+# Crude script which accounts the number of supported QCOM HW Devices and SoCs
+
+To run, checkout a kernel tree and run:
+
+<PATH TO>/msm-platforms.sh
+
+The tool will generate a CSV file with a list of all Qualcomm SoC and
+HW Devices supported, (approximately) at the end of each year.
