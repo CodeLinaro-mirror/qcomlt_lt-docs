@@ -1,4 +1,4 @@
-#!/usr/bin/sh
+#!/bin/bash
 
 OUTPUT=$(mktemp)
 OUTPUT_CSV=$(mktemp --suffix .csv)
